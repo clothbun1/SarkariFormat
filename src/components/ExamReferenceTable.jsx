@@ -31,7 +31,7 @@ export default function ExamReferenceTable({ selectedPresetId }) {
   return (
     <section
       aria-labelledby="reference-table-heading"
-      className="rounded-xl border border-slate-200 bg-white shadow-sm"
+      className="rounded-3xl border border-slate-200/70 bg-white shadow-xs"
     >
       <div className="flex flex-col gap-3 border-b border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="flex items-start gap-2.5">

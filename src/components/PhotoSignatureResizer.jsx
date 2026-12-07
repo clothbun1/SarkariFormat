@@ -25,6 +25,7 @@ import {
 } from "../utils/imageProcessor";
 import { estimateOptimalThreshold } from "../utils/signatureCleaner";
 import UpssscSignatureHelper from "./UpssscSignatureHelper";
+import { FormAcceptanceCard, SmallpdfDropzone } from "./SmallpdfDropzone";
 
 function getTodayFormatted() {
   const d = new Date();
@@ -367,18 +368,18 @@ export default function PhotoSignatureResizer({
       {activeSpec.specialFeature === "upsssc-hindi-sign" ? (
         <UpssscSignatureHelper activeSpec={activeSpec} />
       ) : (
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-        <div className="flex flex-col gap-2 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs sm:p-8">
+        <div className="flex flex-col gap-2 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2
               id="resizer-workspace-heading"
-              className="text-base font-bold text-slate-900 sm:text-lg"
+              className="font-display text-lg font-bold text-slate-900 sm:text-xl"
             >
-              2. Crop, Format &amp; Compress Locally
+              Crop, Format &amp; Compress Locally
             </h2>
             <p className="text-xs text-slate-500 sm:text-sm">
               Target:{" "}
-              <span className="font-semibold text-blue-900">
+              <span className="font-semibold text-indigo-600">
                 {activeSpec.exam} — {activeSpec.docType}
               </span>{" "}
               ({activeSpec.widthPx}×{activeSpec.heightPx} px •{" "}
@@ -393,7 +394,7 @@ export default function PhotoSignatureResizer({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              className="inline-flex w-fit items-center gap-1.5 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
             >
               <UploadCloud className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Change Image</span>
@@ -642,42 +643,15 @@ export default function PhotoSignatureResizer({
 
         {/* Dropzone OR Active Cropper + Live Output Grid */}
         {!sourceUrl ? (
-          <div
-            onDragOver={(e) => {
-              e.preventDefault();
-              setIsDragging(true);
-            }}
-            onDragLeave={() => setIsDragging(false)}
-            onDrop={onDrop}
-            onClick={() => fileInputRef.current?.click()}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                fileInputRef.current?.click();
-              }
-            }}
-            className={`mt-4 flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-12 text-center transition-colors ${
-              isDragging
-                ? "border-blue-900 bg-blue-50"
-                : "border-slate-300 bg-slate-50 hover:border-blue-400 hover:bg-slate-100/70"
-            }`}
-          >
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-900">
-              <UploadCloud className="h-6 w-6" aria-hidden="true" />
-            </div>
-            <p className="mt-3 text-sm font-bold text-slate-900">
-              Drop your photo or signature here, or click to browse
-            </p>
-            <p className="mt-1 max-w-md text-xs text-slate-500">
-              Supports JPG, PNG, WebP. Processed 100% locally via HTML5 Canvas —
-              files never leave your browser.
-            </p>
-            <span className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-blue-900 px-4 py-2 text-xs font-semibold text-white shadow-sm">
-              <FileImage className="h-4 w-4" aria-hidden="true" />
-              <span>Select Image File</span>
-            </span>
+          <div className="mt-5">
+            <SmallpdfDropzone
+              accent={isSignaturePreset ? "indigo" : "blue"}
+              ctaText="Choose File"
+              dropHint="or drop your photo / signature here"
+              supportText={`Supports JPG, PNG, WebP up to 25 MB • Auto-fits ${activeSpec.widthPx}×${activeSpec.heightPx} px (${activeSpec.minKB}–${activeSpec.maxKB} KB)`}
+              onClick={() => fileInputRef.current?.click()}
+              onFiles={(file) => handleFile(file)}
+            />
           </div>
         ) : (
           <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
@@ -842,56 +816,31 @@ export default function PhotoSignatureResizer({
                 {/* Validation Badge */}
                 <div className="mt-3">
                   {isProcessing ? (
-                    <div className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-900">
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs font-semibold text-indigo-700">
                       <span>Optimizing KB size locally...</span>
                     </div>
                   ) : outputResult ? (
-                    outputResult.isValid ? (
-                      <div
-                        role="status"
-                        className="inline-flex flex-wrap items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800"
-                      >
-                        <CheckCircle2
-                          className="h-4 w-4 shrink-0 text-emerald-700"
-                          aria-hidden="true"
-                        />
-                        <span>
-                          Valid: {outputResult.sizeKB} KB (Allowed:{" "}
-                          {activeSpec.minKB}–{activeSpec.maxKB} KB)
-                        </span>
-                      </div>
-                    ) : (
-                      <div
-                        role="alert"
-                        className="inline-flex flex-wrap items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900"
-                      >
-                        <AlertTriangle
-                          className="h-4 w-4 shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>
-                          Size: {outputResult.sizeKB} KB (Allowed:{" "}
-                          {activeSpec.minKB}–{activeSpec.maxKB} KB)
-                        </span>
-                      </div>
-                    )
+                    <FormAcceptanceCard
+                      targetLabel={`${activeSpec.exam} ${activeSpec.docType}: ${activeSpec.widthPx}×${activeSpec.heightPx} px, ${activeSpec.minKB}–${activeSpec.maxKB} KB`}
+                      isValid={outputResult.isValid}
+                      resultLabel={
+                        outputResult.isValid
+                          ? `✓ ${outputResult.sizeKB} KB (100% Portal Compliant)`
+                          : `Size: ${outputResult.sizeKB} KB (Allowed: ${activeSpec.minKB}–${activeSpec.maxKB} KB)`
+                      }
+                      metaLine={`${activeSpec.dpi} DPI JFIF • JPEG Quality ${Math.round(outputResult.quality * 100)}%${
+                        outputResult.wasPadded
+                          ? " • Floor-padded to meet strict portal min KB"
+                          : ""
+                      }`}
+                    />
                   ) : null}
-
-                  {outputResult && (
-                    <p className="mt-1.5 text-[11px] text-slate-500">
-                      {activeSpec.dpi} DPI JFIF • JPEG Quality{" "}
-                      {Math.round(outputResult.quality * 100)}%
-                      {outputResult.wasPadded
-                        ? " • Floor-padded to meet strict portal min KB"
-                        : ""}
-                    </p>
-                  )}
                 </div>
               </div>
 
               {/* Auto-Filename Info + Download Button */}
               <div className="mt-4 space-y-2.5 border-t border-slate-200 pt-4">
-                <div className="relative flex items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs">
+                <div className="relative flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs">
                   <span className="flex items-center gap-1.5 font-medium text-slate-600">
                     <span>Download as</span>
                     <button
@@ -901,19 +850,19 @@ export default function PhotoSignatureResizer({
                       onMouseLeave={() => setShowFilenameTip(false)}
                       aria-label="Why is this filename auto-set?"
                       title={filenameTooltip}
-                      className="rounded-full text-slate-400 hover:text-blue-900 focus:text-blue-900 focus:outline-none"
+                      className="rounded-full text-slate-400 hover:text-indigo-600 focus:text-indigo-600 focus:outline-none"
                     >
                       <HelpCircle className="h-3.5 w-3.5" />
                     </button>
                   </span>
-                  <code className="rounded bg-slate-100 px-2 py-0.5 font-mono font-bold text-slate-900">
+                  <code className="rounded-lg bg-slate-100 px-2 py-0.5 font-mono font-bold text-slate-900">
                     {activeSpec.autoFilename}
                   </code>
 
                   {showFilenameTip && (
                     <div
                       role="tooltip"
-                      className="absolute right-0 bottom-full left-0 z-20 mb-2 rounded-lg border border-slate-700 bg-slate-900 p-2.5 text-[11px] leading-relaxed text-white shadow-lg"
+                      className="absolute right-0 bottom-full left-0 z-20 mb-2 rounded-2xl border border-slate-700 bg-slate-900 p-3 text-[11px] leading-relaxed text-white shadow-xl"
                     >
                       <div className="flex items-start gap-1.5">
                         <Info
@@ -930,7 +879,7 @@ export default function PhotoSignatureResizer({
                   <a
                     href={outputResult.url}
                     download={activeSpec.autoFilename}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-900 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-800"
+                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-500/20 transition-all hover:bg-indigo-700"
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />
                     <span>Download {activeSpec.autoFilename}</span>
@@ -939,7 +888,7 @@ export default function PhotoSignatureResizer({
                   <button
                     type="button"
                     disabled
-                    className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-200 px-4 py-2.5 text-sm font-bold text-slate-500"
+                    className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-2xl bg-slate-200 px-5 py-3.5 text-sm font-bold text-slate-500"
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />
                     <span>Download {activeSpec.autoFilename}</span>

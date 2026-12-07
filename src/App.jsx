@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { Link, Route, Routes, useLocation, useParams } from "react-router-dom";
+import { Lock, Search, ShieldCheck, X } from "lucide-react";
 import Navbar from "./components/Navbar";
 import SponsorBanner from "./components/SponsorBanner";
 import ExamSelector from "./components/ExamSelector";
@@ -31,7 +32,7 @@ const ExamLandingPage = lazy(() => import("./pages/ExamLandingPage"));
 
 function TabLoadingFallback({ label = "Loading tool..." }) {
   return (
-    <div className="flex min-h-[220px] items-center justify-center rounded-xl border border-slate-200 bg-white p-6 text-xs font-medium text-slate-500 shadow-sm">
+    <div className="flex min-h-[220px] items-center justify-center rounded-3xl border border-slate-200/70 bg-white p-6 text-xs font-medium text-slate-500 shadow-xs">
       {label}
     </div>
   );
@@ -57,6 +58,96 @@ const BPSC_PRESET_LINKS = [
   { label: "100 KB PDF Compressor", slug: "bpsc-100kb-pdf-compressor", meta: "Max 100 KB • A4 PDF" },
 ];
 
+const HERO_QUICK_TAGS = [
+  { label: "All Tools", to: "/" },
+  { label: "BPSC Special", to: "/bpsc" },
+  { label: "SSC", to: "/ssc-signature-resizer" },
+  { label: "UPSC", to: "/upsc-photo-resizer" },
+  { label: "PDF < 100KB", to: "/bpsc-100kb-pdf-compressor" },
+  { label: "Dual Signature", to: "/bpsc-dual-signature" },
+];
+
+function HeroSection({ searchQuery, onSearchChange }) {
+  return (
+    <section
+      aria-labelledby="hero-headline"
+      className="relative overflow-hidden rounded-3xl border border-slate-200/70 bg-white px-5 py-8 text-center shadow-xs sm:px-8 sm:py-12"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full bg-indigo-50/80 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -bottom-24 h-64 w-64 rounded-full bg-emerald-50/80 blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-3xl space-y-4">
+        <div
+          role="status"
+          className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-xs font-semibold text-emerald-800"
+        >
+          <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
+          <span>100% Client-Side • Your documents never leave your browser</span>
+        </div>
+
+        <h1
+          id="hero-headline"
+          className="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl"
+        >
+          We make Sarkari exam formatting easy.
+        </h1>
+
+        <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+          Resize photos, whiten signature backgrounds, and compress documents to
+          exact official limits in seconds.
+        </p>
+
+        {/* Centered Search Input */}
+        <div className="mx-auto mt-6 max-w-2xl">
+          <div className="relative">
+            <Search
+              className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-400"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => onSearchChange(e.target.value)}
+              placeholder="Search 80+ exam presets (e.g., BPSC SDM, SSC CGL, UPSC CDS, CTET)..."
+              aria-label="Search 80+ exam presets"
+              className="w-full rounded-2xl border border-slate-200 bg-[#F8FAFC] py-3.5 pr-10 pl-12 text-sm text-slate-900 shadow-inner placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/15 focus:outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => onSearchChange("")}
+                aria-label="Clear search"
+                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+
+          {/* Quick-Tag Pills */}
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+            {HERO_QUICK_TAGS.map((tag) => (
+              <Link
+                key={tag.label}
+                to={tag.to}
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+              >
+                {tag.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ResizerRouteView({
   customConfig,
   onCustomConfigChange,
@@ -64,8 +155,8 @@ function ResizerRouteView({
   isCustomRoute = false,
 }) {
   const { categorySlug } = useParams();
+  const [heroSearchQuery, setHeroSearchQuery] = useState("");
   const categoryId = categorySlug ? categorySlugToId(categorySlug) : null;
-
   const isInvalidCategory = Boolean(categorySlug && !categoryId);
 
   const selectedPresetId = useMemo(() => {
@@ -159,15 +250,22 @@ function ResizerRouteView({
 
   return (
     <>
-      <div className="space-y-5">
+      <HeroSection
+        searchQuery={heroSearchQuery}
+        onSearchChange={setHeroSearchQuery}
+      />
+
+      <div className="space-y-6">
+        <PhotoSignatureResizer
+          activeSpec={activeSpec}
+          onOpenHindiHelper={onOpenHindiHelper}
+        />
         <ExamSelector
           selectedPresetId={selectedPresetId}
           customConfig={customConfig}
           onCustomConfigChange={onCustomConfigChange}
-        />
-        <PhotoSignatureResizer
-          activeSpec={activeSpec}
-          onOpenHindiHelper={onOpenHindiHelper}
+          searchQuery={heroSearchQuery}
+          onSearchQueryChange={setHeroSearchQuery}
         />
       </div>
 
@@ -200,10 +298,10 @@ function BpscRouteView({ onOpenHindiHelper }) {
   return (
     <>
       <div className="space-y-4">
-        <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-3.5 sm:p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="rounded-2xl border border-rose-200 bg-rose-50/70 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="text-[11px] font-bold tracking-wider text-blue-900 uppercase">
+              <span className="text-[11px] font-bold tracking-wider text-rose-700 uppercase">
                 BPSC Presets &amp; Direct Links
               </span>
               <p className="text-xs text-slate-600">
@@ -215,7 +313,7 @@ function BpscRouteView({ onOpenHindiHelper }) {
                 <Link
                   key={item.slug}
                   to={`/${item.slug}`}
-                  className="rounded-lg border border-blue-200 bg-white px-2.5 py-1 text-xs font-semibold text-blue-900 hover:bg-blue-900 hover:text-white"
+                  className="rounded-xl border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-500 hover:text-white"
                 >
                   {item.label} ({item.meta})
                 </Link>
@@ -344,13 +442,13 @@ export default function App() {
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
       <Navbar onOpenHindiHelper={() => setHindiModalOpen(true)} />
       <div className="print:hidden">
         <SponsorBanner />
       </div>
 
-      <main className="mx-auto max-w-6xl space-y-6 px-4 py-5 sm:px-6 sm:py-7">
+      <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
         <Routes>
           <Route
             path="/"
@@ -443,15 +541,117 @@ export default function App() {
         </Routes>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white px-4 py-4 text-center text-xs text-slate-500 print:hidden">
-        <p className="font-semibold text-slate-700">
-          &copy; SarkariFormat — Fast, Private Document Tools for Indian Exam
-          Forms
-        </p>
-        <p className="mt-1 text-[11px] text-slate-500">
-          SarkariFormat processes all files 100% locally in your browser. Zero
-          server uploads.
-        </p>
+      {/* 3-Column Trust & Reassurance Footer */}
+      <footer className="mt-10 border-t border-slate-200/80 bg-white print:hidden">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            {/* Col 1: Security & Privacy Statement */}
+            <div className="space-y-3">
+              <Link to="/" className="inline-flex items-center gap-2">
+                <span className="font-display text-lg font-extrabold tracking-tight text-slate-900">
+                  Sarkari<span className="text-indigo-600">Format</span>
+                </span>
+                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                  100% Client-Side
+                </span>
+              </Link>
+              <p className="text-xs leading-relaxed text-slate-600">
+                All image cropping, background whitening, and PDF compression
+                runs locally inside your browser via HTML5 Canvas and
+                WebAssembly. Zero files are ever uploaded to remote servers.
+              </p>
+              <p className="text-xs font-medium text-slate-500">
+                &copy; SarkariFormat — Fast, Private Document Tools for Indian
+                Exam Forms
+              </p>
+            </div>
+
+            {/* Col 2: Quick Links to Popular Commissions */}
+            <div>
+              <h3 className="font-display text-xs font-bold tracking-wider text-slate-900 uppercase">
+                Popular Commissions &amp; Tools
+              </h3>
+              <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
+                <li>
+                  <Link
+                    to="/bpsc"
+                    className="font-medium text-slate-600 hover:text-indigo-600"
+                  >
+                    BPSC Dual Sign &amp; 100 KB PDF
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/ssc-signature-resizer"
+                    className="font-medium text-slate-600 hover:text-indigo-600"
+                  >
+                    SSC CGL / CHSL Resizer
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/upsc-photo-resizer"
+                    className="font-medium text-slate-600 hover:text-indigo-600"
+                  >
+                    UPSC CSE / OTR Photo
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/rrb-photo-resizer"
+                    className="font-medium text-slate-600 hover:text-indigo-600"
+                  >
+                    Railway RRB NTPC / ALP
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/category/state-pcs"
+                    className="font-medium text-slate-600 hover:text-indigo-600"
+                  >
+                    State PCS (UPPSC / RPSC / MPPSC)
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/checklist"
+                    className="font-medium text-slate-600 hover:text-indigo-600"
+                  >
+                    All Exams Checklist
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Col 3: Privacy, Legal & Open Source */}
+            <div className="space-y-2.5">
+              <h3 className="font-display text-xs font-bold tracking-wider text-slate-900 uppercase">
+                Privacy &amp; Open Source
+              </h3>
+              <ul className="space-y-2 text-xs text-slate-600">
+                <li className="flex items-start gap-2">
+                  <ShieldCheck
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    <strong className="text-slate-800">Privacy Policy:</strong>{" "}
+                    Zero file retention, zero analytics tracking on documents.
+                  </span>
+                </li>
+                <li>
+                  <strong className="text-slate-800">Legal Notice:</strong>{" "}
+                  Independent formatting utility referencing public official
+                  exam notification dimensions.
+                </li>
+                <li>
+                  <strong className="text-slate-800">Open Source Stack:</strong>{" "}
+                  Built with React, pdf.js (Mozilla), pdf-lib, and Tailwind CSS.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </footer>
 
       {hindiModalOpen && (

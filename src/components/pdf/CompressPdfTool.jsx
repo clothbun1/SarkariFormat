@@ -1,11 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Download, FileUp, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { compressPdfFile } from "../../utils/pdfTools";
-import {
-  ExamPresetStrip,
-  PdfProgressBar,
-  PdfResultBadge,
-} from "./PdfUiShared";
+import { ExamPresetStrip, PdfProgressBar } from "./PdfUiShared";
+import { FormAcceptanceCard, SmallpdfDropzone } from "../SmallpdfDropzone";
 
 const COMPRESS_PRESETS = [
   {
@@ -209,42 +206,32 @@ export default function CompressPdfTool({ initialPresetId = "bpsc-100" }) {
         }}
       />
 
-      <div className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-8 text-center">
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-100 text-blue-900">
-          <FileUp className="h-5 w-5" aria-hidden="true" />
-        </div>
-        <p className="mt-2.5 text-sm font-bold text-slate-900">
-          {selectedFile ? selectedFile.name : "Select a PDF certificate or marksheet"}
-        </p>
-        <p className="mt-1 text-xs text-slate-500">
-          Target: {activePreset.label} ({limitText})
-        </p>
-        <div className="mt-4 flex flex-wrap justify-center gap-2">
+      <SmallpdfDropzone
+        accent="emerald"
+        disabled={isBusy}
+        selectedTitle={selectedFile ? selectedFile.name : null}
+        ctaText={selectedFile ? "Choose Another PDF" : "Choose File"}
+        dropHint="or drop your PDF certificate or marksheet here"
+        supportText={`Supports PDF up to 25 MB • Target: ${activePreset.label} (${limitText})`}
+        onClick={() => inputRef.current?.click()}
+        onFiles={(f) => handleFilePick(f)}
+      >
+        {selectedFile && (
           <button
             type="button"
             disabled={isBusy}
-            onClick={() => inputRef.current?.click()}
-            className="rounded-lg bg-blue-900 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+            onClick={() => runCompression(selectedFile)}
+            className="rounded-2xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
           >
-            {selectedFile ? "Choose Another PDF" : "Upload PDF File"}
+            Re-compress with Current Preset
           </button>
-          {selectedFile && (
-            <button
-              type="button"
-              disabled={isBusy}
-              onClick={() => runCompression(selectedFile)}
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
-            >
-              Re-compress with Current Preset
-            </button>
-          )}
-        </div>
-      </div>
+        )}
+      </SmallpdfDropzone>
 
       {error && (
         <div
           role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-800"
+          className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800"
         >
           {error}
         </div>
@@ -253,39 +240,19 @@ export default function CompressPdfTool({ initialPresetId = "bpsc-100" }) {
       {isBusy && <PdfProgressBar progress={progress} />}
 
       {result && !isBusy && (
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-1.5">
-              <PdfResultBadge
-                hitTarget={result.hitTarget}
-                sizeKB={result.compressedKB}
-                limitText={limitText}
-              />
-              <div className="flex flex-wrap gap-3 text-xs text-slate-600">
-                <span>
-                  Original: <strong className="text-slate-900">{result.originalKB} KB</strong>
-                </span>
-                <span>•</span>
-                <span>
-                  Compressed: <strong className="text-blue-900">{result.compressedKB} KB</strong>
-                </span>
-                <span>•</span>
-                <span>
-                  Pages: <strong className="text-slate-900">{result.pageCount}</strong>
-                </span>
-              </div>
-            </div>
-
-            <a
-              href={result.url}
-              download={`${selectedFile.name.replace(/\.pdf$/i, "")}-${effectiveMaxKB}kb.pdf`}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-900 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-800"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download Compressed PDF</span>
-            </a>
-          </div>
-        </div>
+        <FormAcceptanceCard
+          targetLabel={`Target requirement: ${activePreset.label} (${limitText})`}
+          isValid={result.hitTarget}
+          resultLabel={
+            result.hitTarget
+              ? `✓ ${result.compressedKB} KB (100% Portal Compliant)`
+              : `Best achieved: ${result.compressedKB} KB (${limitText})`
+          }
+          metaLine={`Original: ${result.originalKB} KB • Compressed: ${result.compressedKB} KB • ${result.pageCount} page(s)`}
+          downloadUrl={result.url}
+          downloadFilename={`${selectedFile.name.replace(/\.pdf$/i, "")}-${effectiveMaxKB}kb.pdf`}
+          downloadText="Download Compressed PDF"
+        />
       )}
     </div>
   );

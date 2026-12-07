@@ -14,7 +14,7 @@ export function ExamPresetStrip({
   showMinMaxCustom = false,
 }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5">
+    <div className="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-bold tracking-wider text-slate-600 uppercase">
           Select Exam Preset
@@ -33,10 +33,10 @@ export function ExamPresetStrip({
               type="button"
               onClick={() => onSelect(preset)}
               aria-pressed={active}
-              className={`flex flex-col items-start rounded-lg border px-3 py-2 text-left transition-all ${
+              className={`flex flex-col items-start rounded-2xl border px-3.5 py-2.5 text-left transition-all ${
                 active
-                  ? "border-blue-900 bg-blue-900 text-white shadow-xs"
-                  : "border-slate-200 bg-white text-slate-800 hover:border-blue-400"
+                  ? "border-emerald-600 bg-emerald-600 text-white shadow-sm shadow-emerald-500/20"
+                  : "border-slate-200 bg-white text-slate-800 hover:border-emerald-400"
               }`}
             >
               <span className="text-xs font-bold">{preset.label}</span>

@@ -1,52 +1,70 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
-  ShieldCheck,
-  Image as ImageIcon,
+  LayoutGrid,
   FileCheck2,
-  FileText,
+  Image as ImageIcon,
+  PenTool,
+  Minimize2,
   ClipboardCheck,
   Languages,
-  Lock,
+  Sparkles,
 } from "lucide-react";
 
 export const NAV_TABS = [
   {
-    id: "resizer",
+    id: "all-tools",
     to: "/",
-    label: "Photo & Signature Resizer",
-    shortLabel: "Photo & Sign",
-    icon: ImageIcon,
+    label: "All Tools",
+    icon: LayoutGrid,
+    iconColor: "text-blue-600",
     matchPaths: (pathname) =>
       pathname === "/" ||
       pathname.startsWith("/category/") ||
       pathname === "/custom-resizer",
   },
   {
-    id: "bpsc-kit",
+    id: "bpsc-tools",
     to: "/bpsc",
-    label: "BPSC Kit (Dual Sign + 100KB PDF)",
-    shortLabel: "BPSC Kit",
+    label: "BPSC Tools",
     icon: FileCheck2,
+    iconColor: "text-rose-500",
     matchPaths: (pathname) =>
       pathname === "/bpsc" ||
       pathname === "/bpsc-kit" ||
-      pathname === "/bpsc-dual-signature",
+      pathname === "/bpsc-dual-signature" ||
+      pathname === "/bpsc-100kb-pdf-compressor",
   },
   {
-    id: "pdf-problem",
-    to: "/pdf-tools",
-    label: "PDF Problem",
-    shortLabel: "PDF Problem",
-    icon: FileText,
+    id: "photo-resizer",
+    to: "/ssc-photo-resizer",
+    label: "Photo Resizer",
+    icon: ImageIcon,
+    iconColor: "text-blue-600",
+    matchPaths: (pathname) => pathname === "/ssc-photo-resizer",
+  },
+  {
+    id: "signature-whitener",
+    to: "/ssc-signature-resizer",
+    label: "Signature Whitener",
+    icon: PenTool,
+    iconColor: "text-indigo-600",
+    matchPaths: (pathname) => pathname === "/ssc-signature-resizer",
+  },
+  {
+    id: "pdf-compress",
+    to: "/pdf-tools/compress",
+    label: "PDF Compress",
+    icon: Minimize2,
+    iconColor: "text-emerald-600",
     matchPaths: (pathname) =>
       pathname.startsWith("/pdf-tools") || pathname === "/pdf-problem",
   },
   {
     id: "checklist",
     to: "/checklist",
-    label: "All Exams Checklist",
-    shortLabel: "Checklist",
+    label: "Checklist",
     icon: ClipboardCheck,
+    iconColor: "text-amber-600",
     matchPaths: (pathname) => pathname.startsWith("/checklist"),
   },
 ];
@@ -55,89 +73,81 @@ export default function Navbar({ onOpenHindiHelper }) {
   const { pathname } = useLocation();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur print:hidden">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Top Row: Brand + Green Trust Badge */}
-        <div className="flex flex-col gap-2.5 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-900 text-white shadow-sm">
-              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+    <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/90 shadow-xs backdrop-blur-md print:hidden">
+      <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-2.5 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+        {/* Left: Dual-Tone Logo + Free & Private Pill */}
+        <div className="flex shrink-0 items-center justify-between gap-2.5">
+          <Link to="/" className="group flex shrink-0 items-center gap-2.5">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 via-blue-600 to-emerald-500 text-white shadow-md shadow-indigo-500/20 transition-transform group-hover:scale-105">
+              <Sparkles className="h-4.5 w-4.5" aria-hidden="true" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-lg font-bold tracking-tight text-slate-900">
-                  SarkariFormat
-                </span>
-                <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[11px] font-semibold text-blue-900 ring-1 ring-blue-200">
-                  Latest Specs
-                </span>
-              </div>
-              <p className="text-xs text-slate-500">
-                100% Client-Side Official Exam Document Formatter
-              </p>
+            <div className="flex items-center gap-2 whitespace-nowrap">
+              <span className="font-display text-lg font-extrabold tracking-tight text-slate-900 xl:text-xl">
+                Sarkari<span className="text-indigo-600">Format</span>
+              </span>
+              <span className="inline-flex shrink-0 items-center rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                Free &amp; Private
+              </span>
             </div>
           </Link>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {onOpenHindiHelper && (
-              <button
-                type="button"
-                onClick={onOpenHindiHelper}
-                className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-900 transition-colors hover:bg-blue-100"
-              >
-                <Languages className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>अ/A Hindi</span>
-              </button>
-            )}
-            <div
-              className="inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800"
-              role="status"
+          {onOpenHindiHelper && (
+            <button
+              type="button"
+              onClick={onOpenHindiHelper}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-100 lg:hidden"
             >
-              <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
-              <span>100% Private — Processed locally in your browser</span>
-            </div>
-          </div>
+              <Languages className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>अ/A Hindi</span>
+            </button>
+          )}
         </div>
 
-        {/* Navigation Tabs */}
-        <nav
-          aria-label="SarkariFormat tools"
-          className="grid grid-cols-2 gap-1.5 pb-3 sm:-mb-px sm:flex sm:gap-2 sm:overflow-x-auto sm:pb-0"
-        >
-          {NAV_TABS.map((tab) => {
-            const Icon = tab.icon;
-            const customActive = tab.matchPaths(pathname);
-            return (
-              <NavLink
-                key={tab.id}
-                to={tab.to}
-                end={tab.to === "/"}
-                aria-current={customActive ? "page" : undefined}
-                className={({ isActive }) => {
-                  const active = isActive || customActive;
-                  return `group inline-flex items-center justify-center gap-1 rounded-lg border px-2 py-2 text-[11px] font-semibold transition-colors sm:shrink-0 sm:justify-start sm:gap-2 sm:rounded-none sm:border-0 sm:border-b-2 sm:px-4 sm:py-2.5 sm:text-sm ${
-                    active
-                      ? "border-blue-900 bg-blue-50 text-blue-900 sm:bg-transparent"
-                      : "border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-slate-900 sm:border-transparent sm:bg-transparent"
-                  }`;
-                }}
-              >
-                <Icon
-                  className={`h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4 ${
-                    customActive
-                      ? "text-blue-900"
-                      : "text-slate-400 group-hover:text-slate-600"
-                  }`}
-                  aria-hidden="true"
-                />
-                <span className="truncate sm:hidden">{tab.shortLabel}</span>
-                <span className="hidden whitespace-nowrap sm:inline">
-                  {tab.label}
-                </span>
-              </NavLink>
-            );
-          })}
-        </nav>
+        {/* Center / Right: Smallpdf-style Pill NavLinks + Hindi Helper */}
+        <div className="flex min-w-0 items-center justify-between gap-2">
+          <nav
+            aria-label="SarkariFormat tools"
+            className="flex flex-1 items-center gap-1 overflow-x-auto pb-0.5 sm:gap-1 lg:overflow-visible lg:pb-0"
+          >
+            {NAV_TABS.map((tab) => {
+              const Icon = tab.icon;
+              const isMatched = tab.matchPaths(pathname);
+              return (
+                <NavLink
+                  key={tab.id}
+                  to={tab.to}
+                  end={tab.to === "/"}
+                  aria-current={isMatched ? "page" : undefined}
+                  className={({ isActive }) => {
+                    const active = isActive || isMatched;
+                    return `inline-flex shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs transition-all xl:px-3 xl:text-[13px] ${
+                      active
+                        ? "bg-slate-100 font-semibold text-slate-900 shadow-2xs"
+                        : "font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                    }`;
+                  }}
+                >
+                  <Icon
+                    className={`h-4 w-4 shrink-0 ${tab.iconColor}`}
+                    aria-hidden="true"
+                  />
+                  <span className="whitespace-nowrap">{tab.label}</span>
+                </NavLink>
+              );
+            })}
+          </nav>
+
+          {onOpenHindiHelper && (
+            <button
+              type="button"
+              onClick={onOpenHindiHelper}
+              className="hidden shrink-0 items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-100 lg:inline-flex"
+            >
+              <Languages className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>अ/A Hindi</span>
+            </button>
+          )}
+        </div>
       </div>
     </header>
   );

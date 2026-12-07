@@ -20,7 +20,8 @@ import {
 } from "../utils/imageProcessor";
 import { estimateOptimalThreshold } from "../utils/signatureCleaner";
 import { compressPdfFile } from "../utils/pdfTools";
-import { PdfProgressBar, PdfResultBadge } from "./pdf/PdfUiShared";
+import { PdfProgressBar } from "./pdf/PdfUiShared";
+import { FormAcceptanceCard, SmallpdfDropzone } from "./SmallpdfDropzone";
 
 const SIGN_WIDTH = 300;
 const SIGN_HEIGHT = 180;
@@ -186,29 +187,31 @@ function BpscSignatureCard({
   }, [showCropper, sourceUrl, cropPixels, cleanPaper, cleanThreshold, processCrop]);
 
   return (
-    <article className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+    <article className="flex flex-col justify-between rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs">
       <div>
-        <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3.5">
           <div>
-            <span className="inline-block rounded bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-blue-900 ring-1 ring-blue-200">
+            <span className="inline-block rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-bold text-rose-700">
               {badgeLabel}
             </span>
-            <h2 className="mt-1.5 text-sm font-bold text-slate-900">{title}</h2>
+            <h2 className="mt-1.5 font-display text-sm font-bold text-slate-900">
+              {title}
+            </h2>
             <p className="text-[11px] text-slate-500">{subtitle}</p>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-end gap-1.5">
             {onOpenHindiHelper && (
               <button
                 type="button"
                 onClick={onOpenHindiHelper}
                 title="Open English to Hindi Transliterator"
-                className="inline-flex items-center gap-1 rounded border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-900 hover:bg-blue-100"
+                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-100"
               >
-                <Languages className="h-3 w-3" aria-hidden="true" />
+                <Languages className="h-3 w-3 shrink-0" aria-hidden="true" />
                 <span>अ/A Hindi</span>
               </button>
             )}
-            <code className="shrink-0 rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-800">
+            <code className="shrink-0 rounded-lg bg-slate-100 px-2 py-1 font-mono text-[11px] font-semibold text-slate-800">
               {filename}
             </code>
           </div>
@@ -227,45 +230,18 @@ function BpscSignatureCard({
           }}
         />
 
-        {/* Empty State: Clickable & Draggable Dropzone */}
+        {/* Empty State: Smallpdf-style Compact Dropzone */}
         {!sourceUrl && !isProcessing && (
-          <div
-            role="button"
-            tabIndex={0}
-            aria-label={`Upload ${title} — Click to upload or drag and drop`}
-            onClick={() => inputRef.current?.click()}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                inputRef.current?.click();
-              }
-            }}
-            onDragOver={(e) => {
-              e.preventDefault();
-              setIsDragging(true);
-            }}
-            onDragLeave={() => setIsDragging(false)}
-            onDrop={(e) => {
-              e.preventDefault();
-              setIsDragging(false);
-              const f = e.dataTransfer?.files?.[0];
-              if (f) handleFile(f);
-            }}
-            className={`mt-4 flex min-h-48 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-4 py-6 text-center transition-colors ${
-              isDragging
-                ? "border-blue-900 bg-blue-50"
-                : "border-slate-300 bg-slate-50 hover:border-blue-400 hover:bg-slate-100/70"
-            }`}
-          >
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-900">
-              <ImagePlus className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <p className="mt-2.5 text-xs font-bold text-slate-900">
-              Click to upload or drag &amp; drop
-            </p>
-            <p className="mt-1 text-[11px] text-slate-500">
-              Auto-crops to 300×180 px • 5–20 KB (~14 KB)
-            </p>
+          <div className="mt-4">
+            <SmallpdfDropzone
+              compact
+              accent="rose"
+              ctaText="Choose File"
+              dropHint="or drop signature image here"
+              supportText="Supports JPG, PNG • 300×180 px (5–20 KB)"
+              onClick={() => inputRef.current?.click()}
+              onFiles={(f) => handleFile(f)}
+            />
           </div>
         )}
 
@@ -485,29 +461,29 @@ function BpscPdfCompressCard() {
   };
 
   return (
-    <article className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+    <article className="flex flex-col justify-between rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs">
       <div>
-        <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+        <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3.5">
           <div>
-            <span className="inline-block rounded bg-indigo-50 px-2 py-0.5 text-[11px] font-bold text-indigo-900 ring-1 ring-indigo-200">
+            <span className="inline-block rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
               Documents PDF
             </span>
-            <h2 className="mt-1.5 text-sm font-bold text-slate-900">
+            <h2 className="mt-1.5 font-display text-sm font-bold text-slate-900">
               100 KB Certificate PDF Compressor
             </h2>
             <p className="text-[11px] text-slate-500">
               10th Marksheet, Domicile &amp; Caste PDFs under 100 KB
             </p>
           </div>
-          <span className="shrink-0 rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-800">
+          <span className="shrink-0 rounded-lg bg-slate-100 px-2 py-1 font-mono text-[11px] font-semibold text-slate-800">
             ≤100 KB
           </span>
         </div>
 
         {/* Grayscale Document Enhance Toggle */}
-        <label className="mt-3 flex cursor-pointer items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
+        <label className="mt-3 flex cursor-pointer items-center justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-xs">
           <span className="inline-flex items-center gap-1.5 font-semibold text-slate-700">
-            <Sparkles className="h-3.5 w-3.5 text-blue-900" aria-hidden="true" />
+            <Sparkles className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
             <span>Grayscale Text Enhance</span>
           </span>
           <input
@@ -518,7 +494,7 @@ function BpscPdfCompressCard() {
               setGrayscaleEnhance(next);
               if (selectedFile) runCompress(selectedFile, next);
             }}
-            className="h-4 w-4 rounded border-slate-300 text-blue-900"
+            className="h-4 w-4 rounded border-slate-300 text-emerald-600"
           />
         </label>
 
@@ -537,43 +513,16 @@ function BpscPdfCompressCard() {
 
         {/* Empty State */}
         {!selectedFile && !isProcessing && (
-          <div
-            role="button"
-            tabIndex={0}
-            aria-label="Upload Certificate PDF — Click to upload or drag and drop"
-            onClick={() => inputRef.current?.click()}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                inputRef.current?.click();
-              }
-            }}
-            onDragOver={(e) => {
-              e.preventDefault();
-              setIsDragging(true);
-            }}
-            onDragLeave={() => setIsDragging(false)}
-            onDrop={(e) => {
-              e.preventDefault();
-              setIsDragging(false);
-              const f = e.dataTransfer?.files?.[0];
-              if (f) handleFile(f);
-            }}
-            className={`mt-3 flex min-h-40 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-4 py-6 text-center transition-colors ${
-              isDragging
-                ? "border-blue-900 bg-blue-50"
-                : "border-slate-300 bg-slate-50 hover:border-blue-400 hover:bg-slate-100/70"
-            }`}
-          >
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-900">
-              <FileUp className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <p className="mt-2.5 text-xs font-bold text-slate-900">
-              Click to upload or drag &amp; drop PDF
-            </p>
-            <p className="mt-1 text-[11px] text-slate-500">
-              Auto-scales strictly under 100 KB (~85–95 KB)
-            </p>
+          <div className="mt-3">
+            <SmallpdfDropzone
+              compact
+              accent="emerald"
+              ctaText="Choose File"
+              dropHint="or drop certificate PDF here"
+              supportText="Supports PDF up to 25 MB • Strictly < 100 KB"
+              onClick={() => inputRef.current?.click()}
+              onFiles={(f) => handleFile(f)}
+            />
           </div>
         )}
 
@@ -586,22 +535,17 @@ function BpscPdfCompressCard() {
 
         {/* Ready State */}
         {result && !isProcessing && (
-          <div className="mt-3 space-y-2.5 rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <PdfResultBadge
-              hitTarget={result.hitTarget}
-              sizeKB={result.compressedKB}
-              limitText="Max 100 KB"
+          <div className="mt-3">
+            <FormAcceptanceCard
+              targetLabel={`BPSC Certificate PDF: Max 100 KB • ${selectedFile?.name}`}
+              isValid={result.hitTarget}
+              resultLabel={
+                result.hitTarget
+                  ? `✓ ${result.compressedKB} KB (100% Portal Compliant)`
+                  : `Best achieved: ${result.compressedKB} KB (Max 100 KB)`
+              }
+              metaLine={`${result.originalKB} KB → ${result.compressedKB} KB • ${result.pageCount} page(s)`}
             />
-            <div className="text-[11px] text-slate-600">
-              <p className="truncate font-semibold text-slate-900">
-                {selectedFile?.name}
-              </p>
-              <p className="mt-0.5">
-                {result.originalKB} KB →{" "}
-                <strong className="text-blue-900">{result.compressedKB} KB</strong>{" "}
-                • {result.pageCount} page{result.pageCount > 1 ? "s" : ""}
-              </p>
-            </div>
           </div>
         )}
 
@@ -643,12 +587,12 @@ export default function BpscKitTab({ onOpenHindiHelper }) {
   return (
     <section aria-labelledby="bpsc-kit-heading" className="space-y-4">
       {/* Top BPSC Webcam Notice & Privacy Header */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <div className="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs sm:p-6">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1
               id="bpsc-kit-heading"
-              className="text-lg font-bold text-slate-900 sm:text-xl"
+              className="font-display text-xl font-extrabold text-slate-900 sm:text-2xl"
             >
               BPSC Kit (Dual Signatures + 100 KB PDF)
             </h1>
@@ -658,16 +602,16 @@ export default function BpscKitTab({ onOpenHindiHelper }) {
           </div>
           <div
             role="status"
-            className="inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800"
+            className="inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-700"
           >
-            <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
+            <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
             <span>100% Private — Processed locally in your browser</span>
           </div>
         </div>
 
         <div
           role="note"
-          className="mt-3.5 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-950"
+          className="mt-4 flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-950"
         >
           <AlertTriangle
             className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"

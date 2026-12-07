@@ -13,7 +13,10 @@ import {
   Lock,
   ShieldAlert,
 } from "lucide-react";
-import { findSeoLandingBySlug } from "../data/examPresets";
+import {
+  findSeoLandingBySlug,
+  resolveCanonicalSlug,
+} from "../data/examPresets";
 import { buildLandingSeoContent } from "../utils/examSeoContent";
 import { applyLandingPageSeo } from "../utils/seoHelper";
 import PhotoSignatureResizer from "../components/PhotoSignatureResizer";
@@ -41,9 +44,11 @@ const POPULAR_LINKS = [
 
 export default function ExamLandingPage({ onOpenHindiHelper }) {
   const { slug } = useParams();
-  const match = useMemo(() => findSeoLandingBySlug(slug), [slug]);
-
-  const pageContent = useMemo(() => buildLandingSeoContent(slug), [slug]);
+  const canonicalSlug = useMemo(() => resolveCanonicalSlug(slug), [slug]);
+  const pageContent = useMemo(
+    () => buildLandingSeoContent(canonicalSlug),
+    [canonicalSlug]
+  );
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -64,12 +69,12 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
     applyLandingPageSeo({
       title: pageContent.metaTitle,
       description: pageContent.metaDescription,
-      slug,
+      slug: canonicalSlug,
       faqs: pageContent.faqs,
       imagePath: pageContent.ogImagePath,
       imageAlt: pageContent.ogImageAlt,
     });
-  }, [pageContent, slug]);
+  }, [pageContent, canonicalSlug, slug]);
 
   if (!pageContent) {
     return (

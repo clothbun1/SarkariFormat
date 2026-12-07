@@ -129,6 +129,53 @@ export function applyHomepageSeo() {
   upsertJsonLd("sarkariformat-schema-faq", null);
 }
 
+export function applySectionSeo({
+  title,
+  description,
+  pathname = "/",
+  imagePath = "/og-image.png",
+  imageAlt,
+}) {
+  const normalizedPath = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  const canonicalUrl = `${CANONICAL_ORIGIN}${normalizedPath}`;
+  const imageUrl = resolveImageUrl(imagePath);
+  const canonicalImageUrl = resolveCanonicalImageUrl(imagePath);
+  const resolvedAlt =
+    imageAlt ||
+    `${title.split(" | ")[0]} — Official Indian Exam Document Formatter on SarkariFormat`;
+
+  document.title = title;
+  upsertMeta("name", "description", description);
+  upsertCanonical(canonicalUrl);
+  applySocialMeta({
+    title,
+    description,
+    url: canonicalUrl,
+    imageUrl,
+    imageAlt: resolvedAlt,
+  });
+
+  upsertJsonLd("sarkariformat-schema-software", {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "SarkariFormat",
+    alternateName: title.split(" | ")[0],
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any",
+    image: canonicalImageUrl,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "INR",
+    },
+    description,
+    url: CANONICAL_ORIGIN,
+    mainEntityOfPage: canonicalUrl,
+  });
+
+  upsertJsonLd("sarkariformat-schema-faq", null);
+}
+
 export function applyLandingPageSeo({
   title,
   description,

@@ -1,7 +1,12 @@
-import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { useMemo } from "react";
+import { Link, NavLink, useParams } from "react-router-dom";
 import { Table2, ArrowUpRight, AlertTriangle } from "lucide-react";
-import { EXAM_CATEGORIES, EXAM_PRESETS } from "../data/examPresets";
+import {
+  EXAM_CATEGORIES,
+  EXAM_PRESETS,
+  categoryIdToSlug,
+  categorySlugToId,
+} from "../data/examPresets";
 
 const CATEGORY_BADGE_STYLES = {
   Central: "bg-blue-50 text-blue-900 ring-blue-200",
@@ -14,21 +19,14 @@ const CATEGORY_BADGE_STYLES = {
   "CET & Forest": "bg-teal-50 text-teal-900 ring-teal-200",
 };
 
-export default function ExamReferenceTable({
-  selectedPresetId,
-  onSelectPreset,
-}) {
-  const [categoryFilter, setCategoryFilter] = useState("ALL");
+export default function ExamReferenceTable({ selectedPresetId }) {
+  const { categorySlug } = useParams();
+  const categoryFilter = categorySlugToId(categorySlug) || "ALL";
 
   const rows = useMemo(() => {
     if (categoryFilter === "ALL") return EXAM_PRESETS;
     return EXAM_PRESETS.filter((p) => p.category === categoryFilter);
   }, [categoryFilter]);
-
-  const handleUsePreset = (id) => {
-    onSelectPreset(id);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   return (
     <section
@@ -54,14 +52,14 @@ export default function ExamReferenceTable({
           </div>
         </div>
 
-        <div
+        <nav
           className="flex flex-wrap items-center gap-1.5"
-          role="group"
           aria-label="Filter reference table by category"
         >
-          <button
-            type="button"
-            onClick={() => setCategoryFilter("ALL")}
+          <NavLink
+            to="/"
+            end
+            aria-current={categoryFilter === "ALL" ? "page" : undefined}
             className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
               categoryFilter === "ALL"
                 ? "bg-blue-900 text-white"
@@ -69,12 +67,12 @@ export default function ExamReferenceTable({
             }`}
           >
             All ({EXAM_PRESETS.length})
-          </button>
+          </NavLink>
           {EXAM_CATEGORIES.map((cat) => (
-            <button
+            <NavLink
               key={cat.id}
-              type="button"
-              onClick={() => setCategoryFilter(cat.id)}
+              to={`/category/${categoryIdToSlug(cat.id)}`}
+              aria-current={categoryFilter === cat.id ? "page" : undefined}
               className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
                 categoryFilter === cat.id
                   ? "bg-blue-900 text-white"
@@ -82,9 +80,9 @@ export default function ExamReferenceTable({
               }`}
             >
               {cat.id}
-            </button>
+            </NavLink>
           ))}
-        </div>
+        </nav>
       </div>
 
       <div className="overflow-x-auto">
@@ -169,27 +167,18 @@ export default function ExamReferenceTable({
                     )}
                   </td>
                   <td className="px-4 py-2.5 text-right whitespace-nowrap">
-                    <div className="inline-flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => handleUsePreset(preset.id)}
-                        className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                          isSelected
-                            ? "bg-blue-900 text-white"
-                            : "border border-slate-300 bg-white text-slate-700 hover:border-blue-900 hover:text-blue-900"
-                        }`}
-                      >
-                        <span>{isSelected ? "Active" : "Select"}</span>
-                      </button>
-                      <Link
-                        to={`/${preset.slug}`}
-                        title={`Open dedicated ${preset.exam} ${preset.docType} page`}
-                        className="inline-flex items-center gap-0.5 rounded-md border border-blue-200 bg-blue-50 px-2 py-1 text-[11px] font-semibold text-blue-900 hover:bg-blue-100"
-                      >
-                        <span>Page</span>
-                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                      </Link>
-                    </div>
+                    <Link
+                      to={`/${preset.slug}`}
+                      title={`Open ${preset.exam} ${preset.docType} tool`}
+                      className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                        isSelected
+                          ? "bg-blue-900 text-white"
+                          : "border border-blue-200 bg-blue-50 text-blue-900 hover:bg-blue-900 hover:text-white"
+                      }`}
+                    >
+                      <span>{isSelected ? "Active" : "Open Tool"}</span>
+                      <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                    </Link>
                   </td>
                 </tr>
               );

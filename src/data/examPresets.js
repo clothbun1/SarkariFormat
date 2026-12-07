@@ -1553,12 +1553,81 @@ export function formatCmDimensions(widthPx, heightPx, dpi = 200) {
   return `${wCm} × ${hCm} cm`;
 }
 
+export const CATEGORY_SLUG_MAP = {
+  Central: "central",
+  "State PCS": "state-pcs",
+  Police: "police",
+  Teaching: "teaching",
+  Defence: "defence",
+  "Entrance / NTA": "entrance-nta",
+  "Law & Judiciary": "law-judiciary",
+  "CET & Forest": "cet-forest",
+};
+
+export function categoryIdToSlug(categoryId) {
+  return (
+    CATEGORY_SLUG_MAP[categoryId] ||
+    String(categoryId || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+  );
+}
+
+export function categorySlugToId(slug) {
+  const normalized = String(slug || "").toLowerCase().trim();
+  const entry = Object.entries(CATEGORY_SLUG_MAP).find(
+    ([, val]) => val === normalized
+  );
+  return entry ? entry[0] : null;
+}
+
+export const EXAM_SHORTHAND_ALIASES = {
+  ssc: "ssc-signature-resizer",
+  upsc: "upsc-photo-resizer",
+  ibps: "ibps-sbi-photo-resizer",
+  sbi: "ibps-sbi-photo-resizer",
+  rrb: "rrb-photo-resizer",
+  "india-post": "india-post-gds-photo-resizer",
+  uppsc: "uppsc-photo-resizer",
+  rpsc: "rpsc-photo-resizer",
+  mpsc: "mpsc-photo-resizer",
+  mppsc: "mppsc-photo-resizer",
+  tnpsc: "tnpsc-photo-resizer",
+  wbpsc: "wbpsc-photo-resizer",
+  "up-police": "up-police-photo-resizer",
+  "bihar-police": "bihar-police-photo-resizer",
+  "delhi-police": "delhi-police-signature-resizer",
+  ctet: "ctet-photo-resizer",
+  "bihar-stet": "bihar-stet-photo-resizer",
+  agniveer: "army-agniveer-photo-resizer",
+  "agniveer-vayu": "agniveer-vayu-photo-resizer",
+  afcat: "afcat-photo-resizer",
+  neet: "neet-ug-passport-photo-resizer",
+  jee: "jee-main-photo-resizer",
+  cuet: "cuet-ug-photo-resizer",
+  gate: "gate-photo-resizer",
+  clat: "clat-photo-resizer",
+  aibe: "aibe-photo-resizer",
+  djs: "djs-photo-resizer",
+  upsssc: "upsssc-pet-photo-resizer",
+  hssc: "hssc-cet-photo-resizer",
+  "rajasthan-cet": "rajasthan-cet-photo-resizer",
+  nta: "nta-passport-photo-resizer",
+};
+
+export function resolveCanonicalSlug(slug) {
+  const normalized = String(slug || "").toLowerCase().trim();
+  return EXAM_SHORTHAND_ALIASES[normalized] || normalized;
+}
+
 export function findSeoLandingBySlug(slug) {
-  const toolLanding = SEO_TOOL_LANDINGS.find((item) => item.slug === slug);
+  const normalized = String(slug || "").toLowerCase().trim();
+  const toolLanding = SEO_TOOL_LANDINGS.find((item) => item.slug === normalized);
   if (toolLanding) {
     return { type: "tool", data: toolLanding };
   }
-  const preset = EXAM_PRESETS.find((item) => item.slug === slug);
+  const preset = EXAM_PRESETS.find((item) => item.slug === normalized);
   if (preset) {
     return { type: "preset", data: preset };
   }

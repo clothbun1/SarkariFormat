@@ -1,3 +1,4 @@
+import { Link, NavLink, useLocation } from "react-router-dom";
 import {
   ShieldCheck,
   Image as ImageIcon,
@@ -11,41 +12,54 @@ import {
 export const NAV_TABS = [
   {
     id: "resizer",
+    to: "/",
     label: "Photo & Signature Resizer",
     shortLabel: "Photo & Sign",
     icon: ImageIcon,
+    matchPaths: (pathname) =>
+      pathname === "/" ||
+      pathname.startsWith("/category/") ||
+      pathname === "/custom-resizer",
   },
   {
     id: "bpsc-kit",
+    to: "/bpsc",
     label: "BPSC Kit (Dual Sign + 100KB PDF)",
     shortLabel: "BPSC Kit",
     icon: FileCheck2,
+    matchPaths: (pathname) =>
+      pathname === "/bpsc" ||
+      pathname === "/bpsc-kit" ||
+      pathname === "/bpsc-dual-signature",
   },
   {
     id: "pdf-problem",
+    to: "/pdf-tools",
     label: "PDF Problem",
     shortLabel: "PDF Problem",
     icon: FileText,
+    matchPaths: (pathname) =>
+      pathname.startsWith("/pdf-tools") || pathname === "/pdf-problem",
   },
   {
     id: "checklist",
+    to: "/checklist",
     label: "All Exams Checklist",
     shortLabel: "Checklist",
     icon: ClipboardCheck,
+    matchPaths: (pathname) => pathname.startsWith("/checklist"),
   },
 ];
 
-export default function Navbar({
-  activeTab,
-  onTabChange,
-  onOpenHindiHelper,
-}) {
+export default function Navbar({ onOpenHindiHelper }) {
+  const { pathname } = useLocation();
+
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur print:hidden">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Top Row: Brand + Green Trust Badge */}
         <div className="flex flex-col gap-2.5 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2.5">
+          <Link to="/" className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-900 text-white shadow-sm">
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             </div>
@@ -62,7 +76,7 @@ export default function Navbar({
                 100% Client-Side Official Exam Document Formatter
               </p>
             </div>
-          </div>
+          </Link>
 
           <div className="flex flex-wrap items-center gap-2">
             {onOpenHindiHelper && (
@@ -92,22 +106,25 @@ export default function Navbar({
         >
           {NAV_TABS.map((tab) => {
             const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
+            const customActive = tab.matchPaths(pathname);
             return (
-              <button
+              <NavLink
                 key={tab.id}
-                type="button"
-                onClick={() => onTabChange(tab.id)}
-                aria-current={isActive ? "page" : undefined}
-                className={`group inline-flex items-center justify-center gap-1 rounded-lg border px-2 py-2 text-[11px] font-semibold transition-colors sm:shrink-0 sm:justify-start sm:gap-2 sm:rounded-none sm:border-0 sm:border-b-2 sm:px-4 sm:py-2.5 sm:text-sm ${
-                  isActive
-                    ? "border-blue-900 bg-blue-50 text-blue-900 sm:bg-transparent"
-                    : "border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-slate-900 sm:border-transparent sm:bg-transparent"
-                }`}
+                to={tab.to}
+                end={tab.to === "/"}
+                aria-current={customActive ? "page" : undefined}
+                className={({ isActive }) => {
+                  const active = isActive || customActive;
+                  return `group inline-flex items-center justify-center gap-1 rounded-lg border px-2 py-2 text-[11px] font-semibold transition-colors sm:shrink-0 sm:justify-start sm:gap-2 sm:rounded-none sm:border-0 sm:border-b-2 sm:px-4 sm:py-2.5 sm:text-sm ${
+                    active
+                      ? "border-blue-900 bg-blue-50 text-blue-900 sm:bg-transparent"
+                      : "border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-slate-900 sm:border-transparent sm:bg-transparent"
+                  }`;
+                }}
               >
                 <Icon
                   className={`h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4 ${
-                    isActive
+                    customActive
                       ? "text-blue-900"
                       : "text-slate-400 group-hover:text-slate-600"
                   }`}
@@ -117,7 +134,7 @@ export default function Navbar({
                 <span className="hidden whitespace-nowrap sm:inline">
                   {tab.label}
                 </span>
-              </button>
+              </NavLink>
             );
           })}
         </nav>

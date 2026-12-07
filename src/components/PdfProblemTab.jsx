@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { NavLink, useParams } from "react-router-dom";
 import {
   Combine,
   Crop,
@@ -23,7 +23,7 @@ import RotatePdfTool from "./pdf/RotatePdfTool";
 import CropPdfTool from "./pdf/CropPdfTool";
 import PdfToPngTool from "./pdf/PdfToPngTool";
 
-const TOOL_GROUPS = [
+export const PDF_TOOL_GROUPS = [
   {
     groupLabel: "Core Tools",
     tools: [
@@ -51,16 +51,17 @@ const TOOL_GROUPS = [
   },
 ];
 
-export default function PdfProblemTab({ requestedSubTool = null }) {
-  const [activeSubTool, setActiveSubTool] = useState(
-    requestedSubTool?.tool || "compress"
-  );
+const VALID_SUBTOOLS = new Set(
+  PDF_TOOL_GROUPS.flatMap((g) => g.tools.map((t) => t.id))
+);
 
-  useEffect(() => {
-    if (requestedSubTool?.tool) {
-      setActiveSubTool(requestedSubTool.tool);
-    }
-  }, [requestedSubTool]);
+export default function PdfProblemTab({ initialSubTool = "compress" }) {
+  const { subTool } = useParams();
+  const activeSubTool = VALID_SUBTOOLS.has(subTool)
+    ? subTool
+    : VALID_SUBTOOLS.has(initialSubTool)
+      ? initialSubTool
+      : "compress";
 
   return (
     <section aria-labelledby="pdf-problem-heading" className="space-y-4">
@@ -89,12 +90,11 @@ export default function PdfProblemTab({ requestedSubTool = null }) {
         </div>
 
         {/* Two Compact Sub-Navigation Groups */}
-        <div
-          role="tablist"
+        <nav
           aria-label="PDF Problem utilities"
           className="mt-4 space-y-2.5 border-t border-slate-100 pt-3.5"
         >
-          {TOOL_GROUPS.map((group) => (
+          {PDF_TOOL_GROUPS.map((group) => (
             <div
               key={group.groupLabel}
               className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2.5"
@@ -107,12 +107,10 @@ export default function PdfProblemTab({ requestedSubTool = null }) {
                   const Icon = tool.icon;
                   const active = activeSubTool === tool.id;
                   return (
-                    <button
+                    <NavLink
                       key={tool.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setActiveSubTool(tool.id)}
+                      to={`/pdf-tools/${tool.id}`}
+                      aria-current={active ? "page" : undefined}
                       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
                         active
                           ? "border-blue-900 bg-blue-900 text-white shadow-xs"
@@ -128,13 +126,13 @@ export default function PdfProblemTab({ requestedSubTool = null }) {
                       ) : (
                         <span>{tool.label}</span>
                       )}
-                    </button>
+                    </NavLink>
                   );
                 })}
               </div>
             </div>
           ))}
-        </div>
+        </nav>
       </div>
 
       {/* Active Sub-Tool Workspace */}

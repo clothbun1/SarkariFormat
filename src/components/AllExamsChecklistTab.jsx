@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   ArrowRight,
   CheckCircle2,
@@ -11,8 +12,23 @@ import {
   Video,
   X,
 } from "lucide-react";
-import { EXAM_CATEGORIES } from "../data/examPresets";
+import { EXAM_CATEGORIES, EXAM_PRESETS } from "../data/examPresets";
 import { ALL_EXAM_CHECKLISTS } from "../data/examChecklists";
+
+function resolveToolActionPath(action) {
+  if (!action) return "/";
+  if (action.tab === "resizer" && action.presetId) {
+    const preset = EXAM_PRESETS.find((p) => p.id === action.presetId);
+    if (preset?.slug) return `/${preset.slug}`;
+  }
+  if (action.tab === "pdf-problem") {
+    return `/pdf-tools/${action.pdfSubTool || "compress"}`;
+  }
+  if (action.tab === "bpsc-kit") {
+    return "/bpsc";
+  }
+  return "/";
+}
 
 export const CHECKLIST_STORAGE_KEY = "sarkariformat_checklist_v1";
 const LEGACY_CHECKLIST_STORAGE_KEY = "formready_checklist_v1";
@@ -33,8 +49,10 @@ function loadSavedChecklistState() {
 export default function AllExamsChecklistTab({
   selectedExamId,
   onSelectExamId,
-  onOpenTool,
 }) {
+  const { examId: paramExamId } = useParams();
+  const navigate = useNavigate();
+  const effectiveSelectedExamId = paramExamId || selectedExamId;
   const [checkedMap, setCheckedMap] = useState(loadSavedChecklistState);
   const [viewMode, setViewMode] = useState("single"); // "single" | "all"
   const [categoryFilter, setCategoryFilter] = useState("ALL");
@@ -65,11 +83,16 @@ export default function AllExamsChecklistTab({
   // Ensure active single exam stays valid when filtering
   const activeChecklist = useMemo(() => {
     return (
-      filteredChecklists.find((c) => c.id === selectedExamId) ||
+      filteredChecklists.find((c) => c.id === effectiveSelectedExamId) ||
       filteredChecklists[0] ||
       ALL_EXAM_CHECKLISTS[0]
     );
-  }, [filteredChecklists, selectedExamId]);
+  }, [filteredChecklists, effectiveSelectedExamId]);
+
+  const handleSelectExamChange = (nextId) => {
+    if (onSelectExamId) onSelectExamId(nextId);
+    navigate(`/checklist/${nextId}`);
+  };
 
   const visibleChecklists = useMemo(() => {
     if (viewMode === "all") return filteredChecklists;
@@ -237,7 +260,7 @@ export default function AllExamsChecklistTab({
               <div className="sm:col-span-7">
                 <select
                   value={activeChecklist?.id || ""}
-                  onChange={(e) => onSelectExamId(e.target.value)}
+                  onChange={(e) => handleSelectExamChange(e.target.value)}
                   aria-label="Select exam checklist"
                   className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:border-blue-900 focus:outline-none sm:text-sm"
                 >
@@ -430,14 +453,13 @@ export default function AllExamsChecklistTab({
                         </div>
 
                         {item.toolAction && (
-                          <button
-                            type="button"
-                            onClick={() => onOpenTool(item.toolAction)}
+                          <Link
+                            to={resolveToolActionPath(item.toolAction)}
                             className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-lg border border-blue-900 bg-white px-3 py-1.5 text-xs font-bold text-blue-900 transition-colors hover:bg-blue-900 hover:text-white print:hidden"
                           >
                             <span>{item.toolAction.label.replace(" →", "")}</span>
                             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                          </button>
+                          </Link>
                         )}
                       </li>
                     );

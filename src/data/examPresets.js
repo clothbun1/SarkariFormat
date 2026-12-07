@@ -5,7 +5,7 @@
 
 export const EXAM_CATEGORIES = [
   { id: "Central", label: "Central Government" },
-  { id: "State PCS", label: "State PCS" },
+  { id: "State PCS", label: "State PCS / Delhi" },
   { id: "Police", label: "Police" },
   { id: "Teaching", label: "Teaching" },
   { id: "Defence", label: "Defence" },
@@ -437,6 +437,75 @@ const RAW_EXAM_PRESETS = [
     targetKB: 55,
     livePhotoWarning: null,
     autoFilename: "mppsc-signature.jpg",
+    autoEnableNameDate: false,
+    specialFeature: null,
+  },
+  // --- DSSSB Presets ---
+  {
+    id: "dsssb-postcard-photo",
+    category: "State PCS",
+    exam: "DSSSB (Delhi)",
+    docType: "Postcard Photograph (5×7 in)",
+    widthPx: 480,
+    heightPx: 672,
+    dpi: 96,
+    minKB: 50,
+    maxKB: 300,
+    targetKB: 150,
+    livePhotoWarning:
+      "Official 480×672 px (5×7 inch) postcard size photograph showing upper half of body, both ears, and shoulders on a light/white background.",
+    autoFilename: "dsssb-postcard-photo.jpg",
+    autoEnableNameDate: false,
+    specialFeature: null,
+  },
+  {
+    id: "dsssb-signature",
+    category: "State PCS",
+    exam: "DSSSB (Delhi)",
+    docType: "Signature",
+    widthPx: 140,
+    heightPx: 110,
+    dpi: 96,
+    minKB: 10,
+    maxKB: 40,
+    targetKB: 20,
+    livePhotoWarning:
+      "Sign with dark ink on plain white paper (140×110 px, 10–40 KB).",
+    autoFilename: "dsssb-signature.jpg",
+    autoEnableNameDate: false,
+    specialFeature: null,
+  },
+  {
+    id: "dsssb-left-thumb",
+    category: "State PCS",
+    exam: "DSSSB (Delhi)",
+    docType: "Left Thumb Impression",
+    widthPx: 110,
+    heightPx: 140,
+    dpi: 96,
+    minKB: 10,
+    maxKB: 40,
+    targetKB: 20,
+    livePhotoWarning:
+      "Upload clear left thumb impression in blue or black ink on plain white paper (110×140 px, 10–40 KB).",
+    autoFilename: "dsssb-left-thumb.jpg",
+    autoEnableNameDate: false,
+    specialFeature: null,
+  },
+  {
+    id: "dsssb-right-thumb",
+    category: "State PCS",
+    exam: "DSSSB (Delhi)",
+    docType: "Right Thumb Impression",
+    widthPx: 110,
+    heightPx: 140,
+    dpi: 96,
+    minKB: 10,
+    maxKB: 40,
+    targetKB: 20,
+    livePhotoWarning:
+      "Upload clear right thumb impression in blue or black ink on plain white paper (110×140 px, 10–40 KB).",
+    autoFilename: "dsssb-right-thumb.jpg",
     autoEnableNameDate: false,
     specialFeature: null,
   },
@@ -1508,6 +1577,7 @@ export const SEO_TOOL_LANDINGS = [
 ];
 
 export function getPortalUrl(exam, category) {
+  if (exam.startsWith("DSSSB")) return "https://dsssbonline.nic.in";
   if (exam.startsWith("SSC") || exam.startsWith("Delhi Police"))
     return "https://ssc.gov.in";
   if (exam.startsWith("UPSC")) return "https://upsconline.nic.in";
@@ -1613,6 +1683,7 @@ export const EXAM_SHORTHAND_ALIASES = {
   upsssc: "upsssc-pet-photo-resizer",
   hssc: "hssc-cet-photo-resizer",
   "rajasthan-cet": "rajasthan-cet-photo-resizer",
+  dsssb: "dsssb-postcard-photo-resizer",
   nta: "nta-passport-photo-resizer",
 };
 
@@ -1669,6 +1740,10 @@ export const PRESET_HINTS = {
   "upsc-ifs-photo": "75% face coverage guide • Exact filename photo.jpg",
   "upsc-ifs-sign": "3 vertical signatures • Exact filename signature.jpg",
   "mp-sfs-photo": "Name & Date stamp auto-enabled",
+  "dsssb-postcard-photo": "5×7 in postcard (480×672 px) • Upper half, ears & shoulders",
+  "dsssb-signature": "140×110 px • Dark ink on plain white paper (≤40 KB)",
+  "dsssb-left-thumb": "110×140 px • Blue/black ink on white paper (≤40 KB)",
+  "dsssb-right-thumb": "110×140 px • Blue/black ink on white paper (≤40 KB)",
 };
 
 export function convertToPx(value, unit, dpi) {

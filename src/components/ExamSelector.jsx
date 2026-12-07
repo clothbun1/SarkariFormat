@@ -287,7 +287,7 @@ export default function ExamSelector({
               },
               {
                 id: "State PCS",
-                label: "State PCS",
+                label: "State PCS / Delhi",
                 to: `/category/${categoryIdToSlug("State PCS")}`,
               },
               {

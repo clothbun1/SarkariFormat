@@ -3,11 +3,14 @@ import Cropper from "react-easy-crop";
 import {
   AlertTriangle,
   Calendar,
+  Camera,
   Download,
   Eye,
+  Hand,
   HelpCircle,
   Info,
   Layers,
+  PenTool,
   RotateCw,
   SlidersHorizontal,
   Sparkles,
@@ -25,6 +28,7 @@ import {
 } from "../utils/imageProcessor";
 import { estimateOptimalThreshold } from "../utils/signatureCleaner";
 import UpssscSignatureHelper from "./UpssscSignatureHelper";
+import CameraCaptureModal from "./CameraCaptureModal";
 import { FormAcceptanceCard, SmallpdfDropzone } from "./SmallpdfDropzone";
 
 function getTodayFormatted() {
@@ -73,6 +77,7 @@ export default function PhotoSignatureResizer({
   onOpenHindiHelper,
   customConfig = null,
   onCustomConfigChange = null,
+  onProcessedOutput = null,
 }) {
   const fileInputRef = useRef(null);
   const cropContainerRef = useRef(null);
@@ -125,8 +130,13 @@ export default function PhotoSignatureResizer({
   };
 
   const [cleanBgEnabled, setCleanBgEnabled] = useState(isCleanableDocument);
+  const [cleanerMode, setCleanerMode] = useState(
+    isThumbOrFinger ? "thumb" : "signature"
+  );
   const [inkThreshold, setInkThreshold] = useState(72); // 40% - 90%, default 72%
+  const [ridgeSensitivity, setRidgeSensitivity] = useState(50); // 10 - 100, default 50
   const [chalkSlateEnabled, setChalkSlateEnabled] = useState(isChalkSlatePreset);
+  const [cameraOpen, setCameraOpen] = useState(false);
 
   // Name & Date of Photo (DOP) strip state (Photograph view only; auto-enabled for MPPSC / TNPSC / HSSC)
   const [nameDateEnabled, setNameDateEnabled] = useState(
@@ -167,8 +177,12 @@ export default function PhotoSignatureResizer({
       setTripleSignMode("stack");
     }
     setCleanBgEnabled(cleanable);
+    setCleanerMode(
+      doc.includes("thumb") || doc.includes("finger") ? "thumb" : "signature"
+    );
     setChalkSlateEnabled(activeSpec.specialFeature === "iaf-chalk-slate");
     setInkThreshold(72);
+    setRidgeSensitivity(50);
     setUploadError(null);
     setCroppedAreaPixels(null);
     setOutputResult(null);
@@ -333,8 +347,10 @@ export default function PhotoSignatureResizer({
             canShowCleanBg && cleanBgEnabled
               ? {
                   enabled: true,
+                  mode: cleanerMode,
                   threshold: inkThreshold / 100,
                   contrast: 1.3,
+                  ridgeSensitivity,
                 }
               : null,
         });
@@ -355,10 +371,30 @@ export default function PhotoSignatureResizer({
         }
         previousOutputUrlRef.current = previewUrl;
 
-        setOutputResult({
+        const resultObj = {
           url: previewUrl,
           ...compressed,
-        });
+        };
+        setOutputResult(resultObj);
+
+        if (onProcessedOutput) {
+          onProcessedOutput({
+            key: activeSpec.id,
+            id: activeSpec.id,
+            exam: activeSpec.exam,
+            docType: activeSpec.docType,
+            widthPx: activeSpec.widthPx,
+            heightPx: activeSpec.heightPx,
+            dpi: activeSpec.dpi,
+            minKB: activeSpec.minKB,
+            maxKB: activeSpec.maxKB,
+            filename: activeSpec.autoFilename,
+            blob: compressed.blob,
+            sizeKB: compressed.sizeKB,
+            isValid: compressed.isValid,
+            status: compressed.status,
+          });
+        }
       } catch (err) {
         if (!cancelled) {
           setUploadError(err.message || "Failed to process image locally.");
@@ -392,8 +428,14 @@ export default function PhotoSignatureResizer({
     photoDate,
     canShowCleanBg,
     cleanBgEnabled,
+    cleanerMode,
     inkThreshold,
+    ridgeSensitivity,
     activeSpec.strictMinFloor,
+    activeSpec.exam,
+    activeSpec.docType,
+    activeSpec.autoFilename,
+    onProcessedOutput,
   ]);
 
   const filenameTooltip = getFilenameTooltip(activeSpec);
@@ -463,16 +505,30 @@ export default function PhotoSignatureResizer({
             )}
           </div>
 
-          {sourceUrl && (
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="inline-flex w-fit items-center gap-1.5 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-            >
-              <UploadCloud className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Change Image</span>
-            </button>
-          )}
+          <div className="flex flex-wrap items-center gap-2">
+            {(isPhotoPreset || isChalkSlatePreset || isCustomSpec) &&
+              !isTripleStack && (
+                <button
+                  type="button"
+                  onClick={() => setCameraOpen(true)}
+                  className="inline-flex w-fit items-center gap-1.5 rounded-2xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-100"
+                >
+                  <Camera className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Take Photo with Guide</span>
+                </button>
+              )}
+
+            {sourceUrl && (
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="inline-flex w-fit items-center gap-1.5 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              >
+                <UploadCloud className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Change Image</span>
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Custom Size Unified Controls (immediately above toggles & dropzone) */}
@@ -725,38 +781,102 @@ export default function PhotoSignatureResizer({
             </div>
 
             {cleanBgEnabled && (
-              <div className="mt-3 flex flex-col gap-2 border-t border-indigo-200/70 pt-3 sm:flex-row sm:items-center">
-                <div className="flex flex-1 items-center gap-3">
-                  <label
-                    htmlFor="ink-threshold-slider"
-                    className="shrink-0 text-xs font-semibold text-slate-700"
-                  >
-                    Ink Threshold
-                  </label>
-                  <input
-                    id="ink-threshold-slider"
-                    type="range"
-                    min={40}
-                    max={90}
-                    step={1}
-                    value={inkThreshold}
-                    aria-label="Ink Threshold"
-                    onChange={(e) => setInkThreshold(Number(e.target.value))}
-                    className="h-1.5 flex-1 cursor-pointer accent-indigo-600"
-                  />
-                  <span className="w-10 text-right font-mono text-xs font-bold text-indigo-700">
-                    {inkThreshold}%
-                  </span>
-                </div>
-
-                {sourceUrl && (
+              <div className="mt-3 space-y-3 border-t border-indigo-200/70 pt-3">
+                {/* Dual-Threshold Mode Switcher */}
+                <div
+                  role="group"
+                  aria-label="Paper cleaner mode"
+                  className="flex flex-wrap gap-1.5"
+                >
                   <button
                     type="button"
-                    onClick={handleAutoDetectThreshold}
-                    className="w-fit rounded-xl border border-indigo-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-50"
+                    onClick={() => setCleanerMode("signature")}
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all ${
+                      cleanerMode === "signature"
+                        ? "border-indigo-600 bg-indigo-600 text-white shadow-2xs"
+                        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                    }`}
                   >
-                    Auto Detect
+                    <PenTool className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>Signature Mode (Crisp Black/Blue Ink)</span>
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setCleanerMode("thumb")}
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all ${
+                      cleanerMode === "thumb"
+                        ? "border-amber-600 bg-amber-600 text-white shadow-2xs"
+                        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                    }`}
+                  >
+                    <Hand className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>Biometric Thumb Mode (Ridge Preservation)</span>
+                  </button>
+                </div>
+
+                {cleanerMode === "signature" ? (
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                    <div className="flex flex-1 items-center gap-3">
+                      <label
+                        htmlFor="ink-threshold-slider"
+                        className="shrink-0 text-xs font-semibold text-slate-700"
+                      >
+                        Ink Threshold
+                      </label>
+                      <input
+                        id="ink-threshold-slider"
+                        type="range"
+                        min={40}
+                        max={90}
+                        step={1}
+                        value={inkThreshold}
+                        aria-label="Ink Threshold"
+                        onChange={(e) => setInkThreshold(Number(e.target.value))}
+                        className="h-1.5 flex-1 cursor-pointer accent-indigo-600"
+                      />
+                      <span className="w-10 text-right font-mono text-xs font-bold text-indigo-700">
+                        {inkThreshold}%
+                      </span>
+                    </div>
+
+                    {sourceUrl && (
+                      <button
+                        type="button"
+                        onClick={handleAutoDetectThreshold}
+                        className="w-fit rounded-xl border border-indigo-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-50"
+                      >
+                        Auto Detect
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <div className="space-y-1.5">
+                    <div className="flex flex-1 items-center gap-3">
+                      <label
+                        htmlFor="ridge-sensitivity-slider"
+                        className="shrink-0 text-xs font-semibold text-slate-700"
+                      >
+                        Ink Ridge Sensitivity
+                      </label>
+                      <input
+                        id="ridge-sensitivity-slider"
+                        type="range"
+                        min={10}
+                        max={100}
+                        step={1}
+                        value={ridgeSensitivity}
+                        aria-label="Ink Ridge Sensitivity"
+                        onChange={(e) => setRidgeSensitivity(Number(e.target.value))}
+                        className="h-1.5 flex-1 cursor-pointer accent-amber-600"
+                      />
+                      <span className="w-10 text-right font-mono text-xs font-bold text-amber-700">
+                        {ridgeSensitivity}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-500">
+                      Adaptive local background sampler whitens paper creases while preserving soft blue/black fingerprint ridge valleys intact.
+                    </p>
+                  </div>
                 )}
               </div>
             )}
@@ -948,7 +1068,19 @@ export default function PhotoSignatureResizer({
               supportText={`Supports JPG, PNG, WebP up to 25 MB • Auto-fits ${activeSpec.widthPx}×${activeSpec.heightPx} px (${activeSpec.minKB}–${activeSpec.maxKB} KB)`}
               onClick={() => fileInputRef.current?.click()}
               onFiles={(file) => handleFile(file)}
-            />
+            >
+              {(isPhotoPreset || isChalkSlatePreset || isCustomSpec) &&
+                !isTripleStack && (
+                  <button
+                    type="button"
+                    onClick={() => setCameraOpen(true)}
+                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-6 py-4 text-sm font-bold text-emerald-800 transition-colors hover:bg-emerald-100"
+                  >
+                    <Camera className="h-4.5 w-4.5 shrink-0 text-emerald-600" aria-hidden="true" />
+                    <span>📸 Take Photo with Guide</span>
+                  </button>
+                )}
+            </SmallpdfDropzone>
           </div>
         ) : (
           <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
@@ -1120,14 +1252,22 @@ export default function PhotoSignatureResizer({
                     <FormAcceptanceCard
                       targetLabel={`${activeSpec.exam} ${activeSpec.docType}: ${activeSpec.widthPx}×${activeSpec.heightPx} px, ${activeSpec.minKB}–${activeSpec.maxKB} KB`}
                       isValid={outputResult.isValid}
+                      rangeBounds={{
+                        minKB: activeSpec.minKB,
+                        maxKB: activeSpec.maxKB,
+                        sizeKB: outputResult.sizeKB,
+                        status: outputResult.status,
+                      }}
                       resultLabel={
-                        outputResult.isValid
-                          ? `✓ ${outputResult.sizeKB} KB (100% Portal Compliant)`
-                          : `Size: ${outputResult.sizeKB} KB (Allowed: ${activeSpec.minKB}–${activeSpec.maxKB} KB)`
+                        outputResult.status === "safe"
+                          ? `✓ ${outputResult.sizeKB} KB — Within required ${activeSpec.minKB}–${activeSpec.maxKB} KB range`
+                          : outputResult.status === "too_low"
+                            ? `⚠️ ${outputResult.sizeKB} KB is too small (Min: ${activeSpec.minKB} KB) — Auto-adjusting quality to pass portal checks`
+                            : `⚠️ ${outputResult.sizeKB} KB exceeds max ${activeSpec.maxKB} KB limit`
                       }
                       metaLine={`${activeSpec.dpi} DPI JFIF • JPEG Quality ${Math.round(outputResult.quality * 100)}%${
                         outputResult.wasPadded
-                          ? " • Floor-padded to meet strict portal min KB"
+                          ? " • Non-destructive JPEG metadata padding applied for strict min KB"
                           : ""
                       }`}
                     />
@@ -1197,6 +1337,12 @@ export default function PhotoSignatureResizer({
         )}
       </div>
       )}
+
+      <CameraCaptureModal
+        isOpen={cameraOpen}
+        onClose={() => setCameraOpen(false)}
+        onCapture={(file) => handleFile(file)}
+      />
     </section>
   );
 }

@@ -64,7 +64,10 @@ const COMPRESS_PRESETS = [
   },
 ];
 
-export default function CompressPdfTool({ initialPresetId = "bpsc-100" }) {
+export default function CompressPdfTool({
+  initialPresetId = "bpsc-100",
+  onProcessedOutput = null,
+}) {
   const inputRef = useRef(null);
   const prevUrlRef = useRef(null);
 
@@ -129,6 +132,23 @@ export default function CompressPdfTool({ initialPresetId = "bpsc-100" }) {
       if (prevUrlRef.current) URL.revokeObjectURL(prevUrlRef.current);
       prevUrlRef.current = res.url;
       setResult(res);
+
+      if (onProcessedOutput && res?.blob) {
+        onProcessedOutput({
+          key: "pdf",
+          id: "pdf",
+          docType: `PDF Document (${activePreset.minKB > 0 ? `${activePreset.minKB}–${effectiveMaxKB} KB` : `Max ${effectiveMaxKB} KB`})`,
+          widthPx: null,
+          heightPx: null,
+          dpi: 150,
+          minKB: activePreset.minKB || 0,
+          maxKB: effectiveMaxKB,
+          filename: `${fileToProcess.name.replace(/\.pdf$/i, "")}-${effectiveMaxKB}kb.pdf`,
+          blob: res.blob,
+          sizeKB: res.compressedKB,
+          isValid: res.hitTarget,
+        });
+      }
     } catch (err) {
       setError(
         err?.message ||

@@ -109,47 +109,70 @@ export function FormAcceptanceCard({
   targetLabel,
   resultLabel,
   isValid = true,
+  rangeBounds = null,
   metaLine = null,
   downloadUrl = null,
   downloadFilename = null,
   downloadText = "Download File",
 }) {
+  const status = rangeBounds?.status || (isValid ? "safe" : "too_low");
+
+  const cardTheme =
+    status === "safe"
+      ? "border-emerald-200 bg-emerald-50/70"
+      : status === "too_large"
+        ? "border-red-200 bg-red-50/80"
+        : "border-amber-200 bg-amber-50/80";
+
+  const iconTheme =
+    status === "safe"
+      ? "bg-emerald-500"
+      : status === "too_large"
+        ? "bg-red-500"
+        : "bg-amber-500";
+
+  const titleTheme =
+    status === "safe"
+      ? "text-emerald-900"
+      : status === "too_large"
+        ? "text-red-900"
+        : "text-amber-950";
+
+  let markerPct = 50;
+  let safeLeftPct = 0;
+  let safeRightPct = 80;
+  if (rangeBounds && rangeBounds.maxKB > 0) {
+    const scaleMax = Math.max(
+      rangeBounds.maxKB * 1.25,
+      rangeBounds.sizeKB * 1.05
+    );
+    markerPct = Math.max(2, Math.min(98, (rangeBounds.sizeKB / scaleMax) * 100));
+    safeLeftPct = Math.min(90, (rangeBounds.minKB / scaleMax) * 100);
+    safeRightPct = Math.min(98, (rangeBounds.maxKB / scaleMax) * 100);
+  }
+
   return (
     <div
-      role={isValid ? "status" : "alert"}
-      className={`rounded-2xl border p-4 transition-all ${
-        isValid
-          ? "border-emerald-200 bg-emerald-50/70"
-          : "border-amber-200 bg-amber-50/80"
-      }`}
+      role={status === "safe" ? "status" : "alert"}
+      className={`rounded-2xl border p-4 transition-all ${cardTheme}`}
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
           <div
-            className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white shadow-xs ${
-              isValid ? "bg-emerald-500" : "bg-amber-500"
-            }`}
+            className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white shadow-xs ${iconTheme}`}
           >
-            {isValid ? (
+            {status === "safe" ? (
               <Check className="h-4.5 w-4.5 stroke-[3]" aria-hidden="true" />
             ) : (
               <AlertTriangle className="h-4.5 w-4.5" aria-hidden="true" />
             )}
           </div>
-          <div className="min-w-0 space-y-0.5">
+          <div className="min-w-0 flex-1 space-y-0.5">
             {targetLabel && (
               <p className="text-xs font-medium text-slate-600">{targetLabel}</p>
             )}
-            <p
-              className={`text-sm font-bold ${
-                isValid ? "text-emerald-900" : "text-amber-950"
-              }`}
-            >
-              {resultLabel}
-            </p>
-            {metaLine && (
-              <p className="text-[11px] text-slate-500">{metaLine}</p>
-            )}
+            <p className={`text-sm font-bold ${titleTheme}`}>{resultLabel}</p>
+            {metaLine && <p className="text-[11px] text-slate-500">{metaLine}</p>}
           </div>
         </div>
 
@@ -164,6 +187,35 @@ export function FormAcceptanceCard({
           </a>
         )}
       </div>
+
+      {rangeBounds && (
+        <div className="mt-3 border-t border-slate-200/70 pt-2.5">
+          <div className="mb-1 flex items-center justify-between text-[10px] font-bold text-slate-500">
+            <span>Min: {rangeBounds.minKB} KB</span>
+            <span className={titleTheme}>
+              {status === "safe"
+                ? `Safe (${rangeBounds.sizeKB} KB)`
+                : status === "too_low"
+                  ? `Too Low (${rangeBounds.sizeKB} KB)`
+                  : `Too Large (${rangeBounds.sizeKB} KB)`}
+            </span>
+            <span>Max: {rangeBounds.maxKB} KB</span>
+          </div>
+          <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+            <div
+              style={{
+                left: `${safeLeftPct}%`,
+                width: `${Math.max(4, safeRightPct - safeLeftPct)}%`,
+              }}
+              className="absolute inset-y-0 bg-emerald-200"
+            />
+            <div
+              style={{ left: `${markerPct}%` }}
+              className={`absolute top-0 bottom-0 w-2 -translate-x-1/2 rounded-full ring-2 ring-white ${iconTheme}`}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -3,7 +3,10 @@
  * No image data ever leaves the browser.
  */
 
-import { cleanSignatureBackground } from "./signatureCleaner";
+import {
+  cleanSignatureBackground,
+  cleanThumbBiometricBackground,
+} from "./signatureCleaner";
 
 export function loadImage(src) {
   return new Promise((resolve, reject) => {
@@ -198,11 +201,18 @@ export function renderTargetCanvas({
       croppedCanvas = scaled;
     }
 
-    cleanSignatureBackground(
-      croppedCanvas,
-      cleanSignature.threshold ?? 0.72,
-      cleanSignature.contrast ?? 1.3
-    );
+    if (cleanSignature.mode === "thumb") {
+      cleanThumbBiometricBackground(
+        croppedCanvas,
+        cleanSignature.ridgeSensitivity ?? 50
+      );
+    } else {
+      cleanSignatureBackground(
+        croppedCanvas,
+        cleanSignature.threshold ?? 0.72,
+        cleanSignature.contrast ?? 1.3
+      );
+    }
   }
 
   const outCanvas = document.createElement("canvas");
@@ -464,24 +474,32 @@ export async function compressCanvasToSpec(
   const maxBytes = Math.floor(safeMaxKB * 1024);
   const targetBytes = Math.round(safeTargetKB * 1024);
 
-  // 1. Check max quality first (0.99)
-  let bytesAt99 = injectJpegDpi(await canvasToJpegBytes(canvas, 0.99), dpi);
+  // 1. Check high quality first (0.95 -> 0.99) when respecting strict minKB floor
+  let bytesAt95 = injectJpegDpi(await canvasToJpegBytes(canvas, 0.95), dpi);
+  let bytesAt99 =
+    bytesAt95.length < minBytes
+      ? injectJpegDpi(await canvasToJpegBytes(canvas, 0.99), dpi)
+      : bytesAt95;
 
   if (bytesAt99.length < minBytes) {
-    // Below minimum KB even at q=0.99: pad using standard JPEG COM segments to hit targetKB
+    // Below minimum KB even at q=0.99: pad safely inside [minKB, maxKB] targeting minKB + 5 KB (or targetKB)
     const desired = Math.min(
       maxBytes,
-      Math.max(minBytes + 512, targetBytes)
+      Math.max(minBytes + Math.min(5120, Math.round((maxBytes - minBytes) / 2)), targetBytes)
     );
     const padded = padJpegToTargetBytes(bytesAt99, desired);
     const blob = new Blob([padded], { type: "image/jpeg" });
+    const sizeKB = Number((blob.size / 1024).toFixed(1));
+    const status =
+      blob.size < minBytes ? "too_low" : blob.size > maxBytes ? "too_large" : "safe";
     return {
       blob,
       sizeBytes: blob.size,
-      sizeKB: Number((blob.size / 1024).toFixed(1)),
+      sizeKB,
       quality: 0.99,
       wasPadded: true,
-      isValid: blob.size >= minBytes && blob.size <= maxBytes,
+      status,
+      isValid: status === "safe",
     };
   }
 
@@ -576,12 +594,16 @@ export async function compressCanvasToSpec(
   }
 
   const blob = new Blob([finalBytes], { type: "image/jpeg" });
+  const sizeKB = Number((blob.size / 1024).toFixed(1));
+  const status =
+    blob.size < minBytes ? "too_low" : blob.size > maxBytes ? "too_large" : "safe";
   return {
     blob,
     sizeBytes: blob.size,
-    sizeKB: Number((blob.size / 1024).toFixed(1)),
+    sizeKB,
     quality: finalQuality,
     wasPadded,
-    isValid: blob.size >= minBytes && blob.size <= maxBytes,
+    status,
+    isValid: status === "safe",
   };
 }

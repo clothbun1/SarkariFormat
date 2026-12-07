@@ -49,11 +49,13 @@ function getCenterCropPixels(imgWidth, imgHeight, targetAspect) {
 }
 
 function BpscSignatureCard({
+  presetKey,
   title,
   subtitle,
   filename,
   badgeLabel,
   onOpenHindiHelper,
+  onProcessedOutput = null,
 }) {
   const inputRef = useRef(null);
   const prevOutputUrlRef = useRef(null);
@@ -118,13 +120,30 @@ function BpscSignatureCard({
           url: nextUrl,
           ...compressed,
         });
+
+        if (onProcessedOutput && compressed?.blob) {
+          onProcessedOutput({
+            key: presetKey,
+            id: presetKey,
+            docType: title,
+            widthPx: SIGN_WIDTH,
+            heightPx: SIGN_HEIGHT,
+            dpi: SIGN_DPI,
+            minKB: SIGN_MIN_KB,
+            maxKB: SIGN_MAX_KB,
+            filename,
+            blob: compressed.blob,
+            sizeKB: compressed.sizeKB,
+            isValid: compressed.isValid,
+          });
+        }
       } catch (err) {
         setError(err?.message || "Failed to process signature image.");
       } finally {
         setIsProcessing(false);
       }
     },
-    []
+    [presetKey, title, filename, onProcessedOutput]
   );
 
   const handleToggleCleanPaper = async () => {
@@ -398,7 +417,7 @@ function BpscSignatureCard({
   );
 }
 
-function BpscPdfCompressCard() {
+function BpscPdfCompressCard({ onProcessedOutput = null }) {
   const inputRef = useRef(null);
   const prevUrlRef = useRef(null);
 
@@ -437,6 +456,23 @@ function BpscPdfCompressCard() {
       if (prevUrlRef.current) URL.revokeObjectURL(prevUrlRef.current);
       prevUrlRef.current = res.url;
       setResult(res);
+
+      if (onProcessedOutput && res?.blob) {
+        onProcessedOutput({
+          key: "pdf",
+          id: "pdf",
+          docType: "100 KB Certificate PDF",
+          widthPx: null,
+          heightPx: null,
+          dpi: 150,
+          minKB: 10,
+          maxKB: 100,
+          filename: `${file.name.replace(/\.pdf$/i, "")}-100kb.pdf`,
+          blob: res.blob,
+          sizeKB: res.compressedKB,
+          isValid: res.hitTarget,
+        });
+      }
     } catch (err) {
       setError(
         err?.message ||
@@ -583,7 +619,10 @@ function BpscPdfCompressCard() {
   );
 }
 
-export default function BpscKitTab({ onOpenHindiHelper }) {
+export default function BpscKitTab({
+  onOpenHindiHelper,
+  onProcessedOutput = null,
+}) {
   return (
     <section aria-labelledby="bpsc-kit-heading" className="space-y-4">
       {/* Top BPSC Webcam Notice & Privacy Header */}
@@ -632,19 +671,23 @@ export default function BpscKitTab({ onOpenHindiHelper }) {
       {/* 3 Active Clickable Upload Cards */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <BpscSignatureCard
+          presetKey="bpsc-eng-sign"
           badgeLabel="Card 1 • English"
           title="English Signature"
           subtitle="300×180 px • 5–20 KB (target ~14 KB)"
           filename="bpsc-eng-sign.jpg"
+          onProcessedOutput={onProcessedOutput}
         />
         <BpscSignatureCard
+          presetKey="bpsc-hin-sign"
           badgeLabel="Card 2 • Hindi"
           title="Hindi Signature"
           subtitle="300×180 px • 5–20 KB (target ~14 KB)"
           filename="bpsc-hin-sign.jpg"
           onOpenHindiHelper={onOpenHindiHelper}
+          onProcessedOutput={onProcessedOutput}
         />
-        <BpscPdfCompressCard />
+        <BpscPdfCompressCard onProcessedOutput={onProcessedOutput} />
       </div>
     </section>
   );

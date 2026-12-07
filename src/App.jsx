@@ -1,6 +1,14 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { Link, Route, Routes, useLocation, useParams } from "react-router-dom";
-import { Lock, Search, ShieldCheck, X } from "lucide-react";
+import {
+  FileCheck2,
+  Lock,
+  Search,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
+  X,
+} from "lucide-react";
 import Navbar from "./components/Navbar";
 import SponsorBanner from "./components/SponsorBanner";
 import ExamSelector from "./components/ExamSelector";
@@ -155,21 +163,26 @@ function ResizerRouteView({
   isCustomRoute = false,
 }) {
   const { categorySlug } = useParams();
+  const [selectedPreset, setSelectedPreset] = useState(null);
   const [heroSearchQuery, setHeroSearchQuery] = useState("");
+  const workspaceRef = useRef(null);
   const categoryId = categorySlug ? categorySlugToId(categorySlug) : null;
   const isInvalidCategory = Boolean(categorySlug && !categoryId);
 
-  const selectedPresetId = useMemo(() => {
-    if (isCustomRoute) return CUSTOM_PRESET_ID;
-    if (categoryId) {
-      const firstInCategory = EXAM_PRESETS.find((p) => p.category === categoryId);
-      if (firstInCategory) return firstInCategory.id;
+  // Clear any in-page selection when browsing root or category directories cleanly
+  useEffect(() => {
+    if (!isCustomRoute) {
+      setSelectedPreset(null);
+    } else {
+      setSelectedPreset({ id: CUSTOM_PRESET_ID });
+      requestAnimationFrame(() => {
+        workspaceRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     }
-    return "ssc-signature";
-  }, [isCustomRoute, categoryId]);
+  }, [isCustomRoute, categorySlug]);
 
   const activeSpec = useMemo(() => {
-    if (selectedPresetId === CUSTOM_PRESET_ID) {
+    if (isCustomRoute || selectedPreset?.id === CUSTOM_PRESET_ID) {
       const widthPx = convertToPx(
         customConfig.width,
         customConfig.unit,
@@ -200,10 +213,11 @@ function ResizerRouteView({
       };
     }
 
+    if (!selectedPreset) return null;
     return (
-      EXAM_PRESETS.find((p) => p.id === selectedPresetId) || EXAM_PRESETS[0]
+      EXAM_PRESETS.find((p) => p.id === selectedPreset.id) || selectedPreset
     );
-  }, [selectedPresetId, customConfig]);
+  }, [isCustomRoute, selectedPreset, customConfig]);
 
   useEffect(() => {
     if (isInvalidCategory) {
@@ -250,30 +264,67 @@ function ResizerRouteView({
 
   return (
     <>
+      {/* Section 1 (Top): Hero Banner & Global Search */}
       <HeroSection
         searchQuery={heroSearchQuery}
         onSearchChange={setHeroSearchQuery}
       />
 
-      <div className="space-y-6">
-        <PhotoSignatureResizer
-          activeSpec={activeSpec}
-          onOpenHindiHelper={onOpenHindiHelper}
-        />
-        <ExamSelector
-          selectedPresetId={selectedPresetId}
-          customConfig={customConfig}
-          onCustomConfigChange={onCustomConfigChange}
-          searchQuery={heroSearchQuery}
-          onSearchQueryChange={setHeroSearchQuery}
-        />
+      {/* Section 2 (Middle): Exam Directory / Bento Grid */}
+      <ExamSelector
+        selectedPreset={activeSpec ? { id: activeSpec.id } : null}
+        customConfig={customConfig}
+        onCustomConfigChange={onCustomConfigChange}
+        searchQuery={heroSearchQuery}
+        onSearchQueryChange={setHeroSearchQuery}
+      />
+
+      {/* Section 3 (Bottom / Dynamic): Tool Workspace or Neutral Prompt */}
+      <div ref={workspaceRef} className="scroll-mt-24">
+        {activeSpec ? (
+          <PhotoSignatureResizer
+            activeSpec={activeSpec}
+            onOpenHindiHelper={onOpenHindiHelper}
+          />
+        ) : (
+          <section
+            aria-label="Formatting workspace placeholder"
+            className="rounded-3xl border-2 border-dashed border-slate-200 bg-white px-6 py-10 text-center shadow-2xs sm:py-12"
+          >
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+              <Sparkles className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <h2 className="mt-4 font-display text-lg font-bold text-slate-900">
+              Crop, Format &amp; Compress Locally
+            </h2>
+            <p className="mx-auto mt-1.5 max-w-md text-sm text-slate-500">
+              Select an exam above to open its official formatting tool.
+            </p>
+            <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+              <Link
+                to="/custom-resizer"
+                className="inline-flex items-center gap-1.5 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Use Custom Size</span>
+              </Link>
+              <Link
+                to="/bpsc"
+                className="inline-flex items-center gap-1.5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100"
+              >
+                <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Open BPSC Dual Sign + 100 KB Kit</span>
+              </Link>
+            </div>
+          </section>
+        )}
       </div>
 
       <div className="space-y-6 print:hidden">
         <AdSlot slotId="below-workspace" />
         <EmailSignupBar />
         <MockTestPromoSection />
-        <ExamReferenceTable selectedPresetId={selectedPresetId} />
+        <ExamReferenceTable selectedPresetId={activeSpec?.id || null} />
         <AdSlot slotId="between-table-and-faq" />
         <FaqSection />
       </div>

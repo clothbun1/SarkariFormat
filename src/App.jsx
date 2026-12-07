@@ -12,6 +12,7 @@ import {
 import Navbar from "./components/Navbar";
 import SponsorBanner from "./components/SponsorBanner";
 import ExamSelector from "./components/ExamSelector";
+import ExamWorkspace from "./components/ExamWorkspace";
 import PhotoSignatureResizer from "./components/PhotoSignatureResizer";
 import ExamReferenceTable from "./components/ExamReferenceTable";
 import EmailSignupBar from "./components/EmailSignupBar";
@@ -29,7 +30,6 @@ import {
 import { applyHomepageSeo, applySectionSeo } from "./utils/seoHelper";
 
 const PdfProblemTab = lazy(() => import("./components/PdfProblemTab"));
-const BpscKitTab = lazy(() => import("./components/BpscKitTab"));
 const AllExamsChecklistTab = lazy(() =>
   import("./components/AllExamsChecklistTab")
 );
@@ -59,20 +59,14 @@ const PDF_TOOL_LABELS = {
   "pdf-to-png": "PDF to PNG Converter",
 };
 
-const BPSC_PRESET_LINKS = [
-  { label: "BPSC Photograph", slug: "bpsc-photo-resizer", meta: "250×250 px • 10–25 KB" },
-  { label: "BPSC English Sign", slug: "bpsc-english-signature-resizer", meta: "300×180 px • 5–20 KB" },
-  { label: "BPSC Hindi Sign", slug: "bpsc-hindi-signature-resizer", meta: "300×180 px • 5–20 KB" },
-  { label: "100 KB PDF Compressor", slug: "bpsc-100kb-pdf-compressor", meta: "Max 100 KB • A4 PDF" },
-];
-
 const HERO_QUICK_TAGS = [
-  { label: "All Tools", to: "/" },
+  { label: "All Exams", to: "/" },
   { label: "BPSC Special", to: "/bpsc" },
-  { label: "SSC", to: "/ssc-signature-resizer" },
-  { label: "UPSC", to: "/upsc-photo-resizer" },
-  { label: "PDF < 100KB", to: "/bpsc-100kb-pdf-compressor" },
-  { label: "Dual Signature", to: "/bpsc-dual-signature" },
+  { label: "DSSSB Delhi", to: "/dsssb" },
+  { label: "SSC", to: "/ssc" },
+  { label: "UPSC", to: "/upsc" },
+  { label: "Defence & Police", to: "/category/defence-police" },
+  { label: "All Exams Checklist", to: "/checklist" },
 ];
 
 function HeroSection({ searchQuery, onSearchChange }) {
@@ -338,9 +332,9 @@ function BpscRouteView({ onOpenHindiHelper }) {
   useEffect(() => {
     window.scrollTo({ top: 0 });
     applySectionSeo({
-      title: "BPSC Dual Signature & 100 KB Certificate PDF Kit | SarkariFormat",
+      title: "BPSC Exam Document Workspace — Photo, Dual Signatures & 100 KB PDF | SarkariFormat",
       description:
-        "Resize BPSC English and Hindi signatures (300x180 px, 5-20 KB) and compress certificates under 100 KB A4 PDF for bpsconline.bihar.gov.in.",
+        "Resize BPSC Photograph (250x250 px), English and Hindi signatures (300x180 px, 5-20 KB), and compress certificates under 100 KB A4 PDF for bpsconline.bihar.gov.in.",
       pathname: pathname || "/bpsc",
       imagePath: "/og/bpsc-dual-signature.png",
     });
@@ -349,33 +343,26 @@ function BpscRouteView({ onOpenHindiHelper }) {
   return (
     <>
       <div className="space-y-4">
-        <div className="rounded-2xl border border-rose-200 bg-rose-50/70 p-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <span className="text-[11px] font-bold tracking-wider text-rose-700 uppercase">
-                BPSC Presets &amp; Direct Links
-              </span>
-              <p className="text-xs text-slate-600">
-                Quick-switch between dedicated BPSC tools or process all 3 documents below:
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {BPSC_PRESET_LINKS.map((item) => (
-                <Link
-                  key={item.slug}
-                  to={`/${item.slug}`}
-                  className="rounded-xl border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-500 hover:text-white"
-                >
-                  {item.label} ({item.meta})
-                </Link>
-              ))}
-            </div>
-          </div>
+        <div className="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs sm:p-6">
+          <span className="inline-block rounded-full bg-rose-50 px-3 py-0.5 text-[11px] font-bold text-rose-700 ring-1 ring-rose-200">
+            State PCS • Official BPSC Workspace
+          </span>
+          <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+            BPSC Photo, Dual Signature &amp; 100 KB PDF Suite
+          </h1>
+          <p className="mt-1 text-xs text-slate-500 sm:text-sm">
+            Format your BPSC Photograph, English &amp; Hindi Signatures, and under-100 KB certificate PDFs cleanly inside one browser workspace.
+          </p>
         </div>
 
-        <Suspense fallback={<TabLoadingFallback label="Loading BPSC Kit..." />}>
-          <BpscKitTab onOpenHindiHelper={onOpenHindiHelper} />
-        </Suspense>
+        <ExamWorkspace
+          exam="BPSC (Bihar)"
+          category="State PCS"
+          activePresetId="bpsc-photo"
+          initialMode="bpsc-kit"
+          inPlace
+          onOpenHindiHelper={onOpenHindiHelper}
+        />
       </div>
 
       <div className="space-y-6 print:hidden">
@@ -494,7 +481,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
-      <Navbar onOpenHindiHelper={() => setHindiModalOpen(true)} />
+      <Navbar />
       <div className="print:hidden">
         <SponsorBanner />
       </div>

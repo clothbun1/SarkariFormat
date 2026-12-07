@@ -1629,6 +1629,7 @@ export const CATEGORY_SLUG_MAP = {
   Police: "police",
   Teaching: "teaching",
   Defence: "defence",
+  "Defence & Police": "defence-police",
   "Entrance / NTA": "entrance-nta",
   "Law & Judiciary": "law-judiciary",
   "CET & Forest": "cet-forest",
@@ -1650,6 +1651,64 @@ export function categorySlugToId(slug) {
     ([, val]) => val === normalized
   );
   return entry ? entry[0] : null;
+}
+
+export function matchesCategoryFilter(presetCategory, activeCategoryFilter) {
+  if (!activeCategoryFilter || activeCategoryFilter === "ALL") return true;
+  if (activeCategoryFilter === "Defence & Police") {
+    return presetCategory === "Defence" || presetCategory === "Police";
+  }
+  return presetCategory === activeCategoryFilter;
+}
+
+export function getExamGroupPresets(exam) {
+  if (!exam) return [];
+  return EXAM_PRESETS.filter((preset) => preset.exam === exam);
+}
+
+export function getExamPdfConfig(exam = "", category = "") {
+  if (exam.startsWith("BPSC")) {
+    return {
+      pdfPresetId: "bpsc-100",
+      tabLabel: "PDF Document (<100 KB)",
+      badge: "Max 100 KB • A4",
+      description:
+        "Compress BPSC marksheets, domicile, and caste certificates strictly under 100 KB in A4 grayscale PDF.",
+    };
+  }
+  if (exam.startsWith("RRB")) {
+    return {
+      pdfPresetId: "rrb-400",
+      tabLabel: "PDF Document (<400 KB)",
+      badge: "Max 400 KB • A4",
+      description:
+        "Compress RRB SC/ST travel pass and qualifying certificates under 400 KB A4 PDF.",
+    };
+  }
+  if (
+    exam.startsWith("UPSC") ||
+    category === "Entrance / NTA" ||
+    exam.includes("NTA") ||
+    exam.startsWith("NEET") ||
+    exam.startsWith("JEE") ||
+    exam.startsWith("CUET") ||
+    exam.startsWith("GATE")
+  ) {
+    return {
+      pdfPresetId: "nta-upsc-300",
+      tabLabel: "PDF Document (50–300 KB)",
+      badge: "50–300 KB • A4",
+      description:
+        "Compress UPSC/NTA category, PwBD, and marksheet PDFs cleanly between 50–300 KB.",
+    };
+  }
+  return {
+    pdfPresetId: "general-200",
+    tabLabel: "PDF Document (<200 KB)",
+    badge: "Max 200 KB • A4",
+    description:
+      "Compress supporting certificates and marksheets under 200 KB (or customize target KB) for portal upload.",
+  };
 }
 
 export const EXAM_SHORTHAND_ALIASES = {

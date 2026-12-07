@@ -92,19 +92,25 @@ export default function PhotoSignatureResizer({
   const [showFaceGuide, setShowFaceGuide] = useState(true);
   const [tripleSignMode, setTripleSignMode] = useState("stack"); // "stack" | "sheet"
 
-  // Signature Clean White Background state
-  const isSignaturePreset = activeSpec.docType
-    .toLowerCase()
-    .includes("signature");
-  const [cleanBgEnabled, setCleanBgEnabled] = useState(false);
+  // Signature & Thumb Impression Clean White Background state (pre-enabled)
+  const lowerDoc = activeSpec.docType.toLowerCase();
+  const isThumbOrFinger =
+    lowerDoc.includes("thumb") ||
+    lowerDoc.includes("finger") ||
+    lowerDoc.includes("declaration");
+  const isSignaturePreset = lowerDoc.includes("signature");
+  const isCleanableDocument = isSignaturePreset || isThumbOrFinger;
+  const isPhotoPreset = !isCleanableDocument;
+
+  const [cleanBgEnabled, setCleanBgEnabled] = useState(isCleanableDocument);
   const [inkThreshold, setInkThreshold] = useState(72); // 40% - 90%, default 72%
 
-  // Name & Date strip state (MPPSC / TNPSC auto-enable)
+  // Name & Date of Photo (DOP) strip state (Photograph view only; auto-enabled for MPPSC / TNPSC / HSSC)
   const [nameDateEnabled, setNameDateEnabled] = useState(
-    Boolean(activeSpec.autoEnableNameDate)
+    Boolean(isPhotoPreset && activeSpec.autoEnableNameDate)
   );
   const [autoEnabledNote, setAutoEnabledNote] = useState(
-    Boolean(activeSpec.autoEnableNameDate)
+    Boolean(isPhotoPreset && activeSpec.autoEnableNameDate)
   );
   const [candidateName, setCandidateName] = useState("");
   const [photoDate, setPhotoDate] = useState(getTodayFormatted);
@@ -116,22 +122,46 @@ export default function PhotoSignatureResizer({
   const [isProcessing, setIsProcessing] = useState(false);
   const [outputResult, setOutputResult] = useState(null);
 
-  // Sync preset-driven defaults when user switches exam preset
+  // Sync preset-driven defaults when user switches exam preset or document sub-tab
   useEffect(() => {
-    const shouldAutoEnable = Boolean(activeSpec.autoEnableNameDate);
-    setNameDateEnabled(shouldAutoEnable);
-    setAutoEnabledNote(shouldAutoEnable);
+    const doc = activeSpec.docType.toLowerCase();
+    const cleanable =
+      doc.includes("signature") ||
+      doc.includes("thumb") ||
+      doc.includes("finger") ||
+      doc.includes("declaration");
+    const isPhoto = !cleanable;
+    const shouldAutoEnableNameDate = Boolean(
+      isPhoto && activeSpec.autoEnableNameDate
+    );
+
+    setNameDateEnabled(shouldAutoEnableNameDate);
+    setAutoEnabledNote(shouldAutoEnableNameDate);
     if (activeSpec.specialFeature === "upsc-face-guide") {
       setShowFaceGuide(true);
     }
     if (activeSpec.specialFeature === "upsc-triple-sign") {
       setTripleSignMode("stack");
     }
-    setCleanBgEnabled(false);
+    setCleanBgEnabled(cleanable);
     setInkThreshold(72);
+    setUploadError(null);
+    setCroppedAreaPixels(null);
+    setOutputResult(null);
+    setSourceUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null;
+    });
+    setSourceName("");
     setCrop({ x: 0, y: 0 });
     setZoom(1);
-  }, [activeSpec.id, activeSpec.autoEnableNameDate, activeSpec.specialFeature]);
+    setRotation(0);
+  }, [
+    activeSpec.id,
+    activeSpec.docType,
+    activeSpec.autoEnableNameDate,
+    activeSpec.specialFeature,
+  ]);
 
   const handleAutoDetectThreshold = useCallback(async () => {
     if (!sourceUrl) return;
@@ -265,7 +295,7 @@ export default function PhotoSignatureResizer({
           widthPx: activeSpec.widthPx,
           heightPx: activeSpec.heightPx,
           tripleSignStack: isTripleStack,
-          nameDate: nameDateEnabled && !isTripleStack
+          nameDate: isPhotoPreset && nameDateEnabled && !isTripleStack
             ? {
                 enabled: true,
                 candidateName,
@@ -273,7 +303,7 @@ export default function PhotoSignatureResizer({
               }
             : null,
           cleanSignature:
-            isSignaturePreset && cleanBgEnabled
+            isCleanableDocument && cleanBgEnabled
               ? {
                   enabled: true,
                   threshold: inkThreshold / 100,
@@ -326,10 +356,11 @@ export default function PhotoSignatureResizer({
     activeSpec.maxKB,
     activeSpec.targetKB,
     isTripleStack,
+    isPhotoPreset,
     nameDateEnabled,
     candidateName,
     photoDate,
-    isSignaturePreset,
+    isCleanableDocument,
     cleanBgEnabled,
     inkThreshold,
   ]);
@@ -477,22 +508,21 @@ export default function PhotoSignatureResizer({
           </div>
         )}
 
-        {/* Clean White Background Filter (Signature presets) */}
-        {isSignaturePreset && (
-          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5">
+        {/* Clean White Background / Paper Shadow Remover (Signature & Thumb views) */}
+        {isCleanableDocument && (
+          <div className="mt-4 rounded-2xl border border-indigo-200/80 bg-indigo-50/40 p-3.5 sm:p-4">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-2">
                 <Sparkles
-                  className="mt-0.5 h-4 w-4 shrink-0 text-blue-900"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600"
                   aria-hidden="true"
                 />
                 <div>
                   <span className="text-xs font-bold text-slate-900">
-                    ✨ Clean White Background (Remove Paper Shadows)
+                    ✨ Clean White Background / Paper Shadow Remover
                   </span>
-                  <p className="text-[11px] text-slate-500">
-                    Removes yellow lighting, shadows &amp; notebook lines into
-                    pure #FFFFFF white with crisp dark ink.
+                  <p className="text-[11px] text-slate-600">
+                    Automatically whitens yellow lighting, camera shadows &amp; paper grain into pure #FFFFFF while sharpening dark ink.
                   </p>
                 </div>
               </div>
@@ -502,16 +532,16 @@ export default function PhotoSignatureResizer({
                   type="checkbox"
                   checked={cleanBgEnabled}
                   onChange={(e) => setCleanBgEnabled(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-blue-900 focus:ring-blue-900"
+                  className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-600"
                 />
-                <span className="text-xs font-semibold text-slate-700">
+                <span className="text-xs font-semibold text-slate-800">
                   {cleanBgEnabled ? "Enabled" : "Off"}
                 </span>
               </label>
             </div>
 
             {cleanBgEnabled && (
-              <div className="mt-3 flex flex-col gap-2 border-t border-slate-200 pt-3 sm:flex-row sm:items-center">
+              <div className="mt-3 flex flex-col gap-2 border-t border-indigo-200/70 pt-3 sm:flex-row sm:items-center">
                 <div className="flex flex-1 items-center gap-3">
                   <label
                     htmlFor="ink-threshold-slider"
@@ -528,9 +558,9 @@ export default function PhotoSignatureResizer({
                     value={inkThreshold}
                     aria-label="Ink Threshold"
                     onChange={(e) => setInkThreshold(Number(e.target.value))}
-                    className="h-1.5 flex-1 cursor-pointer accent-blue-900"
+                    className="h-1.5 flex-1 cursor-pointer accent-indigo-600"
                   />
-                  <span className="w-10 text-right font-mono text-xs font-bold text-blue-900">
+                  <span className="w-10 text-right font-mono text-xs font-bold text-indigo-700">
                     {inkThreshold}%
                   </span>
                 </div>
@@ -539,7 +569,7 @@ export default function PhotoSignatureResizer({
                   <button
                     type="button"
                     onClick={handleAutoDetectThreshold}
-                    className="w-fit rounded-lg border border-blue-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-blue-900 hover:bg-blue-50"
+                    className="w-fit rounded-xl border border-indigo-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-50"
                   >
                     Auto Detect
                   </button>
@@ -549,19 +579,19 @@ export default function PhotoSignatureResizer({
           </div>
         )}
 
-        {/* MPPSC / TNPSC & Photo Name + Date Controls */}
-        {!isTripleStack && (
-          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5">
+        {/* Name & Date of Photo (DOP) Controls — Photograph view only */}
+        {isPhotoPreset && !isTripleStack && (
+          <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 sm:p-4">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2">
                 <Calendar
-                  className="h-4 w-4 shrink-0 text-blue-900"
+                  className="h-4 w-4 shrink-0 text-blue-600"
                   aria-hidden="true"
                 />
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-xs font-bold text-slate-900">
-                      Add Name &amp; Date on Photo
+                      Add Name &amp; Date of Photo (DOP)
                     </span>
                     {autoEnabledNote && nameDateEnabled && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-indigo-100 px-2 py-0.5 text-[11px] font-semibold text-indigo-900">
@@ -571,8 +601,7 @@ export default function PhotoSignatureResizer({
                     )}
                   </div>
                   <p className="text-[11px] text-slate-500">
-                    Renders a crisp white strip at the bottom with centered black
-                    text.
+                    Renders a crisp white slate strip at the bottom of your photograph with centered black Name &amp; DOP text.
                   </p>
                 </div>
               </div>
@@ -582,7 +611,7 @@ export default function PhotoSignatureResizer({
                   type="checkbox"
                   checked={nameDateEnabled}
                   onChange={(e) => setNameDateEnabled(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-blue-900 focus:ring-blue-900"
+                  className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-600"
                 />
                 <span className="text-xs font-semibold text-slate-700">
                   {nameDateEnabled ? "Enabled" : "Off"}
@@ -604,7 +633,7 @@ export default function PhotoSignatureResizer({
                       <button
                         type="button"
                         onClick={onOpenHindiHelper}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-900 hover:underline"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-700 hover:underline"
                       >
                         <Languages className="h-3 w-3" aria-hidden="true" />
                         <span>Type Hindi Name</span>
@@ -617,7 +646,7 @@ export default function PhotoSignatureResizer({
                     value={candidateName}
                     onChange={(e) => setCandidateName(e.target.value)}
                     placeholder="e.g. RAHUL KUMAR SHARMA"
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-900 focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -625,7 +654,7 @@ export default function PhotoSignatureResizer({
                     htmlFor="photo-date-input"
                     className="block text-[11px] font-semibold text-slate-600"
                   >
-                    Date of Photo
+                    Date of Photo (DOP)
                   </label>
                   <input
                     id="photo-date-input"
@@ -633,7 +662,7 @@ export default function PhotoSignatureResizer({
                     value={photoDate}
                     onChange={(e) => setPhotoDate(e.target.value)}
                     placeholder="DOP: DD-MM-YYYY"
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-900 focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
                   />
                 </div>
               </div>
@@ -645,9 +674,15 @@ export default function PhotoSignatureResizer({
         {!sourceUrl ? (
           <div className="mt-5">
             <SmallpdfDropzone
-              accent={isSignaturePreset ? "indigo" : "blue"}
+              accent={isCleanableDocument ? "indigo" : "blue"}
               ctaText="Choose File"
-              dropHint="or drop your photo / signature here"
+              dropHint={
+                isThumbOrFinger
+                  ? "or drop your thumb / finger impression scan here"
+                  : isSignaturePreset
+                    ? "or drop your signature photo here"
+                    : "or drop your photograph here"
+              }
               supportText={`Supports JPG, PNG, WebP up to 25 MB • Auto-fits ${activeSpec.widthPx}×${activeSpec.heightPx} px (${activeSpec.minKB}–${activeSpec.maxKB} KB)`}
               onClick={() => fileInputRef.current?.click()}
               onFiles={(file) => handleFile(file)}

@@ -24,6 +24,7 @@ import {
   categoryIdToSlug,
   categorySlugToId,
   convertToPx,
+  matchesCategoryFilter,
 } from "../data/examPresets";
 import { ALL_EXAM_CHECKLISTS } from "../data/examChecklists";
 
@@ -129,10 +130,7 @@ export default function ExamSelector({
 
   const filteredPresets = useMemo(() => {
     return EXAM_PRESETS.filter((preset) => {
-      if (
-        activeCategoryFilter !== "ALL" &&
-        preset.category !== activeCategoryFilter
-      ) {
+      if (!matchesCategoryFilter(preset.category, activeCategoryFilter)) {
         return false;
       }
       if (!normalizedQuery) return true;
@@ -289,6 +287,11 @@ export default function ExamSelector({
                 id: "State PCS",
                 label: "State PCS / Delhi",
                 to: `/category/${categoryIdToSlug("State PCS")}`,
+              },
+              {
+                id: "Defence & Police",
+                label: "Defence & Police",
+                to: `/category/${categoryIdToSlug("Defence & Police")}`,
               },
               {
                 id: "Police",

@@ -6,6 +6,7 @@ import {
   EXAM_PRESETS,
   categoryIdToSlug,
   categorySlugToId,
+  matchesCategoryFilter,
 } from "../data/examPresets";
 
 const CATEGORY_BADGE_STYLES = {
@@ -25,7 +26,9 @@ export default function ExamReferenceTable({ selectedPresetId }) {
 
   const rows = useMemo(() => {
     if (categoryFilter === "ALL") return EXAM_PRESETS;
-    return EXAM_PRESETS.filter((p) => p.category === categoryFilter);
+    return EXAM_PRESETS.filter((p) =>
+      matchesCategoryFilter(p.category, categoryFilter)
+    );
   }, [categoryFilter]);
 
   return (

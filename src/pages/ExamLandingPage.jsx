@@ -7,10 +7,8 @@ import {
   ChevronDown,
   ChevronRight,
   ExternalLink,
-  FileCheck2,
   HelpCircle,
   Home,
-  Lock,
   ShieldAlert,
 } from "lucide-react";
 import {
@@ -19,10 +17,8 @@ import {
 } from "../data/examPresets";
 import { buildLandingSeoContent } from "../utils/examSeoContent";
 import { applyLandingPageSeo } from "../utils/seoHelper";
-import PhotoSignatureResizer from "../components/PhotoSignatureResizer";
+import ExamWorkspace from "../components/ExamWorkspace";
 
-const BpscKitTab = lazy(() => import("../components/BpscKitTab"));
-const CompressPdfTool = lazy(() => import("../components/pdf/CompressPdfTool"));
 const UnlockPdfTool = lazy(() => import("../components/pdf/UnlockPdfTool"));
 
 function LazyToolFallback() {
@@ -156,38 +152,39 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
           </div>
         </div>
 
-        {/* Mounted Pre-Configured Tool */}
+        {/* Mounted Exam-Specific Multi-Document Workspace */}
         {pageContent.kind === "preset" && (
-          <PhotoSignatureResizer
-            activeSpec={pageContent.preset}
+          <ExamWorkspace
+            exam={pageContent.exam}
+            category={pageContent.category}
+            activePresetId={pageContent.preset.id}
+            initialMode="preset"
             onOpenHindiHelper={onOpenHindiHelper}
           />
         )}
 
         {pageContent.kind === "bpsc-kit" && (
-          <Suspense fallback={<LazyToolFallback />}>
-            <BpscKitTab onOpenHindiHelper={onOpenHindiHelper} />
-          </Suspense>
+          <ExamWorkspace
+            exam="BPSC (Bihar)"
+            category="State PCS"
+            activePresetId="bpsc-photo"
+            initialMode="bpsc-kit"
+            inPlace
+            onOpenHindiHelper={onOpenHindiHelper}
+          />
         )}
 
         {pageContent.kind === "pdf-compress" && (
-          <section className="space-y-4 rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
-              <div className="flex items-center gap-2">
-                <FileCheck2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-                <span className="font-display text-sm font-bold text-slate-900">
-                  {pageContent.exam} — {pageContent.docType} Compressor
-                </span>
-              </div>
-              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 text-[11px] font-semibold text-emerald-700">
-                <Lock className="h-3 w-3" aria-hidden="true" />
-                <span>100% Private in Browser</span>
-              </span>
-            </div>
-            <Suspense fallback={<LazyToolFallback />}>
-              <CompressPdfTool initialPresetId={pageContent.tool.pdfPresetId} />
-            </Suspense>
-          </section>
+          <ExamWorkspace
+            exam={
+              pageContent.slug === "upsc-300kb-pdf-compressor"
+                ? "UPSC (CSE/CDS/NDA)"
+                : pageContent.exam
+            }
+            category={pageContent.category}
+            initialMode="pdf"
+            onOpenHindiHelper={onOpenHindiHelper}
+          />
         )}
 
         {pageContent.kind === "pdf-unlock" && (

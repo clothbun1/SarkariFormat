@@ -18,6 +18,7 @@ import {
 import { buildLandingSeoContent } from "../utils/examSeoContent";
 import { applyLandingPageSeo } from "../utils/seoHelper";
 import ExamWorkspace from "../components/ExamWorkspace";
+import { useLanguage } from "../context/LanguageContext";
 
 const UnlockPdfTool = lazy(() => import("../components/pdf/UnlockPdfTool"));
 
@@ -40,6 +41,7 @@ const POPULAR_LINKS = [
 
 export default function ExamLandingPage({ onOpenHindiHelper }) {
   const { slug } = useParams();
+  const { t } = useLanguage();
   const canonicalSlug = useMemo(() => resolveCanonicalSlug(slug), [slug]);
   const pageContent = useMemo(
     () => buildLandingSeoContent(canonicalSlug),
@@ -388,7 +390,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
             id="landing-faq-heading"
             className="text-base font-bold text-slate-900 sm:text-lg"
           >
-            {pageContent.exam} Upload FAQs
+            {pageContent.exam} — {t.faqsTitle}
           </h2>
         </div>
 

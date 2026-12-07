@@ -17,7 +17,8 @@ import ExamReferenceTable from "./components/ExamReferenceTable";
 import EmailSignupBar from "./components/EmailSignupBar";
 import MockTestPromoSection from "./components/MockTestPromoSection";
 import AdSlot from "./components/AdSlot";
-import FaqSection from "./components/FaqSection";
+import FaqSection, { HOMEPAGE_FAQS } from "./components/FaqSection";
+import { LanguageProvider, useLanguage } from "./context/LanguageContext";
 import { ALL_EXAM_CHECKLISTS } from "./data/examChecklists";
 import {
   EXAM_PRESETS,
@@ -69,6 +70,8 @@ const HERO_QUICK_TAGS = [
 ];
 
 function HeroSection({ searchQuery, onSearchChange }) {
+  const { t } = useLanguage();
+
   return (
     <section
       aria-labelledby="hero-headline"
@@ -92,21 +95,18 @@ function HeroSection({ searchQuery, onSearchChange }) {
             className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"
             aria-hidden="true"
           />
-          <span>Verified for 2026/2027 Official Exam Guidelines</span>
-          <span className="text-slate-400">&bull;</span>
-          <span>100% Client-Side Privacy</span>
+          <span>{t.heroTag}</span>
         </div>
 
         <h1
           id="hero-headline"
           className="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl"
         >
-          We make Sarkari exam formatting easy.
+          {t.heroTitle}
         </h1>
 
         <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-          Resize photos, whiten signature backgrounds, and compress documents to
-          exact official limits in seconds.
+          {t.heroSubtitle}
         </p>
 
         {/* Centered Search Input */}
@@ -120,8 +120,8 @@ function HeroSection({ searchQuery, onSearchChange }) {
               type="search"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search 80+ exam presets (e.g., BPSC SDM, SSC CGL, UPSC CDS, CTET)..."
-              aria-label="Search 80+ exam presets"
+              placeholder={t.searchPlaceholder}
+              aria-label={t.searchPlaceholder}
               className="w-full rounded-2xl border border-slate-200 bg-[#F8FAFC] py-3.5 pr-10 pl-12 text-sm text-slate-900 shadow-inner placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/15 focus:outline-none"
             />
             {searchQuery && (
@@ -160,6 +160,7 @@ function ResizerRouteView({
   onOpenHindiHelper,
   isCustomRoute = false,
 }) {
+  const { t } = useLanguage();
   const { categorySlug } = useParams();
   const [selectedPreset, setSelectedPreset] = useState(null);
   const [heroSearchQuery, setHeroSearchQuery] = useState("");
@@ -237,6 +238,7 @@ function ResizerRouteView({
         description:
           "Resize exam photos and signatures to any custom pixel, cm, or mm dimensions with exact DPI and KB targets locally in your browser.",
         pathname: "/custom-resizer",
+        faqs: HOMEPAGE_FAQS,
       });
       return;
     }
@@ -248,11 +250,12 @@ function ResizerRouteView({
         title: `${label} Exam Photo & Signature Resizer | SarkariFormat`,
         description: `Resize ${label} exam photographs, signatures, and thumb impressions to official pixel, DPI, and KB rules. 100% private in-browser.`,
         pathname: `/category/${categorySlug}`,
+        faqs: HOMEPAGE_FAQS,
       });
       return;
     }
 
-    applyHomepageSeo();
+    applyHomepageSeo(HOMEPAGE_FAQS);
   }, [isInvalidCategory, isCustomRoute, categoryId, categorySlug]);
 
   if (isInvalidCategory) {
@@ -339,10 +342,10 @@ function ResizerRouteView({
               <Sparkles className="h-6 w-6" aria-hidden="true" />
             </div>
             <h2 className="mt-4 font-display text-lg font-bold text-slate-900">
-              Crop, Format &amp; Compress Locally
+              {t.cropFormatHeading}
             </h2>
             <p className="mx-auto mt-1.5 max-w-md text-sm text-slate-500">
-              Select an exam above to open its official formatting tool.
+              {t.selectExamPrompt}
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2.5">
               <Link
@@ -387,6 +390,7 @@ function BpscRouteView({ onOpenHindiHelper }) {
         "Resize BPSC Photograph (250x250 px), English and Hindi signatures (300x180 px, 5-20 KB), and compress certificates under 100 KB A4 PDF for bpsconline.bihar.gov.in.",
       pathname: pathname || "/bpsc",
       imagePath: "/og/bpsc-dual-signature.png",
+      faqs: HOMEPAGE_FAQS,
     });
   }, [pathname]);
 
@@ -444,6 +448,7 @@ function PdfToolsRouteView() {
         "Compress PDFs to 100 KB / 300 KB / 400 KB, unlock e-Aadhaar PDFs, convert JPG to A4 PDF, merge, split, rotate, and crop locally in your browser.",
       pathname: pathname || "/pdf-tools",
       imagePath: "/og/bpsc-100kb-pdf-compressor.png",
+      faqs: HOMEPAGE_FAQS,
     });
   }, [toolName, pathname]);
 
@@ -485,6 +490,7 @@ function ChecklistRouteView({ selectedChecklistExamId, onSelectChecklistExamId }
       description:
         "Interactive document, photograph, signature, thumb impression, and certificate PDF checklist across Indian Central and State government exams.",
       pathname: pathname || "/checklist",
+      faqs: HOMEPAGE_FAQS,
     });
   }, [examId, selectedChecklistExamId, pathname]);
 
@@ -537,7 +543,8 @@ export default function App() {
   });
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
+    <LanguageProvider>
+      <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
       <Navbar />
       <div className="print:hidden">
         <SponsorBanner />
@@ -758,6 +765,7 @@ export default function App() {
           />
         </Suspense>
       )}
-    </div>
+      </div>
+    </LanguageProvider>
   );
 }

@@ -87,7 +87,7 @@ function applySocialMeta({ title, description, url, imageUrl, imageAlt }) {
   upsertMeta("name", "twitter:image:alt", imageAlt);
 }
 
-export function applyHomepageSeo() {
+export function applyHomepageSeo(faqs = []) {
   const title =
     "SarkariFormat — Online Photo, Signature & 100KB PDF Formatter for Govt Exams";
   const description =
@@ -126,7 +126,22 @@ export function applyHomepageSeo() {
     url: CANONICAL_ORIGIN,
   });
 
-  upsertJsonLd("sarkariformat-schema-faq", null);
+  if (faqs.length > 0) {
+    upsertJsonLd("sarkariformat-schema-faq", {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    });
+  } else {
+    upsertJsonLd("sarkariformat-schema-faq", null);
+  }
 }
 
 export function applySectionSeo({
@@ -135,6 +150,7 @@ export function applySectionSeo({
   pathname = "/",
   imagePath = "/og-image.png",
   imageAlt,
+  faqs = [],
 }) {
   const normalizedPath = pathname.startsWith("/") ? pathname : `/${pathname}`;
   const canonicalUrl = `${CANONICAL_ORIGIN}${normalizedPath}`;
@@ -173,7 +189,22 @@ export function applySectionSeo({
     mainEntityOfPage: canonicalUrl,
   });
 
-  upsertJsonLd("sarkariformat-schema-faq", null);
+  if (faqs.length > 0) {
+    upsertJsonLd("sarkariformat-schema-faq", {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    });
+  } else {
+    upsertJsonLd("sarkariformat-schema-faq", null);
+  }
 }
 
 export function applyLandingPageSeo({

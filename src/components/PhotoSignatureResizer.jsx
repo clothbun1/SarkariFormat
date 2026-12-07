@@ -20,6 +20,7 @@ import {
   Languages,
 } from "lucide-react";
 import { CUSTOM_PRESET_ID } from "../data/examPresets";
+import { useLanguage } from "../context/LanguageContext";
 import {
   compressCanvasToSpec,
   getNameDateStripHeight,
@@ -82,6 +83,7 @@ export default function PhotoSignatureResizer({
   const fileInputRef = useRef(null);
   const cropContainerRef = useRef(null);
   const previousOutputUrlRef = useRef(null);
+  const { lang, t } = useLanguage();
 
   const [sourceUrl, setSourceUrl] = useState(null);
   const [sourceName, setSourceName] = useState("");
@@ -482,10 +484,10 @@ export default function PhotoSignatureResizer({
               {isCustomSpec && (
                 <SlidersHorizontal className="h-5 w-5 text-indigo-600" aria-hidden="true" />
               )}
-              <span>Crop, Format &amp; Compress Locally</span>
+              <span>{t.cropFormatHeading}</span>
             </h2>
             <p className="text-xs text-slate-500 sm:text-sm">
-              Target:{" "}
+              {t.target}:{" "}
               <span className="font-semibold text-indigo-600">
                 {activeSpec.exam} — {activeSpec.docType}
               </span>{" "}
@@ -514,7 +516,7 @@ export default function PhotoSignatureResizer({
                   className="inline-flex w-fit items-center gap-1.5 rounded-2xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-100"
                 >
                   <Camera className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>Take Photo with Guide</span>
+                  <span>{t.takePhotoGuide}</span>
                 </button>
               )}
 
@@ -759,10 +761,10 @@ export default function PhotoSignatureResizer({
                 />
                 <div>
                   <span className="text-xs font-bold text-slate-900">
-                    ✨ Clean White Background / Paper Shadow Remover
+                    ✨ {t.cleanWhiteBg}
                   </span>
                   <p className="text-[11px] text-slate-600">
-                    Automatically whitens yellow lighting, camera shadows &amp; paper grain into pure #FFFFFF while sharpening dark ink.
+                    {t.cleanWhiteBgSub}
                   </p>
                 </div>
               </div>
@@ -895,7 +897,7 @@ export default function PhotoSignatureResizer({
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-xs font-bold text-slate-900">
-                      Add Name &amp; Date of Photo (DOP)
+                      {t.addNameDate}
                     </span>
                     {autoEnabledNote && nameDateEnabled && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-indigo-100 px-2 py-0.5 text-[11px] font-semibold text-indigo-900">
@@ -1057,13 +1059,11 @@ export default function PhotoSignatureResizer({
           <div className="mt-5">
             <SmallpdfDropzone
               accent={isCleanableDocument ? "indigo" : "blue"}
-              ctaText="Choose File"
+              ctaText={t.chooseFile}
               dropHint={
-                isThumbOrFinger
+                isThumbOrFinger && lang === "en"
                   ? "or drop your thumb / finger impression scan here"
-                  : isSignaturePreset
-                    ? "or drop your signature photo here"
-                    : "or drop your photograph here"
+                  : t.dropText
               }
               supportText={`Supports JPG, PNG, WebP up to 25 MB • Auto-fits ${activeSpec.widthPx}×${activeSpec.heightPx} px (${activeSpec.minKB}–${activeSpec.maxKB} KB)`}
               onClick={() => fileInputRef.current?.click()}
@@ -1077,7 +1077,7 @@ export default function PhotoSignatureResizer({
                     className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-6 py-4 text-sm font-bold text-emerald-800 transition-colors hover:bg-emerald-100"
                   >
                     <Camera className="h-4.5 w-4.5 shrink-0 text-emerald-600" aria-hidden="true" />
-                    <span>📸 Take Photo with Guide</span>
+                    <span>📸 {t.takePhotoGuide}</span>
                   </button>
                 )}
             </SmallpdfDropzone>
@@ -1260,7 +1260,7 @@ export default function PhotoSignatureResizer({
                       }}
                       resultLabel={
                         outputResult.status === "safe"
-                          ? `✓ ${outputResult.sizeKB} KB — Within required ${activeSpec.minKB}–${activeSpec.maxKB} KB range`
+                          ? `✓ ${outputResult.sizeKB} KB (${t.compliant} • ${activeSpec.minKB}–${activeSpec.maxKB} KB)`
                           : outputResult.status === "too_low"
                             ? `⚠️ ${outputResult.sizeKB} KB is too small (Min: ${activeSpec.minKB} KB) — Auto-adjusting quality to pass portal checks`
                             : `⚠️ ${outputResult.sizeKB} KB exceeds max ${activeSpec.maxKB} KB limit`
@@ -1319,7 +1319,11 @@ export default function PhotoSignatureResizer({
                     className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-500/20 transition-all hover:bg-indigo-700"
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />
-                    <span>Download {activeSpec.autoFilename}</span>
+                    <span>
+                      {lang === "hi"
+                        ? `${t.downloadBtn} (${activeSpec.autoFilename})`
+                        : `Download ${activeSpec.autoFilename}`}
+                    </span>
                   </a>
                 ) : (
                   <button
@@ -1328,7 +1332,11 @@ export default function PhotoSignatureResizer({
                     className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-2xl bg-slate-200 px-5 py-3.5 text-sm font-bold text-slate-500"
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />
-                    <span>Download {activeSpec.autoFilename}</span>
+                    <span>
+                      {lang === "hi"
+                        ? `${t.downloadBtn} (${activeSpec.autoFilename})`
+                        : `Download ${activeSpec.autoFilename}`}
+                    </span>
                   </button>
                 )}
               </div>

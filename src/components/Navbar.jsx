@@ -6,13 +6,15 @@ import {
   ClipboardCheck,
   SlidersHorizontal,
   Sparkles,
+  Languages,
 } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
 
 export const NAV_TABS = [
   {
     id: "all-exams",
     to: "/",
-    label: "All Exams",
+    labelKey: "allTools",
     icon: LayoutGrid,
     iconColor: "text-blue-600",
     matchPaths: (pathname) =>
@@ -21,7 +23,7 @@ export const NAV_TABS = [
   {
     id: "bpsc-tools",
     to: "/bpsc",
-    label: "BPSC Tools",
+    labelKey: "bpscTools",
     icon: FileCheck2,
     iconColor: "text-rose-500",
     matchPaths: (pathname) =>
@@ -33,7 +35,7 @@ export const NAV_TABS = [
   {
     id: "pdf-problem-solver",
     to: "/pdf",
-    label: "PDF Problem Solver",
+    labelKey: "pdfSolver",
     icon: Minimize2,
     iconColor: "text-emerald-600",
     matchPaths: (pathname) =>
@@ -46,7 +48,7 @@ export const NAV_TABS = [
   {
     id: "exam-checklist",
     to: "/checklist",
-    label: "Exam Checklist",
+    labelKey: "checklist",
     icon: ClipboardCheck,
     iconColor: "text-amber-600",
     matchPaths: (pathname) => pathname.startsWith("/checklist"),
@@ -55,6 +57,7 @@ export const NAV_TABS = [
 
 export default function Navbar() {
   const { pathname } = useLocation();
+  const { lang, toggleLang, t } = useLanguage();
   const isCustomActive = pathname === "/custom-resizer";
 
   return (
@@ -76,22 +79,36 @@ export default function Navbar() {
             </div>
           </Link>
 
-          <NavLink
-            to="/custom-resizer"
-            aria-current={isCustomActive ? "page" : undefined}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs transition-colors lg:hidden ${
-              isCustomActive
-                ? "border-indigo-200 bg-indigo-50 font-semibold text-indigo-700 shadow-2xs"
-                : "border-slate-200 bg-slate-50 font-medium text-slate-700 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
-            }`}
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Custom Resizer</span>
-          </NavLink>
+          <div className="flex items-center gap-1.5 lg:hidden">
+            <button
+              type="button"
+              onClick={toggleLang}
+              aria-label={
+                lang === "en" ? "Switch language to Hindi" : "Switch language to English"
+              }
+              className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-bold text-indigo-700 transition-colors hover:bg-indigo-100"
+            >
+              <Languages className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{t.langToggle}</span>
+            </button>
+
+            <NavLink
+              to="/custom-resizer"
+              aria-current={isCustomActive ? "page" : undefined}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs transition-colors ${
+                isCustomActive
+                  ? "border-indigo-200 bg-indigo-50 font-semibold text-indigo-700 shadow-2xs"
+                  : "border-slate-200 bg-slate-50 font-medium text-slate-700 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+              }`}
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{t.customResizer}</span>
+            </NavLink>
+          </div>
         </div>
 
-        {/* Center / Right: Primary Navigation Links + Custom Resizer Utility Action */}
-        <div className="flex min-w-0 items-center justify-between gap-2.5">
+        {/* Center / Right: Primary Navigation Links + Custom Resizer + Bilingual Switcher */}
+        <div className="flex min-w-0 items-center justify-between gap-2">
           <nav
             aria-label="Primary tools navigation"
             className="flex flex-1 items-center gap-1 overflow-x-auto pb-0.5 lg:overflow-visible lg:pb-0"
@@ -118,24 +135,38 @@ export default function Navbar() {
                     className={`h-4 w-4 shrink-0 ${tab.iconColor}`}
                     aria-hidden="true"
                   />
-                  <span className="whitespace-nowrap">{tab.label}</span>
+                  <span className="whitespace-nowrap">{t[tab.labelKey]}</span>
                 </NavLink>
               );
             })}
           </nav>
 
-          <NavLink
-            to="/custom-resizer"
-            aria-current={isCustomActive ? "page" : undefined}
-            className={`hidden shrink-0 items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs transition-colors lg:inline-flex ${
-              isCustomActive
-                ? "border-indigo-200 bg-indigo-50 font-semibold text-indigo-700 shadow-2xs"
-                : "border-slate-200 bg-slate-50 font-semibold text-slate-700 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
-            }`}
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Custom Resizer</span>
-          </NavLink>
+          <div className="hidden shrink-0 items-center gap-2 lg:flex">
+            <NavLink
+              to="/custom-resizer"
+              aria-current={isCustomActive ? "page" : undefined}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs transition-colors ${
+                isCustomActive
+                  ? "border-indigo-200 bg-indigo-50 font-semibold text-indigo-700 shadow-2xs"
+                  : "border-slate-200 bg-slate-50 font-semibold text-slate-700 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+              }`}
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="whitespace-nowrap">{t.customResizer}</span>
+            </NavLink>
+
+            <button
+              type="button"
+              onClick={toggleLang}
+              aria-label={
+                lang === "en" ? "Switch language to Hindi" : "Switch language to English"
+              }
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700 transition-colors hover:bg-indigo-100"
+            >
+              <Languages className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{t.langToggle}</span>
+            </button>
+          </div>
         </div>
       </div>
     </header>

@@ -56,7 +56,7 @@ Cloudflare Pages includes **free global CDN, automatic SSL/HTTPS, unlimited band
    - Add `SITE_URL` = `https://sarkariformat.com` (replace with your live domain).
 5. Click **Save and Deploy**.
    - During the build, `npm run build` runs [scripts/generate-sitemap.js](file:///scripts/generate-sitemap.js), `vite build`, and [scripts/prerender-og-html.js](file:///scripts/prerender-og-html.js).
-   - `public/_redirects` (`/*    /index.html   200`) handles Single Page Application routing for unknown paths while `dist/<slug>/index.html` serves pre-rendered Open Graph & SEO tags for every exam URL.
+   - [wrangler.json](file:///wrangler.json) configures Cloudflare Workers Static Assets with `"not_found_handling": "single-page-application"` so unknown client routes serve `index.html` with HTTP 200 while `dist/<slug>/index.html` serves pre-rendered Open Graph & SEO tags for exam URLs.
 6. Once finished, Cloudflare gives you a live `.pages.dev` URL (e.g. `https://sarkariformat.pages.dev`).
 
 ---

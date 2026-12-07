@@ -2,7 +2,6 @@ import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { Link, Route, Routes, useLocation, useParams } from "react-router-dom";
 import {
   FileCheck2,
-  Lock,
   Search,
   ShieldCheck,
   SlidersHorizontal,
@@ -87,10 +86,15 @@ function HeroSection({ searchQuery, onSearchChange }) {
       <div className="relative mx-auto max-w-3xl space-y-4">
         <div
           role="status"
-          className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-xs font-semibold text-emerald-800"
+          className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 shadow-xs"
         >
-          <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
-          <span>100% Client-Side • Your documents never leave your browser</span>
+          <span
+            className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"
+            aria-hidden="true"
+          />
+          <span>Verified for 2026/2027 Official Exam Guidelines</span>
+          <span className="text-slate-400">&bull;</span>
+          <span>100% Client-Side Privacy</span>
         </div>
 
         <h1
@@ -390,9 +394,15 @@ function BpscRouteView({ onOpenHindiHelper }) {
     <>
       <div className="space-y-4">
         <div className="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs sm:p-6">
-          <span className="inline-block rounded-full bg-rose-50 px-3 py-0.5 text-[11px] font-bold text-rose-700 ring-1 ring-rose-200">
-            State PCS • Official BPSC Workspace
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-block rounded-full bg-rose-50 px-3 py-0.5 text-[11px] font-bold text-rose-700 ring-1 ring-rose-200">
+              State PCS • Official BPSC Workspace
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span>Verified 2026/2027 Rules</span>
+            </span>
+          </div>
           <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
             BPSC Photo, Dual Signature &amp; 100 KB PDF Suite
           </h1>

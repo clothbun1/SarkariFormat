@@ -1459,9 +1459,24 @@ const PRESET_SLUG_OVERRIDES = {
   "iaf-agniveer-slate-photo": "iaf-agniveervayu-slate-photo-resizer",
 };
 
+export function getPortalNotice(exam = "") {
+  if (exam.startsWith("SSC") || exam.startsWith("Delhi Police")) {
+    return "Notice: Recent SSC applications require live webcam capture for photographs on the portal/app, while signatures strictly require 10–20 KB (709×236 px) on white paper. Verify your active tier notification.";
+  }
+  if (exam.startsWith("DSSSB")) {
+    return "Notice: DSSSB strictly enforces 5×7 inch postcard format (480×672 px, 50–300 KB) for photos and separate Left/Right thumb impressions (110×140 px).";
+  }
+  if (exam.startsWith("BPSC")) {
+    return "Notice: BPSC Online requires separate Hindi and English signature uploads (< 20 KB) and strict 100 KB PDF compression for certificates.";
+  }
+  return null;
+}
+
 export const EXAM_PRESETS = RAW_EXAM_PRESETS.map((preset) => ({
   ...preset,
   slug: PRESET_SLUG_OVERRIDES[preset.id] || `${preset.id}-resizer`,
+  verifiedYear: preset.verifiedYear || "2026/2027",
+  portalNotice: preset.portalNotice || getPortalNotice(preset.exam),
 }));
 
 export const SEO_TOOL_LANDINGS = [

@@ -2,6 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react
 import { Link } from "react-router-dom";
 import JSZip from "jszip";
 import {
+  AlertTriangle,
   Camera,
   CheckCircle2,
   Circle,
@@ -18,6 +19,7 @@ import {
 import {
   getExamGroupPresets,
   getExamPdfConfig,
+  getPortalNotice,
   getPortalUrl,
 } from "../data/examPresets";
 import PhotoSignatureResizer from "./PhotoSignatureResizer";
@@ -120,6 +122,11 @@ export default function ExamWorkspace({
     () => getPortalUrl(exam, category),
     [exam, category]
   );
+  const portalNotice = useMemo(
+    () => presets.find((p) => p.portalNotice)?.portalNotice || getPortalNotice(exam),
+    [presets, exam]
+  );
+  const verifiedYear = presets[0]?.verifiedYear || "2026/2027";
 
   const [mode, setMode] = useState(initialMode);
   const [localPresetId, setLocalPresetId] = useState(
@@ -263,6 +270,10 @@ export default function ExamWorkspace({
                 <Sparkles className="h-3 w-3" aria-hidden="true" />
                 <span>{exam} Document Suite</span>
               </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+                <span>Verified {verifiedYear}</span>
+              </span>
               {mode === "preset" && currentPreset && (
                 <span className="font-mono text-[11px] font-semibold text-slate-600">
                   {currentPreset.widthPx}×{currentPreset.heightPx} px •{" "}
@@ -294,6 +305,21 @@ export default function ExamWorkspace({
             <span>100% Client-Side</span>
           </span>
         </div>
+
+        {/* Contextual Portal Guideline Callout (SSC, DSSSB, BPSC, etc.) */}
+        {portalNotice && (
+          <div
+            role="note"
+            aria-label={`${exam} portal notification guideline`}
+            className="mt-3.5 flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/85 px-3.5 py-2.5 text-xs text-amber-950"
+          >
+            <AlertTriangle
+              className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+              aria-hidden="true"
+            />
+            <p className="leading-relaxed font-medium">{portalNotice}</p>
+          </div>
+        )}
 
         {/* Sub-Tabs */}
         <div

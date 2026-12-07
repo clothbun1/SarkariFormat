@@ -442,6 +442,11 @@ export default function ExamSelector({
                     <span className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-600">
                       {preset.widthPx}×{preset.heightPx}
                     </span>
+                    {preset.verifiedYear && (
+                      <span className="rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                        ✓ {preset.verifiedYear}
+                      </span>
+                    )}
                     {isSig && (
                       <span className="rounded-lg border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
                         White BG

@@ -1,0 +1,202 @@
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { Table2, ArrowUpRight, AlertTriangle } from "lucide-react";
+import { EXAM_CATEGORIES, EXAM_PRESETS } from "../data/examPresets";
+
+const CATEGORY_BADGE_STYLES = {
+  Central: "bg-blue-50 text-blue-900 ring-blue-200",
+  "State PCS": "bg-indigo-50 text-indigo-900 ring-indigo-200",
+  Police: "bg-slate-100 text-slate-800 ring-slate-300",
+  Teaching: "bg-emerald-50 text-emerald-900 ring-emerald-200",
+  Defence: "bg-amber-50 text-amber-900 ring-amber-200",
+  "Entrance / NTA": "bg-cyan-50 text-cyan-900 ring-cyan-200",
+  "Law & Judiciary": "bg-violet-50 text-violet-900 ring-violet-200",
+  "CET & Forest": "bg-teal-50 text-teal-900 ring-teal-200",
+};
+
+export default function ExamReferenceTable({
+  selectedPresetId,
+  onSelectPreset,
+}) {
+  const [categoryFilter, setCategoryFilter] = useState("ALL");
+
+  const rows = useMemo(() => {
+    if (categoryFilter === "ALL") return EXAM_PRESETS;
+    return EXAM_PRESETS.filter((p) => p.category === categoryFilter);
+  }, [categoryFilter]);
+
+  const handleUsePreset = (id) => {
+    onSelectPreset(id);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <section
+      aria-labelledby="reference-table-heading"
+      className="rounded-xl border border-slate-200 bg-white shadow-sm"
+    >
+      <div className="flex flex-col gap-3 border-b border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        <div className="flex items-start gap-2.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-900 ring-1 ring-blue-200">
+            <Table2 className="h-4 w-4" aria-hidden="true" />
+          </div>
+          <div>
+            <h2
+              id="reference-table-heading"
+              className="text-base font-bold text-slate-900 sm:text-lg"
+            >
+              Official Exam Specifications Reference Table
+            </h2>
+            <p className="text-xs text-slate-500">
+              Complete quick-reference chart across Central, State PCS, Police,
+              Teaching &amp; Defence portals ({rows.length} entries shown)
+            </p>
+          </div>
+        </div>
+
+        <div
+          className="flex flex-wrap items-center gap-1.5"
+          role="group"
+          aria-label="Filter reference table by category"
+        >
+          <button
+            type="button"
+            onClick={() => setCategoryFilter("ALL")}
+            className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+              categoryFilter === "ALL"
+                ? "bg-blue-900 text-white"
+                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+            }`}
+          >
+            All ({EXAM_PRESETS.length})
+          </button>
+          {EXAM_CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setCategoryFilter(cat.id)}
+              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+                categoryFilter === cat.id
+                  ? "bg-blue-900 text-white"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              }`}
+            >
+              {cat.id}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[740px] border-collapse text-left text-xs">
+          <thead>
+            <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+              <th className="px-4 py-3">Category</th>
+              <th className="px-4 py-3">Exam</th>
+              <th className="px-4 py-3">Document</th>
+              <th className="px-4 py-3">Dimensions</th>
+              <th className="px-4 py-3">DPI</th>
+              <th className="px-4 py-3">Allowed Size</th>
+              <th className="px-4 py-3">Auto Filename</th>
+              <th className="px-4 py-3">Special Rules</th>
+              <th className="px-4 py-3 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {rows.map((preset) => {
+              const isSelected = selectedPresetId === preset.id;
+              const badgeStyle =
+                CATEGORY_BADGE_STYLES[preset.category] ||
+                "bg-slate-100 text-slate-700 ring-slate-200";
+              return (
+                <tr
+                  key={preset.id}
+                  className={
+                    isSelected
+                      ? "bg-blue-50/60"
+                      : "transition-colors hover:bg-slate-50"
+                  }
+                >
+                  <td className="px-4 py-2.5 whitespace-nowrap">
+                    <span
+                      className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ${badgeStyle}`}
+                    >
+                      {preset.category}
+                    </span>
+                  </td>
+                  <td className="px-4 py-2.5 font-semibold text-slate-900">
+                    {preset.exam}
+                  </td>
+                  <td className="px-4 py-2.5 font-medium text-blue-900">
+                    {preset.docType}
+                  </td>
+                  <td className="px-4 py-2.5 font-mono whitespace-nowrap text-slate-700">
+                    {preset.widthPx}×{preset.heightPx} px
+                  </td>
+                  <td className="px-4 py-2.5 font-mono whitespace-nowrap text-slate-600">
+                    {preset.dpi}
+                  </td>
+                  <td className="px-4 py-2.5 font-mono whitespace-nowrap text-slate-700">
+                    {preset.minKB}–{preset.maxKB} KB{" "}
+                    <span className="text-slate-400">(~{preset.targetKB})</span>
+                  </td>
+                  <td className="px-4 py-2.5 whitespace-nowrap">
+                    <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-800">
+                      {preset.autoFilename}
+                    </code>
+                  </td>
+                  <td className="max-w-[240px] px-4 py-2.5 text-[11px] text-slate-600">
+                    {preset.livePhotoWarning ? (
+                      <span className="inline-flex items-start gap-1 text-amber-900">
+                        <AlertTriangle
+                          className="mt-0.5 h-3 w-3 shrink-0 text-amber-700"
+                          aria-hidden="true"
+                        />
+                        <span className="line-clamp-2">
+                          {preset.livePhotoWarning}
+                        </span>
+                      </span>
+                    ) : preset.autoEnableNameDate ? (
+                      <span className="font-medium text-indigo-800">
+                        Auto Name &amp; Date Strip
+                      </span>
+                    ) : preset.specialFeature ? (
+                      <span className="font-medium text-blue-800">
+                        {preset.specialFeature}
+                      </span>
+                    ) : (
+                      <span className="text-slate-400">—</span>
+                    )}
+                  </td>
+                  <td className="px-4 py-2.5 text-right whitespace-nowrap">
+                    <div className="inline-flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleUsePreset(preset.id)}
+                        className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                          isSelected
+                            ? "bg-blue-900 text-white"
+                            : "border border-slate-300 bg-white text-slate-700 hover:border-blue-900 hover:text-blue-900"
+                        }`}
+                      >
+                        <span>{isSelected ? "Active" : "Select"}</span>
+                      </button>
+                      <Link
+                        to={`/${preset.slug}`}
+                        title={`Open dedicated ${preset.exam} ${preset.docType} page`}
+                        className="inline-flex items-center gap-0.5 rounded-md border border-blue-200 bg-blue-50 px-2 py-1 text-[11px] font-semibold text-blue-900 hover:bg-blue-100"
+                      >
+                        <span>Page</span>
+                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}

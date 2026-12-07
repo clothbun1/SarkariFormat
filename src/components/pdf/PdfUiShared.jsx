@@ -1,0 +1,151 @@
+import { Loader2, CheckCircle2, AlertTriangle } from "lucide-react";
+
+/**
+ * Shared clickable "Select Exam Preset" strip used across all 5 PDF Problem sub-tools.
+ */
+export function ExamPresetStrip({
+  presets,
+  selectedId,
+  onSelect,
+  customKB,
+  onCustomKBChange,
+  customMinKB,
+  onCustomMinKBChange,
+  showMinMaxCustom = false,
+}) {
+  return (
+    <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-xs font-bold tracking-wider text-slate-600 uppercase">
+          Select Exam Preset
+        </span>
+        <span className="text-[11px] text-slate-500">
+          Auto-applies official KB limit &amp; page specs
+        </span>
+      </div>
+
+      <div className="mt-2.5 flex flex-wrap gap-2">
+        {presets.map((preset) => {
+          const active = selectedId === preset.id;
+          return (
+            <button
+              key={preset.id}
+              type="button"
+              onClick={() => onSelect(preset)}
+              aria-pressed={active}
+              className={`flex flex-col items-start rounded-lg border px-3 py-2 text-left transition-all ${
+                active
+                  ? "border-blue-900 bg-blue-900 text-white shadow-xs"
+                  : "border-slate-200 bg-white text-slate-800 hover:border-blue-400"
+              }`}
+            >
+              <span className="text-xs font-bold">{preset.label}</span>
+              <span
+                className={`text-[11px] ${
+                  active ? "text-blue-100" : "text-slate-500"
+                }`}
+              >
+                {preset.specSummary}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {selectedId === "custom" && (
+        <div className="mt-3 flex flex-wrap items-end gap-3 rounded-lg border border-slate-200 bg-white p-3">
+          {showMinMaxCustom && (
+            <div>
+              <label
+                htmlFor="pdf-custom-min-kb"
+                className="block text-[11px] font-semibold text-slate-600"
+              >
+                Min KB
+              </label>
+              <input
+                id="pdf-custom-min-kb"
+                type="number"
+                min="5"
+                max="5000"
+                value={customMinKB}
+                onChange={(e) => onCustomMinKBChange(Number(e.target.value) || 10)}
+                className="mt-1 w-28 rounded-md border border-slate-300 px-2.5 py-1.5 text-sm text-slate-900 focus:border-blue-900 focus:outline-none"
+              />
+            </div>
+          )}
+          <div>
+            <label
+              htmlFor="pdf-custom-max-kb"
+              className="block text-[11px] font-semibold text-slate-600"
+            >
+              {showMinMaxCustom ? "Max KB" : "Target Max KB"}
+            </label>
+            <input
+              id="pdf-custom-max-kb"
+              type="number"
+              min="15"
+              max="10000"
+              value={customKB}
+              onChange={(e) => onCustomKBChange(Number(e.target.value) || 50)}
+              className="mt-1 w-32 rounded-md border border-slate-300 px-2.5 py-1.5 text-sm text-slate-900 focus:border-blue-900 focus:outline-none"
+            />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Shared non-blocking progress indicator for multi-page PDF operations.
+ */
+export function PdfProgressBar({ progress }) {
+  if (!progress) return null;
+  const pct = Math.max(0, Math.min(100, progress.percent || 0));
+
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="rounded-xl border border-blue-200 bg-blue-50/80 p-3.5"
+    >
+      <div className="flex items-center justify-between gap-2 text-xs font-semibold text-blue-950">
+        <span className="inline-flex items-center gap-2">
+          <Loader2 className="h-4 w-4 animate-spin text-blue-900" aria-hidden="true" />
+          <span>{progress.message || "Processing PDF locally..."}</span>
+        </span>
+        <span className="font-mono">{pct}%</span>
+      </div>
+      <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-blue-200">
+        <div
+          className="h-full rounded-full bg-blue-900 transition-all duration-150"
+          style={{ width: `${pct}%` }}
+        />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Shared status badge for PDF size validation.
+ */
+export function PdfResultBadge({ hitTarget, sizeKB, limitText }) {
+  if (hitTarget) {
+    return (
+      <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
+        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+        <span>
+          Valid: {sizeKB} KB ({limitText})
+        </span>
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900">
+      <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <span>
+        Best achieved: {sizeKB} KB ({limitText})
+      </span>
+    </span>
+  );
+}

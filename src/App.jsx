@@ -189,6 +189,7 @@ function ResizerRouteView({
       );
       const minKB = Math.max(1, Number(customConfig.minKB) || 10);
       const maxKB = Math.max(minKB, Number(customConfig.maxKB) || 50);
+      const cleanName = (customConfig.filename || "").trim() || "custom-resized.jpg";
       return {
         id: CUSTOM_PRESET_ID,
         category: "Custom",
@@ -201,7 +202,9 @@ function ResizerRouteView({
         maxKB,
         targetKB: Math.round((minKB + maxKB) / 2),
         livePhotoWarning: null,
-        autoFilename: "custom-resized.jpg",
+        autoFilename: cleanName.toLowerCase().endsWith(".jpg") || cleanName.toLowerCase().endsWith(".jpeg")
+          ? cleanName
+          : `${cleanName}.jpg`,
         autoEnableNameDate: false,
         specialFeature: null,
       };
@@ -256,6 +259,49 @@ function ResizerRouteView({
     );
   }
 
+  if (isCustomRoute && activeSpec) {
+    return (
+      <>
+        <div ref={workspaceRef} className="scroll-mt-24 space-y-4">
+          <div className="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span className="inline-block rounded-full bg-indigo-50 px-3 py-0.5 text-[11px] font-bold text-indigo-700 ring-1 ring-indigo-200">
+                  Custom Utility • 100% Client-Side
+                </span>
+                <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+                  Custom Photo &amp; Signature Resizer (px, cm, mm)
+                </h1>
+              </div>
+              <Link
+                to="/"
+                className="inline-flex items-center gap-1 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              >
+                <span>Browse All Exam Presets →</span>
+              </Link>
+            </div>
+          </div>
+
+          <PhotoSignatureResizer
+            activeSpec={activeSpec}
+            onOpenHindiHelper={onOpenHindiHelper}
+            customConfig={customConfig}
+            onCustomConfigChange={onCustomConfigChange}
+          />
+        </div>
+
+        <div className="space-y-6 print:hidden">
+          <AdSlot slotId="below-workspace" />
+          <EmailSignupBar />
+          <MockTestPromoSection />
+          <ExamReferenceTable selectedPresetId={null} />
+          <AdSlot slotId="between-table-and-faq" />
+          <FaqSection />
+        </div>
+      </>
+    );
+  }
+
   return (
     <>
       {/* Section 1 (Top): Hero Banner & Global Search */}
@@ -267,8 +313,6 @@ function ResizerRouteView({
       {/* Section 2 (Middle): Exam Directory / Bento Grid */}
       <ExamSelector
         selectedPreset={activeSpec ? { id: activeSpec.id } : null}
-        customConfig={customConfig}
-        onCustomConfigChange={onCustomConfigChange}
         searchQuery={heroSearchQuery}
         onSearchQueryChange={setHeroSearchQuery}
       />
@@ -279,6 +323,8 @@ function ResizerRouteView({
           <PhotoSignatureResizer
             activeSpec={activeSpec}
             onOpenHindiHelper={onOpenHindiHelper}
+            customConfig={customConfig}
+            onCustomConfigChange={onCustomConfigChange}
           />
         ) : (
           <section
@@ -477,6 +523,7 @@ export default function App() {
     dpi: 200,
     minKB: 20,
     maxKB: 50,
+    filename: "custom-resized.jpg",
   });
 
   return (
@@ -531,6 +578,7 @@ export default function App() {
               <BpscRouteView onOpenHindiHelper={() => setHindiModalOpen(true)} />
             }
           />
+          <Route path="/pdf" element={<PdfToolsRouteView />} />
           <Route path="/pdf-tools" element={<PdfToolsRouteView />} />
           <Route path="/pdf-tools/:subTool" element={<PdfToolsRouteView />} />
           <Route path="/pdf-problem" element={<PdfToolsRouteView />} />

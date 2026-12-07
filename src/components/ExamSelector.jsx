@@ -4,12 +4,9 @@ import {
   Search,
   X,
   SlidersHorizontal,
-  AlertTriangle,
   ArrowRight,
   CheckCircle2,
-  Sparkles,
   FileText,
-  Calendar,
   Image as ImageIcon,
   PenTool,
   Minimize2,
@@ -20,20 +17,10 @@ import {
 import {
   EXAM_PRESETS,
   CUSTOM_PRESET_ID,
-  PRESET_HINTS,
   categoryIdToSlug,
   categorySlugToId,
-  convertToPx,
   matchesCategoryFilter,
 } from "../data/examPresets";
-import { ALL_EXAM_CHECKLISTS } from "../data/examChecklists";
-
-const SPECIAL_FEATURE_LABELS = {
-  "upsc-face-guide": "UPSC 75% Face Coverage Guide",
-  "upsc-triple-sign": "UPSC Triple Signature Layout",
-  "bpsc-dual-sign": "BPSC Dual Signature Kit Compatible",
-  "upsssc-hindi-sign": "UPSSSC Dual Signature + Hindi Name Builder",
-};
 
 const FEATURED_PDF_BENTO_CARDS = [
   {
@@ -112,8 +99,6 @@ function getFriendlySummary(preset) {
 
 export default function ExamSelector({
   selectedPreset = null,
-  customConfig,
-  onCustomConfigChange,
   searchQuery: controlledSearchQuery,
   onSearchQueryChange,
 }) {
@@ -143,65 +128,6 @@ export default function ExamSelector({
   const selectedPresetId = selectedPreset?.id || null;
   const isCustom = selectedPresetId === CUSTOM_PRESET_ID;
 
-  const activeSpec = useMemo(() => {
-    if (!selectedPresetId) return null;
-    if (isCustom) {
-      const widthPx = convertToPx(
-        customConfig.width,
-        customConfig.unit,
-        customConfig.dpi
-      );
-      const heightPx = convertToPx(
-        customConfig.height,
-        customConfig.unit,
-        customConfig.dpi
-      );
-      const minKB = Math.max(1, Number(customConfig.minKB) || 10);
-      const maxKB = Math.max(minKB, Number(customConfig.maxKB) || 50);
-      return {
-        id: CUSTOM_PRESET_ID,
-        category: "Custom",
-        exam: "Custom Size",
-        docType: "User Defined",
-        widthPx,
-        heightPx,
-        dpi: Number(customConfig.dpi) || 200,
-        minKB,
-        maxKB,
-        targetKB: Math.round((minKB + maxKB) / 2),
-        livePhotoWarning: null,
-        autoFilename: "custom-resized.jpg",
-        autoEnableNameDate: false,
-        specialFeature: null,
-      };
-    }
-    return (
-      EXAM_PRESETS.find((preset) => preset.id === selectedPresetId) ||
-      selectedPreset
-    );
-  }, [isCustom, selectedPresetId, selectedPreset, customConfig]);
-
-  const activeHint = activeSpec ? PRESET_HINTS[activeSpec.id] : null;
-
-  const checklistMatch = useMemo(() => {
-    if (!activeSpec) return null;
-    return (
-      ALL_EXAM_CHECKLISTS.find(
-        (c) => c.exam === activeSpec.exam && c.category === activeSpec.category
-      ) || ALL_EXAM_CHECKLISTS.find((c) => c.exam === activeSpec.exam)
-    );
-  }, [activeSpec]);
-  const checklistTo = checklistMatch
-    ? `/checklist/${checklistMatch.id}`
-    : "/checklist";
-
-  const handleCustomField = (field, value) => {
-    onCustomConfigChange({
-      ...customConfig,
-      [field]: value,
-    });
-  };
-
   return (
     <section
       aria-labelledby="exam-selector-heading"
@@ -225,7 +151,7 @@ export default function ExamSelector({
 
           <div className="flex flex-wrap items-center gap-2">
             <Link
-              to={checklistTo}
+              to="/checklist"
               className="inline-flex items-center gap-1.5 rounded-2xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-100"
             >
               <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -343,183 +269,6 @@ export default function ExamSelector({
             })}
           </nav>
         </div>
-
-        {/* Active Target Spec Summary Strip (only shown once a preset or Custom Size is active) */}
-        {activeSpec && (
-          <div className="mt-5 rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-4">
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 ring-1 ring-indigo-200">
-                    Active Target: {activeSpec.category}
-                  </span>
-                  <span className="text-sm font-bold text-slate-900">
-                    {activeSpec.exam} — {activeSpec.docType}
-                  </span>
-                </div>
-                {activeHint && (
-                  <p className="text-xs font-medium text-indigo-700">
-                    {activeHint}
-                  </p>
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-mono font-bold text-slate-800">
-                  {activeSpec.widthPx}×{activeSpec.heightPx} px
-                </span>
-                <span className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-mono font-semibold text-slate-700">
-                  {activeSpec.dpi} DPI
-                </span>
-                <span className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 font-mono font-bold text-emerald-700">
-                  {activeSpec.minKB}–{activeSpec.maxKB} KB (~{activeSpec.targetKB})
-                </span>
-                <code className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-mono font-semibold text-slate-900">
-                  {activeSpec.autoFilename}
-                </code>
-              </div>
-            </div>
-
-            {isCustom && (
-              <div className="mt-4 grid grid-cols-2 gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-3 lg:grid-cols-6">
-                <div>
-                  <label
-                    htmlFor="custom-width"
-                    className="block text-[11px] font-semibold text-slate-600"
-                  >
-                    Width
-                  </label>
-                  <input
-                    id="custom-width"
-                    type="number"
-                    min="1"
-                    step="any"
-                    value={customConfig.width}
-                    onChange={(e) => handleCustomField("width", e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="custom-height"
-                    className="block text-[11px] font-semibold text-slate-600"
-                  >
-                    Height
-                  </label>
-                  <input
-                    id="custom-height"
-                    type="number"
-                    min="1"
-                    step="any"
-                    value={customConfig.height}
-                    onChange={(e) => handleCustomField("height", e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="custom-unit"
-                    className="block text-[11px] font-semibold text-slate-600"
-                  >
-                    Unit
-                  </label>
-                  <select
-                    id="custom-unit"
-                    value={customConfig.unit}
-                    onChange={(e) => handleCustomField("unit", e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
-                  >
-                    <option value="px">px</option>
-                    <option value="cm">cm</option>
-                    <option value="mm">mm</option>
-                  </select>
-                </div>
-                <div>
-                  <label
-                    htmlFor="custom-dpi"
-                    className="block text-[11px] font-semibold text-slate-600"
-                  >
-                    DPI
-                  </label>
-                  <input
-                    id="custom-dpi"
-                    type="number"
-                    min="72"
-                    max="600"
-                    value={customConfig.dpi}
-                    onChange={(e) => handleCustomField("dpi", e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="custom-min-kb"
-                    className="block text-[11px] font-semibold text-slate-600"
-                  >
-                    Min KB
-                  </label>
-                  <input
-                    id="custom-min-kb"
-                    type="number"
-                    min="1"
-                    value={customConfig.minKB}
-                    onChange={(e) => handleCustomField("minKB", e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="custom-max-kb"
-                    className="block text-[11px] font-semibold text-slate-600"
-                  >
-                    Max KB
-                  </label>
-                  <input
-                    id="custom-max-kb"
-                    type="number"
-                    min="2"
-                    value={customConfig.maxKB}
-                    onChange={(e) => handleCustomField("maxKB", e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
-                  />
-                </div>
-              </div>
-            )}
-
-            {(activeSpec.autoEnableNameDate ||
-              activeSpec.specialFeature ||
-              activeSpec.livePhotoWarning) && (
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                {activeSpec.autoEnableNameDate && (
-                  <span className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-800">
-                    <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>Name &amp; Date strip auto-enabled</span>
-                  </span>
-                )}
-                {activeSpec.specialFeature && (
-                  <span className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-800">
-                    <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>{SPECIAL_FEATURE_LABELS[activeSpec.specialFeature]}</span>
-                    {activeSpec.specialFeature === "bpsc-dual-sign" && (
-                      <Link
-                        to="/bpsc"
-                        className="font-bold text-rose-600 underline hover:text-rose-700"
-                      >
-                        Open BPSC Kit →
-                      </Link>
-                    )}
-                  </span>
-                )}
-                {activeSpec.livePhotoWarning && (
-                  <span className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-900">
-                    <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>{activeSpec.livePhotoWarning}</span>
-                  </span>
-                )}
-              </div>
-            )}
-          </div>
-        )}
       </div>
 
       {/* Bento Tool Card Matrix */}

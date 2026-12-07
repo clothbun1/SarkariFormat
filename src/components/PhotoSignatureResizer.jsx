@@ -3,20 +3,20 @@ import Cropper from "react-easy-crop";
 import {
   AlertTriangle,
   Calendar,
-  CheckCircle2,
   Download,
   Eye,
-  FileImage,
   HelpCircle,
   Info,
   Layers,
   RotateCw,
+  SlidersHorizontal,
   Sparkles,
   UploadCloud,
   ZoomIn,
   ZoomOut,
   Languages,
 } from "lucide-react";
+import { CUSTOM_PRESET_ID } from "../data/examPresets";
 import {
   compressCanvasToSpec,
   getNameDateStripHeight,
@@ -71,6 +71,8 @@ function getFilenameTooltip(spec) {
 export default function PhotoSignatureResizer({
   activeSpec,
   onOpenHindiHelper,
+  customConfig = null,
+  onCustomConfigChange = null,
 }) {
   const fileInputRef = useRef(null);
   const cropContainerRef = useRef(null);
@@ -78,7 +80,6 @@ export default function PhotoSignatureResizer({
 
   const [sourceUrl, setSourceUrl] = useState(null);
   const [sourceName, setSourceName] = useState("");
-  const [isDragging, setIsDragging] = useState(false);
   const [uploadError, setUploadError] = useState(null);
 
   // Cropper state
@@ -91,8 +92,14 @@ export default function PhotoSignatureResizer({
   // Special feature controls
   const [showFaceGuide, setShowFaceGuide] = useState(true);
   const [tripleSignMode, setTripleSignMode] = useState("stack"); // "stack" | "sheet"
+  const isTripleStack =
+    activeSpec.specialFeature === "upsc-triple-sign" &&
+    tripleSignMode === "stack";
 
   // Signature & Thumb Impression Clean White Background state (pre-enabled)
+  const isCustomSpec = Boolean(
+    activeSpec.id === CUSTOM_PRESET_ID && customConfig && onCustomConfigChange
+  );
   const lowerDoc = activeSpec.docType.toLowerCase();
   const isThumbOrFinger =
     lowerDoc.includes("thumb") ||
@@ -100,7 +107,17 @@ export default function PhotoSignatureResizer({
     lowerDoc.includes("declaration");
   const isSignaturePreset = lowerDoc.includes("signature");
   const isCleanableDocument = isSignaturePreset || isThumbOrFinger;
-  const isPhotoPreset = !isCleanableDocument;
+  const isPhotoPreset = !isCustomSpec && !isCleanableDocument;
+  const canShowCleanBg = isCleanableDocument || isCustomSpec;
+  const canShowNameDate = (isPhotoPreset || isCustomSpec) && !isTripleStack;
+
+  const handleCustomField = (field, value) => {
+    if (!onCustomConfigChange || !customConfig) return;
+    onCustomConfigChange({
+      ...customConfig,
+      [field]: value,
+    });
+  };
 
   const [cleanBgEnabled, setCleanBgEnabled] = useState(isCleanableDocument);
   const [inkThreshold, setInkThreshold] = useState(72); // 40% - 90%, default 72%
@@ -158,7 +175,6 @@ export default function PhotoSignatureResizer({
     setRotation(0);
   }, [
     activeSpec.id,
-    activeSpec.docType,
     activeSpec.autoEnableNameDate,
     activeSpec.specialFeature,
   ]);
@@ -208,17 +224,13 @@ export default function PhotoSignatureResizer({
     };
   }, []);
 
-  const isTripleStack =
-    activeSpec.specialFeature === "upsc-triple-sign" &&
-    tripleSignMode === "stack";
-
   // Effective crop aspect ratio
   const cropAspect = useMemo(() => {
     if (isTripleStack) {
       // Single signature slot ratio inside the 500x500 stacked triple canvas
       return 3.4;
     }
-    if (nameDateEnabled) {
+    if (canShowNameDate && nameDateEnabled) {
       const stripH = getNameDateStripHeight(activeSpec.heightPx);
       const photoH = Math.max(1, activeSpec.heightPx - stripH);
       return activeSpec.widthPx / photoH;
@@ -226,6 +238,7 @@ export default function PhotoSignatureResizer({
     return activeSpec.widthPx / activeSpec.heightPx;
   }, [
     isTripleStack,
+    canShowNameDate,
     nameDateEnabled,
     activeSpec.widthPx,
     activeSpec.heightPx,
@@ -295,7 +308,7 @@ export default function PhotoSignatureResizer({
           widthPx: activeSpec.widthPx,
           heightPx: activeSpec.heightPx,
           tripleSignStack: isTripleStack,
-          nameDate: isPhotoPreset && nameDateEnabled && !isTripleStack
+          nameDate: canShowNameDate && nameDateEnabled
             ? {
                 enabled: true,
                 candidateName,
@@ -303,7 +316,7 @@ export default function PhotoSignatureResizer({
               }
             : null,
           cleanSignature:
-            isCleanableDocument && cleanBgEnabled
+            canShowCleanBg && cleanBgEnabled
               ? {
                   enabled: true,
                   threshold: inkThreshold / 100,
@@ -356,11 +369,11 @@ export default function PhotoSignatureResizer({
     activeSpec.maxKB,
     activeSpec.targetKB,
     isTripleStack,
-    isPhotoPreset,
+    canShowNameDate,
     nameDateEnabled,
     candidateName,
     photoDate,
-    isCleanableDocument,
+    canShowCleanBg,
     cleanBgEnabled,
     inkThreshold,
   ]);
@@ -404,9 +417,12 @@ export default function PhotoSignatureResizer({
           <div>
             <h2
               id="resizer-workspace-heading"
-              className="font-display text-lg font-bold text-slate-900 sm:text-xl"
+              className="flex items-center gap-2 font-display text-lg font-bold text-slate-900 sm:text-xl"
             >
-              Crop, Format &amp; Compress Locally
+              {isCustomSpec && (
+                <SlidersHorizontal className="h-5 w-5 text-indigo-600" aria-hidden="true" />
+              )}
+              <span>Crop, Format &amp; Compress Locally</span>
             </h2>
             <p className="text-xs text-slate-500 sm:text-sm">
               Target:{" "}
@@ -432,6 +448,148 @@ export default function PhotoSignatureResizer({
             </button>
           )}
         </div>
+
+        {/* Custom Size Unified Controls (immediately above toggles & dropzone) */}
+        {isCustomSpec && (
+          <div className="mt-4 rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-4">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold tracking-wide text-slate-700 uppercase">
+                Custom Dimensions, KB Bounds &amp; Output Filename
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono font-bold text-slate-800">
+                  {activeSpec.widthPx}×{activeSpec.heightPx} px
+                </span>
+                <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono font-semibold text-slate-700">
+                  {activeSpec.dpi} DPI
+                </span>
+                <span className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono font-bold text-emerald-700">
+                  {activeSpec.minKB}–{activeSpec.maxKB} KB (~{activeSpec.targetKB})
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+              <div>
+                <label
+                  htmlFor="custom-width"
+                  className="block text-[11px] font-semibold text-slate-600"
+                >
+                  Width
+                </label>
+                <input
+                  id="custom-width"
+                  type="number"
+                  min="1"
+                  step="any"
+                  value={customConfig.width}
+                  onChange={(e) => handleCustomField("width", e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="custom-height"
+                  className="block text-[11px] font-semibold text-slate-600"
+                >
+                  Height
+                </label>
+                <input
+                  id="custom-height"
+                  type="number"
+                  min="1"
+                  step="any"
+                  value={customConfig.height}
+                  onChange={(e) => handleCustomField("height", e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="custom-unit"
+                  className="block text-[11px] font-semibold text-slate-600"
+                >
+                  Unit
+                </label>
+                <select
+                  id="custom-unit"
+                  value={customConfig.unit}
+                  onChange={(e) => handleCustomField("unit", e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                >
+                  <option value="px">px</option>
+                  <option value="cm">cm</option>
+                  <option value="mm">mm</option>
+                </select>
+              </div>
+              <div>
+                <label
+                  htmlFor="custom-dpi"
+                  className="block text-[11px] font-semibold text-slate-600"
+                >
+                  DPI
+                </label>
+                <input
+                  id="custom-dpi"
+                  type="number"
+                  min="72"
+                  max="600"
+                  value={customConfig.dpi}
+                  onChange={(e) => handleCustomField("dpi", e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="custom-min-kb"
+                  className="block text-[11px] font-semibold text-slate-600"
+                >
+                  Min KB
+                </label>
+                <input
+                  id="custom-min-kb"
+                  type="number"
+                  min="1"
+                  value={customConfig.minKB}
+                  onChange={(e) => handleCustomField("minKB", e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="custom-max-kb"
+                  className="block text-[11px] font-semibold text-slate-600"
+                >
+                  Max KB
+                </label>
+                <input
+                  id="custom-max-kb"
+                  type="number"
+                  min="2"
+                  value={customConfig.maxKB}
+                  onChange={(e) => handleCustomField("maxKB", e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
+                />
+              </div>
+              <div className="col-span-2 sm:col-span-2 lg:col-span-1">
+                <label
+                  htmlFor="custom-filename"
+                  className="block text-[11px] font-semibold text-slate-600"
+                >
+                  Filename
+                </label>
+                <input
+                  id="custom-filename"
+                  type="text"
+                  value={customConfig.filename || "custom-resized.jpg"}
+                  onChange={(e) => handleCustomField("filename", e.target.value)}
+                  placeholder="custom-resized.jpg"
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs text-slate-900 focus:border-indigo-500 focus:outline-none"
+                />
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Hidden File Input */}
         <input
@@ -508,8 +666,8 @@ export default function PhotoSignatureResizer({
           </div>
         )}
 
-        {/* Clean White Background / Paper Shadow Remover (Signature & Thumb views) */}
-        {isCleanableDocument && (
+        {/* Clean White Background / Paper Shadow Remover (Signature, Thumb & Custom views) */}
+        {canShowCleanBg && (
           <div className="mt-4 rounded-2xl border border-indigo-200/80 bg-indigo-50/40 p-3.5 sm:p-4">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-2">
@@ -579,8 +737,8 @@ export default function PhotoSignatureResizer({
           </div>
         )}
 
-        {/* Name & Date of Photo (DOP) Controls — Photograph view only */}
-        {isPhotoPreset && !isTripleStack && (
+        {/* Name & Date of Photo (DOP) Controls — Photograph & Custom views */}
+        {canShowNameDate && (
           <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 sm:p-4">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2">

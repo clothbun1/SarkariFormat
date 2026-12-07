@@ -1,23 +1,11 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
   LayoutGrid,
-  Landmark,
-  Award,
-  Shield,
-  BookOpen,
+  FileCheck2,
+  Minimize2,
   SlidersHorizontal,
   Sparkles,
 } from "lucide-react";
-import { findSeoLandingBySlug, resolveCanonicalSlug } from "../data/examPresets";
-
-function resolveRouteCategory(pathname) {
-  if (pathname === "/bpsc" || pathname === "/bpsc-kit") return "State PCS";
-  const cleaned = String(pathname || "").replace(/^\/+|\/+$/g, "");
-  if (!cleaned || cleaned.includes("/")) return null;
-  const canonical = resolveCanonicalSlug(cleaned);
-  const match = findSeoLandingBySlug(canonical);
-  return match?.data?.category || null;
-}
 
 export const NAV_TABS = [
   {
@@ -26,55 +14,34 @@ export const NAV_TABS = [
     label: "All Exams",
     icon: LayoutGrid,
     iconColor: "text-blue-600",
-    matchPaths: (pathname) => pathname === "/",
+    matchPaths: (pathname) =>
+      pathname === "/" || pathname.startsWith("/category/"),
   },
   {
-    id: "state-pcs",
-    to: "/category/state-pcs",
-    label: "State PCS",
-    icon: Landmark,
+    id: "bpsc-tools",
+    to: "/bpsc",
+    label: "BPSC Tools",
+    icon: FileCheck2,
     iconColor: "text-rose-500",
     matchPaths: (pathname) =>
-      pathname === "/category/state-pcs" ||
-      resolveRouteCategory(pathname) === "State PCS",
+      pathname === "/bpsc" ||
+      pathname === "/bpsc-kit" ||
+      pathname === "/bpsc-dual-signature" ||
+      pathname === "/bpsc-100kb-pdf-compressor" ||
+      pathname.startsWith("/bpsc-"),
   },
   {
-    id: "central-ssc-upsc",
-    to: "/category/central",
-    label: "Central / SSC / UPSC",
-    icon: Award,
-    iconColor: "text-amber-600",
-    matchPaths: (pathname) =>
-      pathname === "/category/central" ||
-      resolveRouteCategory(pathname) === "Central",
-  },
-  {
-    id: "defence-police",
-    to: "/category/defence-police",
-    label: "Defence & Police",
-    icon: Shield,
+    id: "pdf-compress",
+    to: "/pdf-tools/compress",
+    label: "PDF Compress",
+    icon: Minimize2,
     iconColor: "text-emerald-600",
-    matchPaths: (pathname) => {
-      if (
-        pathname === "/category/defence-police" ||
-        pathname === "/category/defence" ||
-        pathname === "/category/police"
-      ) {
-        return true;
-      }
-      const cat = resolveRouteCategory(pathname);
-      return cat === "Defence" || cat === "Police";
-    },
-  },
-  {
-    id: "teaching",
-    to: "/category/teaching",
-    label: "Teaching",
-    icon: BookOpen,
-    iconColor: "text-indigo-600",
     matchPaths: (pathname) =>
-      pathname === "/category/teaching" ||
-      resolveRouteCategory(pathname) === "Teaching",
+      pathname === "/pdf" ||
+      pathname.startsWith("/pdf-tools") ||
+      pathname === "/pdf-problem" ||
+      pathname.endsWith("-pdf-compressor") ||
+      pathname === "/aadhaar-pdf-unlocker",
   },
 ];
 
@@ -115,10 +82,10 @@ export default function Navbar() {
           </NavLink>
         </div>
 
-        {/* Center / Right: Streamlined Exam Navigation Links + Custom Resizer Utility Action */}
+        {/* Center / Right: Primary Navigation Links + Custom Resizer Utility Action */}
         <div className="flex min-w-0 items-center justify-between gap-3">
           <nav
-            aria-label="Primary exam categories"
+            aria-label="Primary tools navigation"
             className="flex flex-1 items-center gap-1 overflow-x-auto pb-0.5 lg:overflow-visible lg:pb-0"
           >
             {NAV_TABS.map((tab) => {
@@ -132,7 +99,7 @@ export default function Navbar() {
                   aria-current={isMatched ? "page" : undefined}
                   className={({ isActive }) => {
                     const active = isActive || isMatched;
-                    return `inline-flex shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs transition-all xl:px-3 xl:text-[13px] ${
+                    return `inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-xs transition-all xl:px-3.5 xl:text-[13px] ${
                       active
                         ? "bg-slate-100 font-semibold text-slate-900 shadow-2xs"
                         : "font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900"

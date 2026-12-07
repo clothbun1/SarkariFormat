@@ -3,6 +3,7 @@ import {
   LayoutGrid,
   FileCheck2,
   Minimize2,
+  ClipboardCheck,
   SlidersHorizontal,
   Sparkles,
 } from "lucide-react";
@@ -27,21 +28,28 @@ export const NAV_TABS = [
       pathname === "/bpsc" ||
       pathname === "/bpsc-kit" ||
       pathname === "/bpsc-dual-signature" ||
-      pathname === "/bpsc-100kb-pdf-compressor" ||
       pathname.startsWith("/bpsc-"),
   },
   {
-    id: "pdf-compress",
-    to: "/pdf-tools/compress",
-    label: "PDF Compress",
+    id: "pdf-problem-solver",
+    to: "/pdf",
+    label: "PDF Problem Solver",
     icon: Minimize2,
     iconColor: "text-emerald-600",
     matchPaths: (pathname) =>
       pathname === "/pdf" ||
       pathname.startsWith("/pdf-tools") ||
       pathname === "/pdf-problem" ||
-      pathname.endsWith("-pdf-compressor") ||
+      (pathname.endsWith("-pdf-compressor") && !pathname.startsWith("/bpsc-")) ||
       pathname === "/aadhaar-pdf-unlocker",
+  },
+  {
+    id: "exam-checklist",
+    to: "/checklist",
+    label: "Exam Checklist",
+    icon: ClipboardCheck,
+    iconColor: "text-amber-600",
+    matchPaths: (pathname) => pathname.startsWith("/checklist"),
   },
 ];
 
@@ -71,10 +79,10 @@ export default function Navbar() {
           <NavLink
             to="/custom-resizer"
             aria-current={isCustomActive ? "page" : undefined}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors lg:hidden ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs transition-colors lg:hidden ${
               isCustomActive
-                ? "border-indigo-600 bg-indigo-600 text-white shadow-sm"
-                : "border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100"
+                ? "border-indigo-200 bg-indigo-50 font-semibold text-indigo-700 shadow-2xs"
+                : "border-slate-200 bg-slate-50 font-medium text-slate-700 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -83,7 +91,7 @@ export default function Navbar() {
         </div>
 
         {/* Center / Right: Primary Navigation Links + Custom Resizer Utility Action */}
-        <div className="flex min-w-0 items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center justify-between gap-2.5">
           <nav
             aria-label="Primary tools navigation"
             className="flex flex-1 items-center gap-1 overflow-x-auto pb-0.5 lg:overflow-visible lg:pb-0"
@@ -99,9 +107,9 @@ export default function Navbar() {
                   aria-current={isMatched ? "page" : undefined}
                   className={({ isActive }) => {
                     const active = isActive || isMatched;
-                    return `inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-xs transition-all xl:px-3.5 xl:text-[13px] ${
+                    return `inline-flex shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs transition-all xl:px-3 xl:text-[13px] ${
                       active
-                        ? "bg-slate-100 font-semibold text-slate-900 shadow-2xs"
+                        ? "bg-indigo-50 font-semibold text-indigo-700 shadow-2xs"
                         : "font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                     }`;
                   }}
@@ -119,10 +127,10 @@ export default function Navbar() {
           <NavLink
             to="/custom-resizer"
             aria-current={isCustomActive ? "page" : undefined}
-            className={`hidden shrink-0 items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors lg:inline-flex ${
+            className={`hidden shrink-0 items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs transition-colors lg:inline-flex ${
               isCustomActive
-                ? "border-indigo-600 bg-indigo-600 text-white shadow-sm"
-                : "border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100"
+                ? "border-indigo-200 bg-indigo-50 font-semibold text-indigo-700 shadow-2xs"
+                : "border-slate-200 bg-slate-50 font-semibold text-slate-700 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

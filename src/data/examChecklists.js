@@ -278,6 +278,7 @@ export function buildAllExamChecklists() {
       id: group.id,
       category: group.category,
       exam: group.exam,
+      presetCount: uploadItems.length,
       items: [...uploadItems, ...supportingDocs],
     };
   });

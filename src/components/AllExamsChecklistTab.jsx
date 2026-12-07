@@ -12,7 +12,11 @@ import {
   Video,
   X,
 } from "lucide-react";
-import { EXAM_CATEGORIES, EXAM_PRESETS } from "../data/examPresets";
+import {
+  EXAM_CATEGORIES,
+  EXAM_PRESETS,
+  matchesCategoryFilter,
+} from "../data/examPresets";
 import { ALL_EXAM_CHECKLISTS } from "../data/examChecklists";
 
 function resolveToolActionPath(action) {
@@ -54,9 +58,17 @@ export default function AllExamsChecklistTab({
   const navigate = useNavigate();
   const effectiveSelectedExamId = paramExamId || selectedExamId;
   const [checkedMap, setCheckedMap] = useState(loadSavedChecklistState);
-  const [viewMode, setViewMode] = useState("single"); // "single" | "all"
+  const [viewMode, setViewMode] = useState(() =>
+    paramExamId ? "single" : "all"
+  ); // "single" | "all"
   const [categoryFilter, setCategoryFilter] = useState("ALL");
   const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    if (paramExamId) {
+      setViewMode("single");
+    }
+  }, [paramExamId]);
 
   useEffect(() => {
     try {
@@ -69,16 +81,42 @@ export default function AllExamsChecklistTab({
   const filteredChecklists = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return ALL_EXAM_CHECKLISTS.filter((entry) => {
-      if (categoryFilter !== "ALL" && entry.category !== categoryFilter) {
+      if (!matchesCategoryFilter(entry.category, categoryFilter)) {
         return false;
       }
       if (!q) return true;
       const haystack = `${entry.exam} ${entry.category} ${entry.items
-        .map((i) => `${i.title} ${i.kbRange}`)
+        .map(
+          (i) =>
+            `${i.title} ${i.dimensions} ${i.kbRange} ${i.filename || ""} ${i.note || ""}`
+        )
         .join(" ")}`.toLowerCase();
       return haystack.includes(q);
     });
   }, [categoryFilter, searchQuery]);
+
+  const totalFilteredToolCount = useMemo(
+    () =>
+      filteredChecklists.reduce(
+        (sum, grp) =>
+          sum +
+          (typeof grp.presetCount === "number"
+            ? grp.presetCount
+            : grp.items.filter((i) => i.toolAction?.tab === "resizer").length),
+        0
+      ),
+    [filteredChecklists]
+  );
+
+  const categoryCounts = useMemo(() => {
+    const counts = Object.create(null);
+    for (const preset of EXAM_PRESETS) {
+      counts[preset.category] = (counts[preset.category] || 0) + 1;
+    }
+    counts["Defence & Police"] =
+      (counts.Defence || 0) + (counts.Police || 0);
+    return counts;
+  }, []);
 
   // Ensure active single exam stays valid when filtering
   const activeChecklist = useMemo(() => {
@@ -154,11 +192,10 @@ export default function AllExamsChecklistTab({
                 id="checklist-heading"
                 className="text-lg font-bold text-slate-900 sm:text-xl"
               >
-                All Exams Document Checklist
+                All Exams Document Checklist ({EXAM_PRESETS.length} Official Tools)
               </h1>
-              <p className="text-xs text-slate-500 sm:text-sm">
-                Tick off every photo, signature, biometric &amp; PDF certificate
-                before starting your form
+              <p className="text-xs text-slate-600 sm:text-sm">
+                Tick off every photo, signature, thumb impression &amp; PDF certificate across all {EXAM_PRESETS.length} Document Tools in {ALL_EXAM_CHECKLISTS.length} Exams
               </p>
             </div>
           </div>
@@ -204,7 +241,10 @@ export default function AllExamsChecklistTab({
                 }`}
               >
                 <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Show All Exams Summary ({filteredChecklists.length})</span>
+                <span>
+                  All {totalFilteredToolCount} Tools ({filteredChecklists.length}{" "}
+                  {filteredChecklists.length === 1 ? "Exam" : "Exams"})
+                </span>
               </button>
             </div>
 
@@ -289,7 +329,18 @@ export default function AllExamsChecklistTab({
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
-              All ({ALL_EXAM_CHECKLISTS.length})
+              All ({EXAM_PRESETS.length} Tools • {ALL_EXAM_CHECKLISTS.length} Exams)
+            </button>
+            <button
+              type="button"
+              onClick={() => setCategoryFilter("Defence & Police")}
+              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+                categoryFilter === "Defence & Police"
+                  ? "bg-blue-900 text-white"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              }`}
+            >
+              Police &amp; Defence ({categoryCounts["Defence & Police"] || 0})
             </button>
             {EXAM_CATEGORIES.map((cat) => (
               <button
@@ -302,7 +353,7 @@ export default function AllExamsChecklistTab({
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
-                {cat.id}
+                {cat.id} ({categoryCounts[cat.id] || 0})
               </button>
             ))}
           </div>
@@ -314,7 +365,7 @@ export default function AllExamsChecklistTab({
             <span>
               {viewMode === "single" && activeChecklist
                 ? `${stats.completed} of ${stats.total} items ready for ${activeChecklist.exam}`
-                : `${stats.completed} of ${stats.total} items ready across ${visibleChecklists.length} exams`}
+                : `${totalFilteredToolCount} Document Tools across ${visibleChecklists.length} ${visibleChecklists.length === 1 ? "Exam" : "Exams"} • ${stats.completed} of ${stats.total} checklist items ready`}
             </span>
             <span className="font-mono text-blue-900">{stats.percent}%</span>
           </div>

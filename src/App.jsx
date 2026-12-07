@@ -344,7 +344,7 @@ function ResizerRouteView({
             <h2 className="mt-4 font-display text-lg font-bold text-slate-900">
               {t.cropFormatHeading}
             </h2>
-            <p className="mx-auto mt-1.5 max-w-md text-sm text-slate-500">
+            <p className="mx-auto mt-1.5 max-w-md text-sm text-slate-600">
               {t.selectExamPrompt}
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2.5">
@@ -663,7 +663,7 @@ export default function App() {
                 runs locally inside your browser via HTML5 Canvas and
                 WebAssembly. Zero files are ever uploaded to remote servers.
               </p>
-              <p className="text-xs font-medium text-slate-500">
+              <p className="text-xs font-medium text-slate-600">
                 &copy; SarkariFormat — Fast, Private Document Tools for Indian
                 Exam Forms
               </p>

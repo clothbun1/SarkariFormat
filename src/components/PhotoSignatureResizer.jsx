@@ -486,7 +486,7 @@ export default function PhotoSignatureResizer({
               )}
               <span>{t.cropFormatHeading}</span>
             </h2>
-            <p className="text-xs text-slate-500 sm:text-sm">
+            <p className="text-xs text-slate-600 sm:text-sm">
               {t.target}:{" "}
               <span className="font-semibold text-indigo-600">
                 {activeSpec.exam} — {activeSpec.docType}
@@ -875,7 +875,7 @@ export default function PhotoSignatureResizer({
                         {ridgeSensitivity}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-[11px] text-slate-600">
                       Adaptive local background sampler whitens paper creases while preserving soft blue/black fingerprint ridge valleys intact.
                     </p>
                   </div>
@@ -906,7 +906,7 @@ export default function PhotoSignatureResizer({
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-slate-600">
                     Renders a crisp white slate strip at the bottom of your photograph with centered black Name &amp; DOP text.
                   </p>
                 </div>
@@ -1219,7 +1219,7 @@ export default function PhotoSignatureResizer({
             <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:col-span-5">
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+                  <span className="text-xs font-bold tracking-wider text-slate-600 uppercase">
                     Processed Output Preview
                   </span>
                   <span className="font-mono text-xs font-semibold text-slate-700">
@@ -1236,7 +1236,7 @@ export default function PhotoSignatureResizer({
                       className="max-h-60 max-w-full rounded border border-slate-200 object-contain shadow-xs"
                     />
                   ) : (
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-slate-600">
                       Rendering preview...
                     </span>
                   )}
@@ -1287,7 +1287,7 @@ export default function PhotoSignatureResizer({
                       onMouseLeave={() => setShowFilenameTip(false)}
                       aria-label="Why is this filename auto-set?"
                       title={filenameTooltip}
-                      className="rounded-full text-slate-400 hover:text-indigo-600 focus:text-indigo-600 focus:outline-none"
+                      className="rounded-full text-slate-600 hover:text-indigo-600 focus:text-indigo-600 focus:outline-none"
                     >
                       <HelpCircle className="h-3.5 w-3.5" />
                     </button>

@@ -18,7 +18,7 @@ export default function MockTestPromoSection() {
               <Sparkles className="h-3 w-3" aria-hidden="true" />
               <span>{MOCK_TEST_CONFIG.badge}</span>
             </span>
-            <span className="text-[11px] font-semibold text-slate-500">
+            <span className="text-[11px] font-semibold text-slate-600">
               Recommended Exam Practice
             </span>
           </div>

@@ -287,7 +287,7 @@ export default function ExamWorkspace({
                 </span>
               )}
             </div>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-600">
               Switch between official {exam} upload requirements below — all specs pre-locked for{" "}
               <a
                 href={portalUrl}
@@ -371,7 +371,7 @@ export default function ExamWorkspace({
                   className={`rounded-lg px-1.5 py-0.5 font-mono text-[10px] ${
                     active
                       ? "bg-white/15 text-slate-100"
-                      : "bg-white text-slate-500"
+                      : "bg-white text-slate-600"
                   }`}
                 >
                   {preset.widthPx}×{preset.heightPx}
@@ -458,7 +458,7 @@ export default function ExamWorkspace({
                 className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold ${
                   readyCount > 0
                     ? "border border-emerald-200 bg-emerald-50 text-emerald-700"
-                    : "border border-slate-200 bg-white text-slate-500"
+                    : "border border-slate-200 bg-white text-slate-600"
                 }`}
               >
                 {readyCount} of {totalExpectedDocs} documents formatted
@@ -472,13 +472,13 @@ export default function ExamWorkspace({
                   className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-[11px] font-medium ${
                     item.ready
                       ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                      : "border-slate-200 bg-white text-slate-500"
+                      : "border-slate-200 bg-white text-slate-600"
                   }`}
                 >
                   {item.ready ? (
                     <CheckCircle2 className="h-3 w-3 shrink-0 text-emerald-600" aria-hidden="true" />
                   ) : (
-                    <Circle className="h-3 w-3 shrink-0 text-slate-300" aria-hidden="true" />
+                    <Circle className="h-3 w-3 shrink-0 text-slate-400" aria-hidden="true" />
                   )}
                   <span>{item.label}</span>
                   {item.ready && (

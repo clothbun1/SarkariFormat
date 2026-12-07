@@ -58,7 +58,7 @@ export default function SponsorBanner() {
           type="button"
           onClick={handleDismiss}
           aria-label="Dismiss partner banner"
-          className="shrink-0 rounded p-1 text-slate-500 transition-colors hover:bg-blue-100 hover:text-slate-900"
+          className="shrink-0 rounded p-1 text-slate-600 transition-colors hover:bg-blue-100 hover:text-slate-900"
         >
           <X className="h-3.5 w-3.5" aria-hidden="true" />
         </button>

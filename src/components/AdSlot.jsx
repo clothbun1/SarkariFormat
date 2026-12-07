@@ -39,13 +39,13 @@ export default function AdSlot({ slotId = "default-banner" }) {
       data-ad-slot={slotId}
       className="my-2 w-full"
     >
-      <div className="mb-1 text-center text-[10px] font-medium tracking-wider text-slate-400 uppercase">
+      <div className="mb-1 text-center text-[10px] font-semibold tracking-wider text-slate-600 uppercase">
         Advertisement
       </div>
 
       {isPlaceholder ? (
         <div className="flex min-h-[100px] w-full items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-100/70 px-4 text-center sm:min-h-[90px]">
-          <span className="text-xs font-medium text-slate-500">
+          <span className="text-xs font-medium text-slate-600">
             AdSense Slot — 728×90 Responsive
           </span>
         </div>

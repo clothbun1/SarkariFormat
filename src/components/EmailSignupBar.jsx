@@ -107,7 +107,7 @@ export default function EmailSignupBar() {
               Never miss a form deadline — Get free Exam Alerts &amp;
               Official Upload Rule Updates (SSC, UPSC, State PCS).
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <p className="mt-0.5 text-xs text-slate-600">
               Only official portal rule changes and application deadline alerts.
               No spam.
             </p>
@@ -120,7 +120,7 @@ export default function EmailSignupBar() {
         >
           <div className="relative flex-1 sm:w-56">
             <Mail
-              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-600"
               aria-hidden="true"
             />
             <input
@@ -130,7 +130,7 @@ export default function EmailSignupBar() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
               aria-label="Email address for exam alerts"
-              className="w-full rounded-lg border border-slate-300 bg-slate-50 py-2 pr-3 pl-9 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-900 focus:bg-white focus:outline-none sm:text-sm"
+              className="w-full rounded-lg border border-slate-300 bg-slate-50 py-2 pr-3 pl-9 text-xs text-slate-900 placeholder:text-slate-600 focus:border-blue-900 focus:bg-white focus:outline-none sm:text-sm"
             />
           </div>
 

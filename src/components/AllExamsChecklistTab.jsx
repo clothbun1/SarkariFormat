@@ -455,9 +455,13 @@ export default function AllExamsChecklistTab({
                         {item.toolAction && (
                           <Link
                             to={resolveToolActionPath(item.toolAction)}
+                            aria-label={`Open ${item.title} tool for ${group.exam}`}
                             className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-lg border border-blue-900 bg-white px-3 py-1.5 text-xs font-bold text-blue-900 transition-colors hover:bg-blue-900 hover:text-white print:hidden"
                           >
                             <span>{item.toolAction.label.replace(" →", "")}</span>
+                            <span className="sr-only">
+                              {" "}for {group.exam} {item.title}
+                            </span>
                             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </Link>
                         )}

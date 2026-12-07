@@ -117,7 +117,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
       <div className="space-y-4">
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500"
+          className="flex flex-wrap items-center gap-1.5 text-xs text-slate-600"
         >
           <Link
             to="/"
@@ -218,7 +218,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
 
         <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <dt className="text-[11px] font-semibold text-slate-500">
+            <dt className="text-[11px] font-semibold text-slate-600">
               Pixel Dimensions
             </dt>
             <dd className="mt-0.5 font-mono text-sm font-bold text-slate-900">
@@ -226,7 +226,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
             </dd>
           </div>
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <dt className="text-[11px] font-semibold text-slate-500">
+            <dt className="text-[11px] font-semibold text-slate-600">
               Physical Size (cm)
             </dt>
             <dd className="mt-0.5 font-mono text-sm font-bold text-slate-900">
@@ -234,7 +234,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
             </dd>
           </div>
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <dt className="text-[11px] font-semibold text-slate-500">
+            <dt className="text-[11px] font-semibold text-slate-600">
               Resolution / Format
             </dt>
             <dd className="mt-0.5 font-mono text-sm font-bold text-slate-900">
@@ -242,7 +242,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
             </dd>
           </div>
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <dt className="text-[11px] font-semibold text-slate-500">
+            <dt className="text-[11px] font-semibold text-slate-600">
               File Size (Min / Max)
             </dt>
             <dd className="mt-0.5 font-mono text-sm font-bold text-blue-900">
@@ -444,7 +444,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
                   <p className="truncate text-xs font-bold text-slate-900">
                     {rel.title}
                   </p>
-                  <p className="text-[11px] text-slate-500">{rel.sub}</p>
+                  <p className="text-[11px] text-slate-600">{rel.sub}</p>
                 </div>
                 <ArrowRight
                   className="h-4 w-4 shrink-0 text-blue-900"

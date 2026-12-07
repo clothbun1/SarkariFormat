@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Link, NavLink, useParams } from "react-router-dom";
 import { Table2, ArrowUpRight, AlertTriangle } from "lucide-react";
 import {
@@ -24,6 +24,7 @@ const CATEGORY_BADGE_STYLES = {
 export default function ExamReferenceTable({ selectedPresetId }) {
   const { categorySlug } = useParams();
   const categoryFilter = categorySlugToId(categorySlug) || "ALL";
+  const [showAllRows, setShowAllRows] = useState(false);
 
   const rows = useMemo(() => {
     if (categoryFilter === "ALL") return EXAM_PRESETS;
@@ -31,6 +32,10 @@ export default function ExamReferenceTable({ selectedPresetId }) {
       matchesCategoryFilter(p.category, categoryFilter)
     );
   }, [categoryFilter]);
+
+  const INITIAL_VISIBLE = 15;
+  const isTruncated = categoryFilter === "ALL" && !showAllRows && rows.length > INITIAL_VISIBLE;
+  const displayedRows = isTruncated ? rows.slice(0, INITIAL_VISIBLE) : rows;
 
   return (
     <section
@@ -49,9 +54,10 @@ export default function ExamReferenceTable({ selectedPresetId }) {
             >
               Official Exam Specifications Reference Table
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-600">
               Complete quick-reference chart across Central, State PCS, Police,
-              Teaching &amp; Defence portals ({rows.length} entries shown)
+              Teaching &amp; Defence portals (showing {displayedRows.length} of{" "}
+              {rows.length} entries)
             </p>
           </div>
         </div>
@@ -92,7 +98,7 @@ export default function ExamReferenceTable({ selectedPresetId }) {
       <div className="overflow-x-auto">
         <table className="w-full min-w-[740px] border-collapse text-left text-xs">
           <thead>
-            <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+            <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold tracking-wider text-slate-600 uppercase">
               <th className="px-4 py-3">Category</th>
               <th className="px-4 py-3">Exam</th>
               <th className="px-4 py-3">Document</th>
@@ -105,7 +111,7 @@ export default function ExamReferenceTable({ selectedPresetId }) {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
-            {rows.map((preset) => {
+            {displayedRows.map((preset) => {
               const isSelected = selectedPresetId === preset.id;
               const badgeStyle =
                 CATEGORY_BADGE_STYLES[preset.category] ||
@@ -140,7 +146,7 @@ export default function ExamReferenceTable({ selectedPresetId }) {
                   </td>
                   <td className="px-4 py-2.5 font-mono whitespace-nowrap text-slate-700">
                     {preset.minKB}–{preset.maxKB} KB{" "}
-                    <span className="text-slate-400">(~{preset.targetKB})</span>
+                    <span className="text-slate-600">(~{preset.targetKB})</span>
                   </td>
                   <td className="px-4 py-2.5 whitespace-nowrap">
                     <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-800">
@@ -167,12 +173,13 @@ export default function ExamReferenceTable({ selectedPresetId }) {
                         {preset.specialFeature}
                       </span>
                     ) : (
-                      <span className="text-slate-400">—</span>
+                      <span className="text-slate-600">—</span>
                     )}
                   </td>
                   <td className="px-4 py-2.5 text-right whitespace-nowrap">
                     <Link
                       to={`/${preset.slug}`}
+                      aria-label={`Open ${preset.exam} ${preset.docType} tool`}
                       title={`Open ${preset.exam} ${preset.docType} tool`}
                       className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                         isSelected
@@ -181,6 +188,9 @@ export default function ExamReferenceTable({ selectedPresetId }) {
                       }`}
                     >
                       <span>{isSelected ? "Active" : "Open Tool"}</span>
+                      <span className="sr-only">
+                        {" "}for {preset.exam} {preset.docType}
+                      </span>
                       <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                     </Link>
                   </td>
@@ -190,6 +200,20 @@ export default function ExamReferenceTable({ selectedPresetId }) {
           </tbody>
         </table>
       </div>
+
+      {categoryFilter === "ALL" && rows.length > INITIAL_VISIBLE && (
+        <div className="flex justify-center border-t border-slate-100 bg-slate-50/70 px-4 py-3">
+          <button
+            type="button"
+            onClick={() => setShowAllRows((prev) => !prev)}
+            className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+          >
+            {showAllRows
+              ? "Show Top 15 Specs"
+              : `Show All ${rows.length} Official Exam Specifications`}
+          </button>
+        </div>
+      )}
     </section>
   );
 }

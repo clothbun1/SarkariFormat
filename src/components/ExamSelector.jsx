@@ -143,7 +143,7 @@ export default function ExamSelector({
             >
               Choose Your Exam &amp; Document Tool
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
+            <p className="mt-0.5 text-xs text-slate-600 sm:text-sm">
               Pick any official exam preset below to open its pre-locked cropper,
               background cleaner &amp; KB compressor.
             </p>
@@ -175,7 +175,7 @@ export default function ExamSelector({
         <div className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-center">
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-600"
               aria-hidden="true"
             />
             <input
@@ -184,14 +184,14 @@ export default function ExamSelector({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter presets by exam, state, or document..."
               aria-label="Filter exam presets"
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pr-9 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/15 focus:outline-none"
+              className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pr-9 pl-10 text-sm text-slate-900 placeholder:text-slate-600 focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/15 focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear filter search"
-                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700"
+                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-1 text-slate-600 hover:bg-slate-200 hover:text-slate-800"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -309,6 +309,7 @@ export default function ExamSelector({
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <Link
                 to="/bpsc"
+                aria-label="Open BPSC Signature Canvas Kit tool"
                 className="group flex flex-col justify-between rounded-2xl border border-rose-200/80 bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl"
               >
                 <div>
@@ -317,14 +318,14 @@ export default function ExamSelector({
                       <PenTool className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <ArrowRight
-                      className="h-4 w-4 text-slate-400 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-rose-500"
+                      className="h-4 w-4 text-slate-600 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-rose-500"
                       aria-hidden="true"
                     />
                   </div>
                   <h3 className="mt-4 font-display text-base font-bold text-slate-900">
                     BPSC Signature Canvas Kit
                   </h3>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-slate-600">
                     Process English + Hindi signatures &amp; 100 KB certificate PDF together.
                   </p>
                 </div>
@@ -347,6 +348,7 @@ export default function ExamSelector({
                   <Link
                     key={card.slug}
                     to={`/${card.slug}`}
+                    aria-label={`Open ${card.title} tool`}
                     className="group flex flex-col justify-between rounded-2xl border border-emerald-200/80 bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl"
                   >
                     <div>
@@ -357,14 +359,14 @@ export default function ExamSelector({
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </div>
                         <ArrowRight
-                          className="h-4 w-4 text-slate-400 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-emerald-600"
+                          className="h-4 w-4 text-slate-600 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-emerald-600"
                           aria-hidden="true"
                         />
                       </div>
                       <h3 className="mt-4 font-display text-base font-bold text-slate-900">
                         {card.title}
                       </h3>
-                      <p className="mt-1 text-xs text-slate-500">
+                      <p className="mt-1 text-xs text-slate-600">
                         {card.summary}
                       </p>
                     </div>
@@ -396,6 +398,7 @@ export default function ExamSelector({
                 <Link
                   key={preset.id}
                   to={`/${preset.slug}`}
+                  aria-label={`Open ${preset.exam} ${preset.docType} tool (${preset.widthPx}×${preset.heightPx} px, ${preset.minKB}–${preset.maxKB} KB)`}
                   className={`group flex flex-col justify-between rounded-2xl border bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl ${
                     selected
                       ? "border-indigo-500 ring-2 ring-indigo-500/20"
@@ -416,7 +419,7 @@ export default function ExamSelector({
                         />
                       ) : (
                         <ArrowRight
-                          className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-slate-900"
+                          className="h-4 w-4 shrink-0 text-slate-600 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-slate-900"
                           aria-hidden="true"
                         />
                       )}
@@ -428,7 +431,7 @@ export default function ExamSelector({
                     <p className="text-xs font-semibold text-indigo-600">
                       {preset.docType}
                     </p>
-                    <p className="mt-1.5 line-clamp-1 text-xs text-slate-500">
+                    <p className="mt-1.5 line-clamp-1 text-xs text-slate-600">
                       {getFriendlySummary(preset)}
                     </p>
                   </div>
@@ -472,6 +475,7 @@ export default function ExamSelector({
             {/* Custom Size Bento Card */}
             <Link
               to="/custom-resizer"
+              aria-label="Open Custom Size Resizer tool"
               className={`group flex flex-col justify-between rounded-2xl border border-dashed bg-slate-50/70 p-5 transition-all duration-200 hover:-translate-y-1 hover:bg-white hover:shadow-xl ${
                 isCustom
                   ? "border-indigo-500 ring-2 ring-indigo-500/20"
@@ -484,14 +488,14 @@ export default function ExamSelector({
                     <SlidersHorizontal className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <ArrowRight
-                    className="h-4 w-4 text-slate-400 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-slate-900"
+                    className="h-4 w-4 text-slate-600 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-slate-900"
                     aria-hidden="true"
                   />
                 </div>
                 <h3 className="mt-4 font-display text-sm font-bold text-slate-900">
                   Custom Size Resizer
                 </h3>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-slate-600">
                   Enter custom px / cm / mm dimensions, DPI &amp; min/max KB.
                 </p>
               </div>

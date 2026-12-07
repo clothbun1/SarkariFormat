@@ -90,8 +90,80 @@ export function getNameDateStripHeight(targetHeightPx) {
 }
 
 /**
+ * Overlays a digital black slate across the chest region with uppercase Name and Date of Photo in white chalk lettering (IAF Agniveervayu / Navy).
+ */
+function drawChalkSlateOverlay(ctx, widthPx, heightPx, { candidateName, photoDate }) {
+  const marginX = Math.max(12, Math.round(widthPx * 0.085));
+  const bottomPad = Math.max(10, Math.round(heightPx * 0.04));
+  const slateW = Math.max(60, widthPx - marginX * 2);
+  const slateH = Math.max(46, Math.round(heightPx * 0.27));
+  const slateX = marginX;
+  const slateY = Math.max(0, heightPx - slateH - bottomPad);
+
+  // Matte black slate body with subtle wood/plastic slate bezel
+  ctx.save();
+  ctx.fillStyle = "#16181c";
+  ctx.strokeStyle = "#334155";
+  ctx.lineWidth = Math.max(2, Math.round(widthPx * 0.01));
+  ctx.beginPath();
+  if (typeof ctx.roundRect === "function") {
+    ctx.roundRect(slateX, slateY, slateW, slateH, 5);
+  } else {
+    ctx.rect(slateX, slateY, slateW, slateH);
+  }
+  ctx.fill();
+  ctx.stroke();
+
+  // Inner subtle chalk-frame guideline
+  const inset = Math.max(3, Math.round(slateH * 0.06));
+  ctx.strokeStyle = "rgba(248, 250, 252, 0.32)";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(
+    slateX + inset,
+    slateY + inset,
+    slateW - inset * 2,
+    slateH - inset * 2
+  );
+
+  // White chalk lettering (uppercase)
+  const nameText = (candidateName || "CANDIDATE NAME").trim().toUpperCase();
+  const dateText = (photoDate || "DOP: DD-MM-YYYY").trim().toUpperCase();
+  const maxTextW = Math.max(24, slateW - inset * 4 - 8);
+
+  ctx.fillStyle = "#f8fafc";
+  ctx.shadowColor = "rgba(255, 255, 255, 0.35)";
+  ctx.shadowBlur = 1.2;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  let nameFontSize = Math.max(11, Math.round(slateH * 0.25));
+  const chalkFontStack = "'Trebuchet MS', 'Comic Sans MS', Arial, sans-serif";
+  ctx.font = `700 ${nameFontSize}px ${chalkFontStack}`;
+  while (nameFontSize > 8 && ctx.measureText(nameText).width > maxTextW) {
+    nameFontSize -= 1;
+    ctx.font = `700 ${nameFontSize}px ${chalkFontStack}`;
+  }
+
+  let dateFontSize = Math.max(10, Math.round(slateH * 0.21));
+  ctx.font = `700 ${dateFontSize}px ${chalkFontStack}`;
+  while (dateFontSize > 8 && ctx.measureText(dateText).width > maxTextW) {
+    dateFontSize -= 1;
+    ctx.font = `700 ${dateFontSize}px ${chalkFontStack}`;
+  }
+
+  // Draw name on upper line and DOP on lower line
+  ctx.font = `700 ${nameFontSize}px ${chalkFontStack}`;
+  ctx.fillText(nameText, widthPx / 2, slateY + Math.round(slateH * 0.37));
+
+  ctx.font = `700 ${dateFontSize}px ${chalkFontStack}`;
+  ctx.fillStyle = "#e2e8f0";
+  ctx.fillText(dateText, widthPx / 2, slateY + Math.round(slateH * 0.7));
+  ctx.restore();
+}
+
+/**
  * Renders the final target canvas (exact widthPx × heightPx) with optional
- * UPSC Triple Signature stacking or MPPSC/TNPSC Name & Date strip.
+ * UPSC Triple Signature stacking, Name & Date strip, or IAF Digital Chalk Slate.
  */
 export function renderTargetCanvas({
   image,
@@ -101,6 +173,7 @@ export function renderTargetCanvas({
   heightPx,
   tripleSignStack = false,
   nameDate = null,
+  chalkSlate = null,
   cleanSignature = null,
 }) {
   let croppedCanvas = extractCroppedCanvas(image, cropPixels, rotation);
@@ -225,8 +298,11 @@ export function renderTargetCanvas({
     return outCanvas;
   }
 
-  // Standard single photo/signature/thumb/declaration draw
+  // Standard single photo/signature/thumb/declaration draw (+ optional Digital Chalk Slate)
   ctx.drawImage(croppedCanvas, 0, 0, widthPx, heightPx);
+  if (chalkSlate?.enabled) {
+    drawChalkSlateOverlay(ctx, widthPx, heightPx, chalkSlate);
+  }
   return outCanvas;
 }
 
@@ -375,7 +451,7 @@ function padJpegToTargetBytes(bytes, desiredTotalBytes) {
  */
 export async function compressCanvasToSpec(
   canvas,
-  { dpi = 200, minKB, maxKB, targetKB }
+  { dpi = 200, minKB, maxKB, targetKB, strictMinFloor = false }
 ) {
   const safeMinKB = Math.max(1, Number(minKB) || 10);
   const safeMaxKB = Math.max(safeMinKB, Number(maxKB) || 100);
@@ -483,6 +559,19 @@ export async function compressCanvasToSpec(
     } else {
       finalBytes = smallestAttempt.bytes;
       finalQuality = smallestAttempt.quality;
+    }
+  }
+
+  // Strict minimum KB floor enforcement (critical for RRB 30-70 KB, IBPS, etc.)
+  if ((strictMinFloor || safeMinKB >= 20) && finalBytes.length < minBytes && minBytes <= maxBytes) {
+    const floorDesired = Math.min(
+      maxBytes,
+      Math.max(minBytes + 512, targetBytes)
+    );
+    const floored = padJpegToTargetBytes(finalBytes, floorDesired);
+    if (floored.length <= maxBytes && floored.length >= minBytes) {
+      finalBytes = floored;
+      wasPadded = true;
     }
   }
 

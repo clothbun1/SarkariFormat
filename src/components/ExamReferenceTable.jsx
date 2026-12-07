@@ -11,6 +11,7 @@ import {
 
 const CATEGORY_BADGE_STYLES = {
   Central: "bg-blue-50 text-blue-900 ring-blue-200",
+  Banking: "bg-teal-50 text-teal-900 ring-teal-200",
   "State PCS": "bg-indigo-50 text-indigo-900 ring-indigo-200",
   Police: "bg-slate-100 text-slate-800 ring-slate-300",
   Teaching: "bg-emerald-50 text-emerald-900 ring-emerald-200",

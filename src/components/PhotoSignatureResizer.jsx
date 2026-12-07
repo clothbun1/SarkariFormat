@@ -108,8 +108,13 @@ export default function PhotoSignatureResizer({
   const isSignaturePreset = lowerDoc.includes("signature");
   const isCleanableDocument = isSignaturePreset || isThumbOrFinger;
   const isPhotoPreset = !isCustomSpec && !isCleanableDocument;
+  const isChalkSlatePreset = activeSpec.specialFeature === "iaf-chalk-slate";
   const canShowCleanBg = isCleanableDocument || isCustomSpec;
-  const canShowNameDate = (isPhotoPreset || isCustomSpec) && !isTripleStack;
+  const canShowNameDate =
+    (isPhotoPreset || isCustomSpec) && !isTripleStack && !isChalkSlatePreset;
+  const hasStrictMinFloor = Boolean(
+    activeSpec.strictMinFloor || activeSpec.minKB >= 30
+  );
 
   const handleCustomField = (field, value) => {
     if (!onCustomConfigChange || !customConfig) return;
@@ -121,6 +126,7 @@ export default function PhotoSignatureResizer({
 
   const [cleanBgEnabled, setCleanBgEnabled] = useState(isCleanableDocument);
   const [inkThreshold, setInkThreshold] = useState(72); // 40% - 90%, default 72%
+  const [chalkSlateEnabled, setChalkSlateEnabled] = useState(isChalkSlatePreset);
 
   // Name & Date of Photo (DOP) strip state (Photograph view only; auto-enabled for MPPSC / TNPSC / HSSC)
   const [nameDateEnabled, setNameDateEnabled] = useState(
@@ -161,6 +167,7 @@ export default function PhotoSignatureResizer({
       setTripleSignMode("stack");
     }
     setCleanBgEnabled(cleanable);
+    setChalkSlateEnabled(activeSpec.specialFeature === "iaf-chalk-slate");
     setInkThreshold(72);
     setUploadError(null);
     setCroppedAreaPixels(null);
@@ -315,6 +322,13 @@ export default function PhotoSignatureResizer({
                 photoDate,
               }
             : null,
+          chalkSlate: isChalkSlatePreset && chalkSlateEnabled
+            ? {
+                enabled: true,
+                candidateName,
+                photoDate,
+              }
+            : null,
           cleanSignature:
             canShowCleanBg && cleanBgEnabled
               ? {
@@ -330,6 +344,7 @@ export default function PhotoSignatureResizer({
           minKB: activeSpec.minKB,
           maxKB: activeSpec.maxKB,
           targetKB: activeSpec.targetKB,
+          strictMinFloor: Boolean(activeSpec.strictMinFloor || activeSpec.minKB >= 20),
         });
 
         if (cancelled) return;
@@ -371,11 +386,14 @@ export default function PhotoSignatureResizer({
     isTripleStack,
     canShowNameDate,
     nameDateEnabled,
+    isChalkSlatePreset,
+    chalkSlateEnabled,
     candidateName,
     photoDate,
     canShowCleanBg,
     cleanBgEnabled,
     inkThreshold,
+    activeSpec.strictMinFloor,
   ]);
 
   const filenameTooltip = getFilenameTooltip(activeSpec);
@@ -435,6 +453,14 @@ export default function PhotoSignatureResizer({
               </span>{" "}
               • {activeSpec.dpi} DPI • {activeSpec.minKB}–{activeSpec.maxKB} KB)
             </p>
+            {hasStrictMinFloor && (
+              <p className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
+                <span>
+                  Strict Minimum Floor Enforced: Output never compresses below{" "}
+                  {activeSpec.minKB} KB
+                </span>
+              </p>
+            )}
           </div>
 
           {sourceUrl && (
@@ -821,6 +847,84 @@ export default function PhotoSignatureResizer({
                     onChange={(e) => setPhotoDate(e.target.value)}
                     placeholder="DOP: DD-MM-YYYY"
                     className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* IAF Agniveervayu / Navy Digital Chalk Slate Photo Generator */}
+        {isChalkSlatePreset && (
+          <div className="mt-4 rounded-2xl border border-slate-700 bg-slate-900 p-4 text-slate-100 shadow-xs">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-2.5">
+                <Sparkles
+                  className="mt-0.5 h-4 w-4 shrink-0 text-amber-300"
+                  aria-hidden="true"
+                />
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-bold text-white">
+                      Digital Black Chalk Slate Generator (Chest Overlay)
+                    </span>
+                    <span className="rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-semibold text-amber-200 ring-1 ring-amber-400/30">
+                      White Chalk Lettering
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[11px] text-slate-300">
+                    Automatically overlays a black chest slate across your lower torso with CAPITAL candidate name &amp; DOP in white chalk.
+                  </p>
+                </div>
+              </div>
+
+              <label className="inline-flex cursor-pointer items-center gap-2 select-none">
+                <input
+                  type="checkbox"
+                  checked={chalkSlateEnabled}
+                  onChange={(e) => setChalkSlateEnabled(e.target.checked)}
+                  className="h-4 w-4 rounded border-slate-500 bg-slate-800 text-amber-400 focus:ring-amber-400"
+                />
+                <span className="text-xs font-semibold text-slate-100">
+                  {chalkSlateEnabled ? "Enabled" : "Off"}
+                </span>
+              </label>
+            </div>
+
+            {chalkSlateEnabled && (
+              <div className="mt-3 grid grid-cols-1 gap-2.5 border-t border-slate-800 pt-3 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="slate-candidate-name"
+                    className="block text-[11px] font-semibold text-slate-300"
+                  >
+                    Candidate Name (Auto-UPPERCASE Chalk)
+                  </label>
+                  <input
+                    id="slate-candidate-name"
+                    type="text"
+                    value={candidateName}
+                    onChange={(e) =>
+                      setCandidateName(e.target.value.toUpperCase())
+                    }
+                    placeholder="e.g. VIKRAM SINGH RATHORE"
+                    className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm font-semibold uppercase text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="slate-photo-date"
+                    className="block text-[11px] font-semibold text-slate-300"
+                  >
+                    Date of Photo (DOP)
+                  </label>
+                  <input
+                    id="slate-photo-date"
+                    type="text"
+                    value={photoDate}
+                    onChange={(e) => setPhotoDate(e.target.value.toUpperCase())}
+                    placeholder="DOP: DD-MM-YYYY"
+                    className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm font-semibold uppercase text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
                   />
                 </div>
               </div>

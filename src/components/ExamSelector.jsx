@@ -210,6 +210,11 @@ export default function ExamSelector({
                 to: `/category/${categoryIdToSlug("Central")}`,
               },
               {
+                id: "Banking",
+                label: "Banking",
+                to: `/category/${categoryIdToSlug("Banking")}`,
+              },
+              {
                 id: "State PCS",
                 label: "State PCS / Delhi",
                 to: `/category/${categoryIdToSlug("State PCS")}`,

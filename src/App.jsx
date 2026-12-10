@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
-import { Link, Route, Routes, useLocation, useParams } from "react-router-dom";
+import { Link, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import {
   FileCheck2,
   Search,
@@ -616,6 +616,10 @@ export default function App() {
                 onSelectChecklistExamId={setSelectedChecklistExamId}
               />
             }
+          />
+          <Route
+            path="/neet-postcard-photo-resizer"
+            element={<Navigate to="/nta-neet-postcard-photo-resizer" replace />}
           />
           <Route
             path="/tools/:slug"

@@ -34,7 +34,7 @@ const POPULAR_LINKS = [
   { label: "SSC Signature Resizer", slug: "ssc-signature-resizer" },
   { label: "UPSC Photo Resizer", slug: "upsc-photo-resizer" },
   { label: "BPSC 100 KB PDF Compressor", slug: "bpsc-100kb-pdf-compressor" },
-  { label: "NEET Postcard Photo (4×6\")", slug: "neet-postcard-photo-resizer" },
+  { label: "NEET Postcard Photo (4×6\")", slug: "nta-neet-postcard-photo-resizer" },
   { label: "RPSC Photo Resizer (50–100 KB)", slug: "rpsc-photo-resizer" },
   { label: "UPSSSC PET Hindi Signature", slug: "upsssc-pet-hindi-signature" },
 ];

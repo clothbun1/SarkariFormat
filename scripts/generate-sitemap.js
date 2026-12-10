@@ -24,8 +24,9 @@ function escapeXml(value) {
 }
 
 function buildUrlEntry(locPath, priority, changefreq = "weekly") {
+  const trimmed = String(locPath || "/").trim().replace(/\/+$/, "");
   const normalizedPath =
-    locPath === "/" ? "/" : `/${locPath.replace(/^\/+/, "")}`;
+    !trimmed || trimmed === "/" ? "/" : `/${trimmed.replace(/^\/+/, "")}`;
   const loc = `${SITE_URL}${normalizedPath}`;
   return [
     "  <url>",

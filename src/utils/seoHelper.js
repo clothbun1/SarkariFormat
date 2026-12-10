@@ -152,7 +152,12 @@ export function applySectionSeo({
   imageAlt,
   faqs = [],
 }) {
-  const normalizedPath = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  const cleanPath = String(pathname || "/").trim().replace(/\/+$/, "");
+  const normalizedPath = !cleanPath
+    ? "/"
+    : cleanPath.startsWith("/")
+      ? cleanPath
+      : `/${cleanPath}`;
   const canonicalUrl = `${CANONICAL_ORIGIN}${normalizedPath}`;
   const imageUrl = resolveImageUrl(imagePath);
   const canonicalImageUrl = resolveCanonicalImageUrl(imagePath);
@@ -215,7 +220,10 @@ export function applyLandingPageSeo({
   imagePath = "/og-image.png",
   imageAlt,
 }) {
-  const canonicalUrl = `${CANONICAL_ORIGIN}/${slug}`;
+  const cleanSlug = String(slug || "").trim().replace(/^\/+|\/+$/g, "");
+  const canonicalUrl = cleanSlug
+    ? `${CANONICAL_ORIGIN}/${cleanSlug}`
+    : `${CANONICAL_ORIGIN}/`;
   const imageUrl = resolveImageUrl(imagePath);
   const canonicalImageUrl = resolveCanonicalImageUrl(imagePath);
   const resolvedAlt =

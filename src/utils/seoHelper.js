@@ -14,6 +14,29 @@ const RUNTIME_ORIGIN =
 export const OG_IMAGE_WIDTH = "1200";
 export const OG_IMAGE_HEIGHT = "630";
 
+export function buildSoftwareApplicationSchema({ name, url, description }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Web, Android, iOS, Windows, macOS",
+    url,
+    description,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "INR",
+    },
+    featureList: [
+      "100% client-side browser processing with zero server uploads",
+      "Official pixel dimension and DPI scaling",
+      "Signature and thumb background paper whitening",
+      "Exact KB file size compression",
+    ],
+  };
+}
+
 function upsertMeta(attrName, attrValue, content) {
   let el = document.querySelector(`meta[${attrName}="${attrValue}"]`);
   if (!el) {
@@ -92,9 +115,8 @@ export function applyHomepageSeo(faqs = []) {
     "SarkariFormat — Online Photo, Signature & 100KB PDF Formatter for Govt Exams";
   const description =
     "Resize photos, signatures, and compress PDFs to exact official exam specifications for SSC, UPSC, BPSC, RRB, and State PCS. 100% private in-browser tool.";
-  const canonicalUrl = `${CANONICAL_ORIGIN}/`;
+  const canonicalUrl = CANONICAL_ORIGIN;
   const imageUrl = resolveImageUrl("/og-image.png");
-  const canonicalImageUrl = resolveCanonicalImageUrl("/og-image.png");
   const imageAlt =
     "SarkariFormat — 100% client-side official exam document formatter for SSC, UPSC, BPSC, RRB, IBPS & NTA portals.";
 
@@ -109,22 +131,14 @@ export function applyHomepageSeo(faqs = []) {
     imageAlt,
   });
 
-  upsertJsonLd("sarkariformat-schema-software", {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "SarkariFormat",
-    applicationCategory: "UtilitiesApplication",
-    operatingSystem: "Any",
-    browserRequirements: "Requires JavaScript & HTML5 Canvas",
-    image: canonicalImageUrl,
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "INR",
-    },
-    description,
-    url: CANONICAL_ORIGIN,
-  });
+  upsertJsonLd(
+    "software-schema",
+    buildSoftwareApplicationSchema({
+      name: title,
+      url: canonicalUrl,
+      description,
+    })
+  );
 
   if (faqs.length > 0) {
     upsertJsonLd("sarkariformat-schema-faq", {
@@ -153,14 +167,10 @@ export function applySectionSeo({
   faqs = [],
 }) {
   const cleanPath = String(pathname || "/").trim().replace(/\/+$/, "");
-  const normalizedPath = !cleanPath
-    ? "/"
-    : cleanPath.startsWith("/")
-      ? cleanPath
-      : `/${cleanPath}`;
-  const canonicalUrl = `${CANONICAL_ORIGIN}${normalizedPath}`;
+  const canonicalUrl = !cleanPath
+    ? CANONICAL_ORIGIN
+    : `${CANONICAL_ORIGIN}${cleanPath.startsWith("/") ? cleanPath : `/${cleanPath}`}`;
   const imageUrl = resolveImageUrl(imagePath);
-  const canonicalImageUrl = resolveCanonicalImageUrl(imagePath);
   const resolvedAlt =
     imageAlt ||
     `${title.split(" | ")[0]} — Official Indian Exam Document Formatter on SarkariFormat`;
@@ -176,23 +186,14 @@ export function applySectionSeo({
     imageAlt: resolvedAlt,
   });
 
-  upsertJsonLd("sarkariformat-schema-software", {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "SarkariFormat",
-    alternateName: title.split(" | ")[0],
-    applicationCategory: "UtilitiesApplication",
-    operatingSystem: "Any",
-    image: canonicalImageUrl,
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "INR",
-    },
-    description,
-    url: CANONICAL_ORIGIN,
-    mainEntityOfPage: canonicalUrl,
-  });
+  upsertJsonLd(
+    "software-schema",
+    buildSoftwareApplicationSchema({
+      name: title.split(" | ")[0],
+      url: canonicalUrl,
+      description,
+    })
+  );
 
   if (faqs.length > 0) {
     upsertJsonLd("sarkariformat-schema-faq", {
@@ -223,9 +224,8 @@ export function applyLandingPageSeo({
   const cleanSlug = String(slug || "").trim().replace(/^\/+|\/+$/g, "");
   const canonicalUrl = cleanSlug
     ? `${CANONICAL_ORIGIN}/${cleanSlug}`
-    : `${CANONICAL_ORIGIN}/`;
+    : CANONICAL_ORIGIN;
   const imageUrl = resolveImageUrl(imagePath);
-  const canonicalImageUrl = resolveCanonicalImageUrl(imagePath);
   const resolvedAlt =
     imageAlt ||
     `${title.split(" | ")[0]} — Exact pixel, DPI, and KB specs on SarkariFormat`;
@@ -241,23 +241,14 @@ export function applyLandingPageSeo({
     imageAlt: resolvedAlt,
   });
 
-  upsertJsonLd("sarkariformat-schema-software", {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "SarkariFormat",
-    alternateName: title.split(" | ")[0],
-    applicationCategory: "UtilitiesApplication",
-    operatingSystem: "Any",
-    image: canonicalImageUrl,
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "INR",
-    },
-    description,
-    url: CANONICAL_ORIGIN,
-    mainEntityOfPage: canonicalUrl,
-  });
+  upsertJsonLd(
+    "software-schema",
+    buildSoftwareApplicationSchema({
+      name: title.split(" | ")[0],
+      url: canonicalUrl,
+      description,
+    })
+  );
 
   if (faqs.length > 0) {
     upsertJsonLd("sarkariformat-schema-faq", {

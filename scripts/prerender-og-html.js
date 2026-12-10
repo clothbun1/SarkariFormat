@@ -3,7 +3,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { EXAM_PRESETS, SEO_TOOL_LANDINGS } from "../src/data/examPresets.js";
 import { buildLandingSeoContent } from "../src/utils/examSeoContent.js";
-import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "../src/utils/seoHelper.js";
+import {
+  buildSoftwareApplicationSchema,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_WIDTH,
+} from "../src/utils/seoHelper.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -37,30 +41,18 @@ function serializeJsonLd(payload) {
 
 function buildRouteHeadBlock(seo) {
   const cleanSlug = String(seo.slug || "").trim().replace(/^\/+|\/+$/g, "");
-  const pageUrl = cleanSlug ? `${SITE_URL}/${cleanSlug}` : `${SITE_URL}/`;
+  const pageUrl = cleanSlug ? `${SITE_URL}/${cleanSlug}` : SITE_URL;
   const imagePath = seo.ogImagePath.startsWith("/")
     ? seo.ogImagePath
     : `/${seo.ogImagePath}`;
   const imageUrl = `${SITE_URL}${imagePath}`;
   const appName = seo.metaTitle.split(" | ")[0];
 
-  const softwareSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "SarkariFormat",
-    alternateName: appName,
-    applicationCategory: "UtilitiesApplication",
-    operatingSystem: "Any",
-    image: imageUrl,
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "INR",
-    },
+  const softwareSchema = buildSoftwareApplicationSchema({
+    name: appName,
+    url: pageUrl,
     description: seo.metaDescription,
-    url: SITE_URL,
-    mainEntityOfPage: pageUrl,
-  };
+  });
 
   const faqSchema =
     seo.faqs?.length > 0
@@ -101,7 +93,7 @@ function buildRouteHeadBlock(seo) {
     `    <meta name="twitter:description" content="${escapeAttr(seo.metaDescription)}" />`,
     `    <meta name="twitter:image" content="${escapeAttr(imageUrl)}" />`,
     `    <meta name="twitter:image:alt" content="${escapeAttr(seo.ogImageAlt)}" />`,
-    `    <script id="sarkariformat-schema-software" type="application/ld+json">${serializeJsonLd(softwareSchema)}</script>`,
+    `    <script type="application/ld+json" id="software-schema">${serializeJsonLd(softwareSchema)}</script>`,
   ];
 
   if (faqSchema) {
@@ -125,10 +117,10 @@ function prerenderOgHtml() {
   }
 
   const headTagBlockPattern =
-    /<title>[\s\S]*?<meta\s+name="twitter:image:alt"[\s\S]*?\/>/i;
+    /<title>[\s\S]*?<script[^>]*id="software-schema"[^>]*>[\s\S]*?<\/script>/i;
   if (!headTagBlockPattern.test(baseHtml)) {
     throw new Error(
-      "Could not locate base <title> ... twitter:image:alt block in dist/index.html"
+      "Could not locate base <title> ... #software-schema block in dist/index.html"
     );
   }
 

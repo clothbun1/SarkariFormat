@@ -73,7 +73,6 @@ function buildRouteHeadBlock(seo) {
   const lines = [
     `<title>${escapeHtmlText(seo.metaTitle)}</title>`,
     `    <meta name="description" content="${escapeAttr(seo.metaDescription)}" />`,
-    `    <meta name="theme-color" content="#1e3a8a" />`,
     `    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />`,
     `    <link rel="canonical" href="${escapeAttr(pageUrl)}" />`,
     `    <meta property="og:type" content="website" />`,

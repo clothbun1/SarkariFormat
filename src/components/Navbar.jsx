@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
   LayoutGrid,
@@ -7,6 +8,7 @@ import {
   SlidersHorizontal,
   Sparkles,
   Languages,
+  Download,
 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
@@ -55,10 +57,57 @@ export const NAV_TABS = [
   },
 ];
 
+function InstallAppButton({ onClick, compact = false }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label="Install SarkariFormat offline app"
+      className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 font-semibold text-emerald-700 transition-colors hover:bg-emerald-100 ${
+        compact ? "px-2.5 py-1.5 text-xs" : "px-3 py-2 text-xs"
+      }`}
+    >
+      <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <span className="whitespace-nowrap">Install App</span>
+    </button>
+  );
+}
+
 export default function Navbar() {
   const { pathname } = useLocation();
   const { lang, toggleLang, t } = useLanguage();
   const isCustomActive = pathname === "/custom-resizer";
+  const [deferredPrompt, setDeferredPrompt] = useState(null);
+
+  useEffect(() => {
+    const handleBeforeInstallPrompt = (e) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+    };
+    const handleAppInstalled = () => {
+      setDeferredPrompt(null);
+    };
+
+    window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+    window.addEventListener("appinstalled", handleAppInstalled);
+    return () => {
+      window.removeEventListener(
+        "beforeinstallprompt",
+        handleBeforeInstallPrompt
+      );
+      window.removeEventListener("appinstalled", handleAppInstalled);
+    };
+  }, []);
+
+  const handleInstallClick = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    try {
+      await deferredPrompt.userChoice;
+    } finally {
+      setDeferredPrompt(null);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 shadow-xs backdrop-blur-md print:hidden">
@@ -80,6 +129,9 @@ export default function Navbar() {
           </Link>
 
           <div className="flex items-center gap-1.5 lg:hidden">
+            {deferredPrompt && (
+              <InstallAppButton onClick={handleInstallClick} compact />
+            )}
             <button
               type="button"
               onClick={toggleLang}
@@ -142,6 +194,9 @@ export default function Navbar() {
           </nav>
 
           <div className="hidden shrink-0 items-center gap-2 lg:flex">
+            {deferredPrompt && (
+              <InstallAppButton onClick={handleInstallClick} />
+            )}
             <NavLink
               to="/custom-resizer"
               aria-current={isCustomActive ? "page" : undefined}

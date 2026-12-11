@@ -110,9 +110,20 @@ export default function ExamWorkspace({
   activePresetId = null,
   initialMode = "preset", // "preset" | "pdf" | "bpsc-kit"
   inPlace = false,
+  showChangeExam = false,
+  onChangeExam = null,
   onOpenHindiHelper,
 }) {
   const presets = useMemo(() => getExamGroupPresets(exam), [exam]);
+  const livePhotoPreset = useMemo(
+    () => presets.find((p) => p.livePhotoOnly) || null,
+    [presets]
+  );
+  const isLivePhotoExam = Boolean(livePhotoPreset);
+  const visiblePresets = useMemo(
+    () => presets.filter((p) => !p.livePhotoOnly),
+    [presets]
+  );
   const pdfConfig = useMemo(
     () => getExamPdfConfig(exam, category),
     [exam, category]
@@ -123,15 +134,18 @@ export default function ExamWorkspace({
     [exam, category]
   );
   const portalNotice = useMemo(
-    () => presets.find((p) => p.portalNotice)?.portalNotice || getPortalNotice(exam),
+    () =>
+      presets.find((p) => !p.livePhotoOnly && p.portalNotice)?.portalNotice ||
+      getPortalNotice(exam),
     [presets, exam]
   );
   const verifiedYear = presets[0]?.verifiedYear || "2026/2027";
 
   const [mode, setMode] = useState(initialMode);
-  const [localPresetId, setLocalPresetId] = useState(
-    activePresetId || presets[0]?.id || null
-  );
+  const [localPresetId, setLocalPresetId] = useState(() => {
+    const valid = visiblePresets.find((p) => p.id === activePresetId);
+    return valid?.id || visiblePresets[0]?.id || null;
+  });
   const [formattedDocs, setFormattedDocs] = useState({});
   const [isZipping, setIsZipping] = useState(false);
 
@@ -145,19 +159,22 @@ export default function ExamWorkspace({
   }, [initialMode, exam, activePresetId]);
 
   useEffect(() => {
-    if (activePresetId) {
-      setLocalPresetId(activePresetId);
-    } else if (presets[0]?.id) {
-      setLocalPresetId(presets[0].id);
+    const valid = visiblePresets.find((p) => p.id === activePresetId);
+    if (valid) {
+      setLocalPresetId(valid.id);
+    } else if (visiblePresets[0]?.id) {
+      setLocalPresetId(visiblePresets[0].id);
     }
-  }, [activePresetId, presets]);
+  }, [activePresetId, visiblePresets]);
 
   const currentPreset = useMemo(() => {
     const targetId = inPlace ? localPresetId : activePresetId || localPresetId;
     return (
-      presets.find((p) => p.id === targetId) || presets[0] || null
+      visiblePresets.find((p) => p.id === targetId) ||
+      visiblePresets[0] ||
+      null
     );
-  }, [inPlace, localPresetId, activePresetId, presets]);
+  }, [inPlace, localPresetId, activePresetId, visiblePresets]);
 
   const handleSelectPresetTab = (preset) => {
     setLocalPresetId(preset.id);
@@ -173,7 +190,7 @@ export default function ExamWorkspace({
   }, []);
 
   const expectedItems = useMemo(() => {
-    const items = presets.map((p) => ({
+    const items = visiblePresets.map((p) => ({
       key: p.id,
       label: p.docType,
       spec: `${p.widthPx}×${p.heightPx} px`,
@@ -186,7 +203,7 @@ export default function ExamWorkspace({
       ready: formattedDocs.pdf || null,
     });
     return items;
-  }, [presets, pdfConfig, formattedDocs]);
+  }, [visiblePresets, pdfConfig, formattedDocs]);
 
   const readyDocs = useMemo(
     () => Object.values(formattedDocs).filter((d) => Boolean(d?.blob)),
@@ -275,15 +292,15 @@ export default function ExamWorkspace({
                 <span>Verified {verifiedYear}</span>
               </span>
               {mode === "preset" && currentPreset && (
-                <span className="font-mono text-[11px] font-semibold text-slate-600">
-                  {currentPreset.widthPx}×{currentPreset.heightPx} px •{" "}
+                <span className="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50/70 px-3 py-0.5 font-mono text-[11px] font-bold text-indigo-900">
+                  {currentPreset.widthPx} × {currentPreset.heightPx} px •{" "}
                   {currentPreset.dpi} DPI • {currentPreset.minKB}–
-                  {currentPreset.maxKB} KB
+                  {currentPreset.maxKB} KB • JPG
                 </span>
               )}
               {mode === "pdf" && (
-                <span className="font-mono text-[11px] font-semibold text-emerald-700">
-                  {pdfConfig.badge}
+                <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 font-mono text-[11px] font-bold text-emerald-800">
+                  {pdfConfig.badge} • PDF
                 </span>
               )}
             </div>
@@ -300,25 +317,62 @@ export default function ExamWorkspace({
             </p>
           </div>
 
-          <span className="inline-flex w-fit items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700">
-            <Lock className="h-3 w-3" aria-hidden="true" />
-            <span>100% Client-Side</span>
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            {showChangeExam &&
+              (onChangeExam ? (
+                <button
+                  type="button"
+                  onClick={onChangeExam}
+                  className="inline-flex w-fit items-center gap-1 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+                >
+                  <span>← Change Exam</span>
+                </button>
+              ) : (
+                <Link
+                  to="/"
+                  className="inline-flex w-fit items-center gap-1 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+                >
+                  <span>← Change Exam</span>
+                </Link>
+              ))}
+            <span className="inline-flex w-fit items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700">
+              <Lock className="h-3 w-3" aria-hidden="true" />
+              <span>100% Client-Side</span>
+            </span>
+          </div>
         </div>
 
-        {/* Contextual Portal Guideline Callout (SSC, DSSSB, BPSC, etc.) */}
-        {portalNotice && (
+        {/* Live Webcam Photo Required Banner (removes uploadable Photograph section) */}
+        {isLivePhotoExam ? (
           <div
-            role="note"
-            aria-label={`${exam} portal notification guideline`}
-            className="mt-3.5 flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/85 px-3.5 py-2.5 text-xs text-amber-950"
+            role="alert"
+            aria-label={`${exam} live webcam photo requirement`}
+            className="mt-3.5 flex items-start gap-3 rounded-2xl border-2 border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-950 shadow-2xs sm:text-sm"
           >
             <AlertTriangle
-              className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+              className="mt-0.5 h-5 w-5 shrink-0 text-amber-700"
               aria-hidden="true"
             />
-            <p className="leading-relaxed font-medium">{portalNotice}</p>
+            <div className="space-y-0.5">
+              <p className="font-bold text-amber-950">
+                ⚠️ Live Webcam Photo Required: This portal captures your photo live during registration. Do not upload a photo file—proceed directly to your Signature or Document requirements below.
+              </p>
+            </div>
           </div>
+        ) : (
+          portalNotice && (
+            <div
+              role="note"
+              aria-label={`${exam} portal notification guideline`}
+              className="mt-3.5 flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/85 px-3.5 py-2.5 text-xs text-amber-950"
+            >
+              <AlertTriangle
+                className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+                aria-hidden="true"
+              />
+              <p className="leading-relaxed font-medium">{portalNotice}</p>
+            </div>
+          )
         )}
 
         {/* Sub-Tabs */}
@@ -344,7 +398,7 @@ export default function ExamWorkspace({
             </button>
           )}
 
-          {presets.map((preset) => {
+          {visiblePresets.map((preset) => {
             const meta = getTabMeta(preset.docType);
             const Icon = meta.icon;
             const active =
@@ -537,6 +591,7 @@ export default function ExamWorkspace({
           <Suspense fallback={<WorkspaceToolFallback label="Loading PDF compressor..." />}>
             <CompressPdfTool
               initialPresetId={pdfConfig.pdfPresetId}
+              lockedPreset={pdfConfig}
               onProcessedOutput={handleTrackOutput}
             />
           </Suspense>

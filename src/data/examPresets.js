@@ -30,8 +30,9 @@ const RAW_EXAM_PRESETS = [
     minKB: 20,
     maxKB: 50,
     targetKB: 35,
+    livePhotoOnly: true,
     livePhotoWarning:
-      "Note: SSC captures photos live on ssc.gov.in — you only need to resize your signature here! (Legacy/Scribe OTR: 3.5x4.5cm, 20-50KB)",
+      "Live Webcam Photo Required: This portal captures your photo live during registration. Do not upload a photo file—proceed directly to your Signature or Document requirements below.",
     autoFilename: "ssc-photo.jpg",
     autoEnableNameDate: false,
     specialFeature: null,
@@ -297,8 +298,9 @@ const RAW_EXAM_PRESETS = [
     minKB: 10,
     maxKB: 50,
     targetKB: 30,
+    livePhotoOnly: true,
     livePhotoWarning:
-      "Note: BPSC captures photos live via webcam on bpsconline.bihar.gov.in — use the BPSC Kit tab for your English/Hindi signatures and 100KB PDFs!",
+      "Live Webcam Photo Required: BPSC captures your photo live via webcam on bpsconline.bihar.gov.in. Do not upload a photo file—proceed directly to your English/Hindi Signatures or 100 KB PDF requirements below.",
     autoFilename: "bpsc-photo.jpg",
     autoEnableNameDate: false,
     specialFeature: null,
@@ -435,7 +437,7 @@ const RAW_EXAM_PRESETS = [
   {
     id: "dsssb-postcard-photo",
     category: "State PCS",
-    exam: "DSSSB (Delhi)",
+    exam: "DSSSB",
     docType: "Postcard Photograph (5×7 in)",
     widthPx: 480,
     heightPx: 672,
@@ -452,7 +454,7 @@ const RAW_EXAM_PRESETS = [
   {
     id: "dsssb-signature",
     category: "State PCS",
-    exam: "DSSSB (Delhi)",
+    exam: "DSSSB",
     docType: "Signature",
     widthPx: 140,
     heightPx: 110,
@@ -469,7 +471,7 @@ const RAW_EXAM_PRESETS = [
   {
     id: "dsssb-left-thumb",
     category: "State PCS",
-    exam: "DSSSB (Delhi)",
+    exam: "DSSSB",
     docType: "Left Thumb Impression",
     widthPx: 110,
     heightPx: 140,
@@ -486,7 +488,7 @@ const RAW_EXAM_PRESETS = [
   {
     id: "dsssb-right-thumb",
     category: "State PCS",
-    exam: "DSSSB (Delhi)",
+    exam: "DSSSB",
     docType: "Right Thumb Impression",
     widthPx: 110,
     heightPx: 140,
@@ -1691,20 +1693,48 @@ export function getExamGroupPresets(exam) {
 }
 
 export function getExamPdfConfig(exam = "", category = "") {
+  const shortExam = exam.split("(")[0].trim() || "Exam";
   if (exam.startsWith("BPSC")) {
     return {
       pdfPresetId: "bpsc-100",
+      label: "BPSC CCE Certificates",
+      bannerLabel: "BPSC PDF Limit: Under 100 KB",
       tabLabel: "PDF Document (<100 KB)",
-      badge: "Max 100 KB • A4",
+      badge: "Max 100 KB • A4 • Grayscale",
+      maxKB: 100,
+      minKB: 0,
+      targetKB: 90,
+      defaultGrayscale: true,
       description:
         "Compress BPSC marksheets, domicile, and caste certificates strictly under 100 KB in A4 grayscale PDF.",
+    };
+  }
+  if (exam.startsWith("DSSSB")) {
+    return {
+      pdfPresetId: "dsssb-2mb",
+      label: "DSSSB Certificate PDF",
+      bannerLabel: "DSSSB Certificate PDF: Under 2 MB",
+      tabLabel: "PDF Document (<2 MB)",
+      badge: "Max 2 MB (2048 KB) • A4",
+      maxKB: 2048,
+      minKB: 0,
+      targetKB: 1200,
+      defaultGrayscale: false,
+      description:
+        "Compress DSSSB qualifying marksheets, caste/EWS certificates, and experience proofs cleanly under 2 MB A4 PDF.",
     };
   }
   if (exam.startsWith("RRB")) {
     return {
       pdfPresetId: "rrb-400",
+      label: "RRB SC/ST Pass & Certificate PDF",
+      bannerLabel: "RRB PDF Limit: Under 400 KB",
       tabLabel: "PDF Document (<400 KB)",
       badge: "Max 400 KB • A4",
+      maxKB: 400,
+      minKB: 0,
+      targetKB: 350,
+      defaultGrayscale: false,
       description:
         "Compress RRB SC/ST travel pass and qualifying certificates under 400 KB A4 PDF.",
     };
@@ -1720,18 +1750,30 @@ export function getExamPdfConfig(exam = "", category = "") {
   ) {
     return {
       pdfPresetId: "nta-upsc-300",
+      label: `${shortExam} Certificate PDF`,
+      bannerLabel: `${shortExam} PDF Limit: 50–300 KB`,
       tabLabel: "PDF Document (50–300 KB)",
       badge: "50–300 KB • A4",
+      maxKB: 300,
+      minKB: 50,
+      targetKB: 220,
+      defaultGrayscale: false,
       description:
         "Compress UPSC/NTA category, PwBD, and marksheet PDFs cleanly between 50–300 KB.",
     };
   }
   return {
     pdfPresetId: "general-200",
+    label: `${shortExam} Supporting PDF`,
+    bannerLabel: `${shortExam} PDF Limit: Under 200 KB`,
     tabLabel: "PDF Document (<200 KB)",
     badge: "Max 200 KB • A4",
+    maxKB: 200,
+    minKB: 0,
+    targetKB: 180,
+    defaultGrayscale: false,
     description:
-      "Compress supporting certificates and marksheets under 200 KB (or customize target KB) for portal upload.",
+      "Compress supporting certificates and marksheets cleanly under 200 KB A4 PDF for official portal upload.",
   };
 }
 

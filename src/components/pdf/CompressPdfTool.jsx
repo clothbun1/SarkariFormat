@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Sparkles } from "lucide-react";
+import { Lock, Sparkles } from "lucide-react";
 import { compressPdfFile } from "../../utils/pdfTools";
 import { ExamPresetStrip, PdfProgressBar } from "./PdfUiShared";
 import { FormAcceptanceCard, SmallpdfDropzone } from "../SmallpdfDropzone";
@@ -66,23 +66,33 @@ const COMPRESS_PRESETS = [
 
 export default function CompressPdfTool({
   initialPresetId = "bpsc-100",
+  lockedPreset = null,
   onProcessedOutput = null,
 }) {
   const inputRef = useRef(null);
   const prevUrlRef = useRef(null);
 
-  const [selectedPresetId, setSelectedPresetId] = useState(initialPresetId);
+  const [selectedPresetId, setSelectedPresetId] = useState(
+    lockedPreset?.pdfPresetId || initialPresetId
+  );
   const [customKB, setCustomKB] = useState(150);
   const [grayscaleEnhance, setGrayscaleEnhance] = useState(
-    initialPresetId === "bpsc-100"
+    lockedPreset
+      ? Boolean(lockedPreset.defaultGrayscale)
+      : initialPresetId === "bpsc-100"
   );
 
   useEffect(() => {
+    if (lockedPreset) {
+      setSelectedPresetId(lockedPreset.pdfPresetId || initialPresetId);
+      setGrayscaleEnhance(Boolean(lockedPreset.defaultGrayscale));
+      return;
+    }
     if (initialPresetId) {
       setSelectedPresetId(initialPresetId);
       setGrayscaleEnhance(initialPresetId === "bpsc-100");
     }
-  }, [initialPresetId]);
+  }, [lockedPreset, initialPresetId]);
   const [selectedFile, setSelectedFile] = useState(null);
   const [isBusy, setIsBusy] = useState(false);
   const [progress, setProgress] = useState(null);
@@ -95,12 +105,24 @@ export default function CompressPdfTool({
     };
   }, []);
 
-  const activePreset =
-    COMPRESS_PRESETS.find((p) => p.id === selectedPresetId) ||
-    COMPRESS_PRESETS[0];
+  const activePreset = lockedPreset
+    ? {
+        id: lockedPreset.pdfPresetId || "locked",
+        label: lockedPreset.label,
+        specSummary: lockedPreset.badge,
+        maxKB: lockedPreset.maxKB,
+        minKB: lockedPreset.minKB || 0,
+        targetKB:
+          lockedPreset.targetKB || Math.round((lockedPreset.maxKB || 200) * 0.85),
+        defaultGrayscale: Boolean(lockedPreset.defaultGrayscale),
+      }
+    : COMPRESS_PRESETS.find((p) => p.id === selectedPresetId) ||
+      COMPRESS_PRESETS[0];
 
   const effectiveMaxKB =
-    selectedPresetId === "custom" ? Math.max(15, customKB) : activePreset.maxKB;
+    !lockedPreset && selectedPresetId === "custom"
+      ? Math.max(15, customKB)
+      : activePreset.maxKB;
 
   const handleSelectPreset = (preset) => {
     setSelectedPresetId(preset.id);
@@ -122,7 +144,7 @@ export default function CompressPdfTool({
         maxKB: effectiveMaxKB,
         minKB: activePreset.minKB || 0,
         targetKB:
-          selectedPresetId === "custom"
+          !lockedPreset && selectedPresetId === "custom"
             ? Math.round(effectiveMaxKB * 0.88)
             : activePreset.targetKB,
         grayscaleEnhance,
@@ -173,17 +195,31 @@ export default function CompressPdfTool({
   const limitText =
     activePreset.minKB > 0
       ? `Allowed: ${activePreset.minKB}–${effectiveMaxKB} KB`
-      : `Max ${effectiveMaxKB} KB`;
+      : effectiveMaxKB >= 1024 && effectiveMaxKB % 1024 === 0
+        ? `Under ${effectiveMaxKB / 1024} MB (${effectiveMaxKB} KB)`
+        : `Under ${effectiveMaxKB} KB`;
 
   return (
     <div className="space-y-4">
-      <ExamPresetStrip
-        presets={COMPRESS_PRESETS}
-        selectedId={selectedPresetId}
-        onSelect={handleSelectPreset}
-        customKB={customKB}
-        onCustomKBChange={setCustomKB}
-      />
+      {lockedPreset ? (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3">
+          <div className="flex items-center gap-2 text-xs font-bold text-emerald-900">
+            <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
+            <span>{lockedPreset.bannerLabel || lockedPreset.label}</span>
+          </div>
+          <span className="rounded-full border border-emerald-200 bg-white px-3 py-1 font-mono text-[11px] font-bold text-emerald-800">
+            {lockedPreset.badge} • PDF
+          </span>
+        </div>
+      ) : (
+        <ExamPresetStrip
+          presets={COMPRESS_PRESETS}
+          selectedId={selectedPresetId}
+          onSelect={handleSelectPreset}
+          customKB={customKB}
+          onCustomKBChange={setCustomKB}
+        />
+      )}
 
       {/* Grayscale Document Enhance Toggle */}
       <div className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-3.5 sm:flex-row sm:items-center sm:justify-between">

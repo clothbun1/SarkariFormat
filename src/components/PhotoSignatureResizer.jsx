@@ -79,6 +79,7 @@ export default function PhotoSignatureResizer({
   customConfig = null,
   onCustomConfigChange = null,
   onProcessedOutput = null,
+  onChangeExam = null,
 }) {
   const fileInputRef = useRef(null);
   const cropContainerRef = useRef(null);
@@ -131,7 +132,7 @@ export default function PhotoSignatureResizer({
     });
   };
 
-  const [cleanBgEnabled, setCleanBgEnabled] = useState(isCleanableDocument);
+  const [cleanBgEnabled, setCleanBgEnabled] = useState(false);
   const [cleanerMode, setCleanerMode] = useState(
     isThumbOrFinger ? "thumb" : "signature"
   );
@@ -178,7 +179,7 @@ export default function PhotoSignatureResizer({
     if (activeSpec.specialFeature === "upsc-triple-sign") {
       setTripleSignMode("stack");
     }
-    setCleanBgEnabled(cleanable);
+    setCleanBgEnabled(false);
     setCleanerMode(
       doc.includes("thumb") || doc.includes("finger") ? "thumb" : "signature"
     );
@@ -486,19 +487,16 @@ export default function PhotoSignatureResizer({
               )}
               <span>{t.cropFormatHeading}</span>
             </h2>
-            <p className="text-xs text-slate-600 sm:text-sm">
-              {t.target}:{" "}
-              <span className="font-semibold text-indigo-600">
+            <div className="mt-1.5 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-indigo-700">
                 {activeSpec.exam} — {activeSpec.docType}
-              </span>{" "}
-              ({activeSpec.widthPx}×{activeSpec.heightPx} px •{" "}
-              <span className="font-medium text-slate-700">
-                Aspect {formatAspectLabel(activeSpec.widthPx, activeSpec.heightPx)}
-              </span>{" "}
-              • {activeSpec.dpi} DPI • {activeSpec.minKB}–{activeSpec.maxKB} KB)
-            </p>
+              </span>
+              <span className="inline-flex items-center rounded-full border border-indigo-200/80 bg-indigo-50/70 px-3 py-0.5 font-mono text-[11px] font-bold text-indigo-900">
+                {activeSpec.widthPx} × {activeSpec.heightPx} px • {activeSpec.dpi} DPI • {activeSpec.minKB}–{activeSpec.maxKB} KB • JPG
+              </span>
+            </div>
             {hasStrictMinFloor && (
-              <p className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
+              <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
                 <span>
                   Strict Minimum Floor Enforced: Output never compresses below{" "}
                   {activeSpec.minKB} KB
@@ -508,6 +506,15 @@ export default function PhotoSignatureResizer({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {onChangeExam && (
+              <button
+                type="button"
+                onClick={onChangeExam}
+                className="inline-flex w-fit items-center gap-1 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+              >
+                <span>← Change Exam</span>
+              </button>
+            )}
             {(isPhotoPreset || isChalkSlatePreset || isCustomSpec) &&
               !isTripleStack && (
                 <button
@@ -540,17 +547,9 @@ export default function PhotoSignatureResizer({
               <span className="text-xs font-bold tracking-wide text-slate-700 uppercase">
                 Custom Dimensions, KB Bounds &amp; Output Filename
               </span>
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono font-bold text-slate-800">
-                  {activeSpec.widthPx}×{activeSpec.heightPx} px
-                </span>
-                <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono font-semibold text-slate-700">
-                  {activeSpec.dpi} DPI
-                </span>
-                <span className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono font-bold text-emerald-700">
-                  {activeSpec.minKB}–{activeSpec.maxKB} KB (~{activeSpec.targetKB})
-                </span>
-              </div>
+              <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-bold text-emerald-800">
+                {activeSpec.widthPx} × {activeSpec.heightPx} px • {activeSpec.dpi} DPI • {activeSpec.minKB}–{activeSpec.maxKB} KB • JPG
+              </span>
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">

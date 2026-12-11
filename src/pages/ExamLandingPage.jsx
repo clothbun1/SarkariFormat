@@ -152,10 +152,9 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
             </div>
             <Link
               to="/"
-              className="inline-flex w-fit shrink-0 items-center gap-1 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              className="inline-flex w-fit shrink-0 items-center gap-1 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
             >
-              <span>All Exams</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>← Change Exam</span>
             </Link>
           </div>
         </div>

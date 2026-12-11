@@ -282,9 +282,9 @@ function ResizerRouteView({
               </div>
               <Link
                 to="/"
-                className="inline-flex items-center gap-1 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                className="inline-flex items-center gap-1 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
               >
-                <span>Browse All Exam Presets →</span>
+                <span>← Change Exam</span>
               </Link>
             </div>
           </div>
@@ -311,20 +311,24 @@ function ResizerRouteView({
 
   return (
     <>
-      {/* Section 1 (Top): Hero Banner & Global Search */}
-      <HeroSection
-        searchQuery={heroSearchQuery}
-        onSearchChange={setHeroSearchQuery}
-      />
+      {!activeSpec && (
+        <>
+          {/* Section 1 (Top): Hero Banner & Global Search */}
+          <HeroSection
+            searchQuery={heroSearchQuery}
+            onSearchChange={setHeroSearchQuery}
+          />
 
-      {/* Section 2 (Middle): Exam Directory / Bento Grid */}
-      <ExamSelector
-        selectedPreset={activeSpec ? { id: activeSpec.id } : null}
-        searchQuery={heroSearchQuery}
-        onSearchQueryChange={setHeroSearchQuery}
-      />
+          {/* Section 2 (Middle): Exam Directory / Bento Grid */}
+          <ExamSelector
+            selectedPreset={null}
+            searchQuery={heroSearchQuery}
+            onSearchQueryChange={setHeroSearchQuery}
+          />
+        </>
+      )}
 
-      {/* Section 3 (Bottom / Dynamic): Tool Workspace or Neutral Prompt */}
+      {/* Section 3 (Bottom / Dynamic): Focused Workspace or Neutral Prompt */}
       <div ref={workspaceRef} className="scroll-mt-24">
         {activeSpec ? (
           <PhotoSignatureResizer
@@ -332,6 +336,7 @@ function ResizerRouteView({
             onOpenHindiHelper={onOpenHindiHelper}
             customConfig={customConfig}
             onCustomConfigChange={onCustomConfigChange}
+            onChangeExam={() => setSelectedPreset(null)}
           />
         ) : (
           <section
@@ -398,21 +403,31 @@ function BpscRouteView({ onOpenHindiHelper }) {
     <>
       <div className="space-y-4">
         <div className="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs sm:p-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-block rounded-full bg-rose-50 px-3 py-0.5 text-[11px] font-bold text-rose-700 ring-1 ring-rose-200">
-              State PCS • Official BPSC Workspace
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-              <span>Verified 2026/2027 Rules</span>
-            </span>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-block rounded-full bg-rose-50 px-3 py-0.5 text-[11px] font-bold text-rose-700 ring-1 ring-rose-200">
+                  State PCS • Official BPSC Workspace
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                  <span>Verified 2026/2027 Rules</span>
+                </span>
+              </div>
+              <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+                BPSC Photo, Dual Signature &amp; 100 KB PDF Suite
+              </h1>
+              <p className="mt-1 text-xs text-slate-600 sm:text-sm">
+                Format your BPSC English &amp; Hindi Signatures and under-100 KB certificate PDFs cleanly inside one browser workspace.
+              </p>
+            </div>
+            <Link
+              to="/"
+              className="inline-flex w-fit shrink-0 items-center gap-1 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+            >
+              <span>← Change Exam</span>
+            </Link>
           </div>
-          <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
-            BPSC Photo, Dual Signature &amp; 100 KB PDF Suite
-          </h1>
-          <p className="mt-1 text-xs text-slate-500 sm:text-sm">
-            Format your BPSC Photograph, English &amp; Hindi Signatures, and under-100 KB certificate PDFs cleanly inside one browser workspace.
-          </p>
         </div>
 
         <ExamWorkspace

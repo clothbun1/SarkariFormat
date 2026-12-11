@@ -226,7 +226,8 @@ export function buildAllExamChecklists() {
 
   return grouped.map((group) => {
     const uploadItems = group.presets.map((preset) => {
-      const isLiveOnly = LIVE_ONLY_PHOTO_IDS.has(preset.id);
+      const isLiveOnly =
+        Boolean(preset.livePhotoOnly) || LIVE_ONLY_PHOTO_IDS.has(preset.id);
 
       if (isLiveOnly) {
         return {

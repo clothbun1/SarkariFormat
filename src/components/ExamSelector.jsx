@@ -22,6 +22,21 @@ import {
   matchesCategoryFilter,
 } from "../data/examPresets";
 
+const FEATURED_POPULAR_PRESET_IDS = [
+  "ssc-signature",
+  "upsc-photo",
+  "upsc-triple-sign",
+  "ibps-sbi-photo",
+  "ibps-sbi-signature",
+  "rrb-photo",
+  "rrb-signature",
+  "bpsc-eng-sign",
+  "dsssb-postcard-photo",
+  "neet-ug-passport-photo",
+  "jee-main-photo",
+  "up-police-photo",
+];
+
 const FEATURED_PDF_BENTO_CARDS = [
   {
     slug: "bpsc-100kb-pdf-compressor",
@@ -105,6 +120,7 @@ export default function ExamSelector({
   const { categorySlug } = useParams();
   const activeCategoryFilter = categorySlugToId(categorySlug) || "ALL";
   const [internalSearchQuery, setInternalSearchQuery] = useState("");
+  const [showAllTools, setShowAllTools] = useState(false);
   const searchQuery =
     controlledSearchQuery !== undefined
       ? controlledSearchQuery
@@ -124,6 +140,28 @@ export default function ExamSelector({
       return haystack.includes(normalizedQuery);
     });
   }, [activeCategoryFilter, normalizedQuery]);
+
+  const isDefaultUnfiltered =
+    activeCategoryFilter === "ALL" && !normalizedQuery;
+  const visiblePresets = useMemo(() => {
+    if (!isDefaultUnfiltered || showAllTools) {
+      return filteredPresets;
+    }
+    const byId = new Map(filteredPresets.map((p) => [p.id, p]));
+    const picked = FEATURED_POPULAR_PRESET_IDS.map((id) => byId.get(id)).filter(
+      Boolean
+    );
+    if (picked.length < 12) {
+      const pickedSet = new Set(picked.map((p) => p.id));
+      for (const preset of filteredPresets) {
+        if (!pickedSet.has(preset.id) && !preset.livePhotoOnly) {
+          picked.push(preset);
+          if (picked.length >= 12) break;
+        }
+      }
+    }
+    return picked;
+  }, [filteredPresets, isDefaultUnfiltered, showAllTools]);
 
   const selectedPresetId = selectedPreset?.id || null;
   const isCustom = selectedPresetId === CUSTOM_PRESET_ID;
@@ -386,9 +424,9 @@ export default function ExamSelector({
             </div>
           )}
 
-          {/* Main 80-Preset Responsive Bento Grid */}
+          {/* Curated 12 Popular Cards (or Full Bento Grid when expanded/filtered) */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filteredPresets.map((preset) => {
+            {visiblePresets.map((preset) => {
               const selected = !isCustom && selectedPresetId === preset.id;
               const theme = getPresetTheme(preset);
               const Icon = theme.icon;
@@ -460,55 +498,87 @@ export default function ExamSelector({
                         Name+Date
                       </span>
                     )}
-                    {preset.livePhotoWarning && (
+                    {preset.livePhotoOnly ? (
                       <span className="rounded-lg border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
-                        {preset.livePhotoWarning.toLowerCase().includes("live")
-                          ? "Live Photo"
-                          : "Portal Rule"}
+                        Live Webcam Only
                       </span>
+                    ) : (
+                      preset.livePhotoWarning && (
+                        <span className="rounded-lg border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+                          {preset.livePhotoWarning.toLowerCase().includes("live")
+                            ? "Live Photo"
+                            : "Portal Rule"}
+                        </span>
+                      )
                     )}
                   </div>
                 </Link>
               );
             })}
 
-            {/* Custom Size Bento Card */}
-            <Link
-              to="/custom-resizer"
-              aria-label="Open Custom Size Resizer tool"
-              className={`group flex flex-col justify-between rounded-2xl border border-dashed bg-slate-50/70 p-5 transition-all duration-200 hover:-translate-y-1 hover:bg-white hover:shadow-xl ${
-                isCustom
-                  ? "border-indigo-500 ring-2 ring-indigo-500/20"
-                  : "border-slate-300"
-              }`}
-            >
-              <div>
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-800 text-white shadow-md">
-                    <SlidersHorizontal className="h-5 w-5" aria-hidden="true" />
+            {/* Custom Size Bento Card (shown in expanded/filtered views) */}
+            {(!isDefaultUnfiltered || showAllTools) && (
+              <Link
+                to="/custom-resizer"
+                aria-label="Open Custom Size Resizer tool"
+                className={`group flex flex-col justify-between rounded-2xl border border-dashed bg-slate-50/70 p-5 transition-all duration-200 hover:-translate-y-1 hover:bg-white hover:shadow-xl ${
+                  isCustom
+                    ? "border-indigo-500 ring-2 ring-indigo-500/20"
+                    : "border-slate-300"
+                }`}
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-800 text-white shadow-md">
+                      <SlidersHorizontal className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <ArrowRight
+                      className="h-4 w-4 text-slate-600 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-slate-900"
+                      aria-hidden="true"
+                    />
                   </div>
-                  <ArrowRight
-                    className="h-4 w-4 text-slate-600 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-slate-900"
-                    aria-hidden="true"
-                  />
+                  <h3 className="mt-4 font-display text-sm font-bold text-slate-900">
+                    Custom Size Resizer
+                  </h3>
+                  <p className="mt-1 text-xs text-slate-600">
+                    Enter custom px / cm / mm dimensions, DPI &amp; min/max KB.
+                  </p>
                 </div>
-                <h3 className="mt-4 font-display text-sm font-bold text-slate-900">
-                  Custom Size Resizer
-                </h3>
-                <p className="mt-1 text-xs text-slate-600">
-                  Enter custom px / cm / mm dimensions, DPI &amp; min/max KB.
-                </p>
-              </div>
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                <span className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700">
-                  Any Unit
-                </span>
-                <span className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700">
-                  Custom KB
-                </span>
-              </div>
-            </Link>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  <span className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                    Any Unit
+                  </span>
+                  <span className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                    Custom KB
+                  </span>
+                </div>
+              </Link>
+            )}
           </div>
+
+          {/* Curated Toggle Button on Unfiltered Homepage */}
+          {isDefaultUnfiltered && filteredPresets.length > 12 && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setShowAllTools((prev) => !prev)}
+                aria-expanded={showAllTools}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-2xl border border-indigo-200 bg-white px-6 py-3 text-sm font-bold text-indigo-700 shadow-xs transition-all hover:-translate-y-0.5 hover:border-indigo-400 hover:bg-indigo-50 hover:shadow-md"
+              >
+                <span>
+                  {showAllTools
+                    ? "Show Top 12 Popular Exam Tools"
+                    : `Show All ${filteredPresets.length} Exam Tools`}
+                </span>
+                <ArrowRight
+                  className={`h-4 w-4 transition-transform ${
+                    showAllTools ? "-rotate-90" : "rotate-90"
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+            </div>
+          )}
         </div>
       )}
     </section>

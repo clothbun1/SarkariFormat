@@ -23,18 +23,18 @@ import {
 } from "../data/examPresets";
 
 const FEATURED_POPULAR_PRESET_IDS = [
+  "bpsc-photo",
+  "bpsc-eng-sign",
+  "ssc-photo",
   "ssc-signature",
   "upsc-photo",
   "upsc-triple-sign",
-  "ibps-sbi-photo",
-  "ibps-sbi-signature",
-  "rrb-photo",
-  "rrb-signature",
-  "bpsc-eng-sign",
   "dsssb-postcard-photo",
-  "neet-ug-passport-photo",
-  "jee-main-photo",
-  "up-police-photo",
+  "dsssb-signature",
+  "ibps-sbi-declaration",
+  "ibps-sbi-left-thumb",
+  "neet-ug-postcard-photo",
+  "rrb-signature",
 ];
 
 const FEATURED_PDF_BENTO_CARDS = [
@@ -120,7 +120,7 @@ export default function ExamSelector({
   const { categorySlug } = useParams();
   const activeCategoryFilter = categorySlugToId(categorySlug) || "ALL";
   const [internalSearchQuery, setInternalSearchQuery] = useState("");
-  const [showAllTools, setShowAllTools] = useState(false);
+  const [showAllPresets, setShowAllPresets] = useState(false);
   const searchQuery =
     controlledSearchQuery !== undefined
       ? controlledSearchQuery
@@ -144,7 +144,7 @@ export default function ExamSelector({
   const isDefaultUnfiltered =
     activeCategoryFilter === "ALL" && !normalizedQuery;
   const visiblePresets = useMemo(() => {
-    if (!isDefaultUnfiltered || showAllTools) {
+    if (!isDefaultUnfiltered || showAllPresets) {
       return filteredPresets;
     }
     const byId = new Map(filteredPresets.map((p) => [p.id, p]));
@@ -154,14 +154,14 @@ export default function ExamSelector({
     if (picked.length < 12) {
       const pickedSet = new Set(picked.map((p) => p.id));
       for (const preset of filteredPresets) {
-        if (!pickedSet.has(preset.id) && !preset.livePhotoOnly) {
+        if (!pickedSet.has(preset.id)) {
           picked.push(preset);
           if (picked.length >= 12) break;
         }
       }
     }
     return picked;
-  }, [filteredPresets, isDefaultUnfiltered, showAllTools]);
+  }, [filteredPresets, isDefaultUnfiltered, showAllPresets]);
 
   const selectedPresetId = selectedPreset?.id || null;
   const isCustom = selectedPresetId === CUSTOM_PRESET_ID;
@@ -517,7 +517,7 @@ export default function ExamSelector({
             })}
 
             {/* Custom Size Bento Card (shown in expanded/filtered views) */}
-            {(!isDefaultUnfiltered || showAllTools) && (
+            {(!isDefaultUnfiltered || showAllPresets) && (
               <Link
                 to="/custom-resizer"
                 aria-label="Open Custom Size Resizer tool"
@@ -561,21 +561,15 @@ export default function ExamSelector({
             <div className="flex justify-center pt-2">
               <button
                 type="button"
-                onClick={() => setShowAllTools((prev) => !prev)}
-                aria-expanded={showAllTools}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-2xl border border-indigo-200 bg-white px-6 py-3 text-sm font-bold text-indigo-700 shadow-xs transition-all hover:-translate-y-0.5 hover:border-indigo-400 hover:bg-indigo-50 hover:shadow-md"
+                onClick={() => setShowAllPresets((prev) => !prev)}
+                aria-expanded={showAllPresets}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-slate-900 px-6 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-indigo-600 hover:shadow-lg"
               >
                 <span>
-                  {showAllTools
-                    ? "Show Top 12 Popular Exam Tools"
-                    : `Show All ${filteredPresets.length} Exam Tools`}
+                  {showAllPresets
+                    ? "Show Top 12 Popular Presets ↑"
+                    : `Browse All ${filteredPresets.length} Presets ↓`}
                 </span>
-                <ArrowRight
-                  className={`h-4 w-4 transition-transform ${
-                    showAllTools ? "-rotate-90" : "rotate-90"
-                  }`}
-                  aria-hidden="true"
-                />
               </button>
             </div>
           )}

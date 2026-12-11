@@ -6,11 +6,9 @@ import {
   Camera,
   Download,
   Eye,
-  Hand,
   HelpCircle,
   Info,
   Layers,
-  PenTool,
   RotateCw,
   SlidersHorizontal,
   Sparkles,
@@ -104,20 +102,29 @@ export default function PhotoSignatureResizer({
     activeSpec.specialFeature === "upsc-triple-sign" &&
     tripleSignMode === "stack";
 
-  // Signature & Thumb Impression Clean White Background state (pre-enabled)
+  // Signature & Thumb Impression Auto Paper Whitening state
   const isCustomSpec = Boolean(
     activeSpec.id === CUSTOM_PRESET_ID && customConfig && onCustomConfigChange
   );
   const lowerDoc = activeSpec.docType.toLowerCase();
+  const lowerId = String(activeSpec.id || "").toLowerCase();
+  const lowerSlug = String(activeSpec.slug || "").toLowerCase();
   const isThumbOrFinger =
     lowerDoc.includes("thumb") ||
     lowerDoc.includes("finger") ||
+    lowerId.includes("thumb") ||
+    lowerSlug.includes("thumb") ||
     lowerDoc.includes("declaration");
-  const isSignaturePreset = lowerDoc.includes("signature");
-  const isCleanableDocument = isSignaturePreset || isThumbOrFinger;
-  const isPhotoPreset = !isCustomSpec && !isCleanableDocument;
+  const isSignaturePreset =
+    lowerDoc.includes("signature") ||
+    lowerDoc.includes("sign") ||
+    lowerId.includes("sign") ||
+    lowerSlug.includes("sign");
+  const isAutoWhitenPreset =
+    !isCustomSpec && (isSignaturePreset || isThumbOrFinger);
+  const isPhotoPreset = !isCustomSpec && !isAutoWhitenPreset;
   const isChalkSlatePreset = activeSpec.specialFeature === "iaf-chalk-slate";
-  const canShowCleanBg = isCleanableDocument || isCustomSpec;
+  const canShowCleanBg = isAutoWhitenPreset || isCustomSpec;
   const canShowNameDate =
     (isPhotoPreset || isCustomSpec) && !isTripleStack && !isChalkSlatePreset;
   const hasStrictMinFloor = Boolean(
@@ -132,7 +139,8 @@ export default function PhotoSignatureResizer({
     });
   };
 
-  const [cleanBgEnabled, setCleanBgEnabled] = useState(false);
+  const [isWhitened, setIsWhitened] = useState(isAutoWhitenPreset);
+  const [showOriginal, setShowOriginal] = useState(false);
   const [cleanerMode, setCleanerMode] = useState(
     isThumbOrFinger ? "thumb" : "signature"
   );
@@ -159,12 +167,21 @@ export default function PhotoSignatureResizer({
   // Sync preset-driven defaults when user switches exam preset or document sub-tab
   useEffect(() => {
     const doc = activeSpec.docType.toLowerCase();
-    const cleanable =
-      doc.includes("signature") ||
+    const pid = String(activeSpec.id || "").toLowerCase();
+    const pslug = String(activeSpec.slug || "").toLowerCase();
+    const thumbMatch =
       doc.includes("thumb") ||
       doc.includes("finger") ||
+      pid.includes("thumb") ||
+      pslug.includes("thumb") ||
       doc.includes("declaration");
-    const isPhoto = !cleanable;
+    const sigMatch =
+      doc.includes("signature") ||
+      doc.includes("sign") ||
+      pid.includes("sign") ||
+      pslug.includes("sign");
+    const autoWhiten = activeSpec.id !== CUSTOM_PRESET_ID && (sigMatch || thumbMatch);
+    const isPhoto = !autoWhiten;
     const shouldAutoEnableNameDate = Boolean(
       isPhoto && activeSpec.autoEnableNameDate
     );
@@ -177,10 +194,9 @@ export default function PhotoSignatureResizer({
     if (activeSpec.specialFeature === "upsc-triple-sign") {
       setTripleSignMode("stack");
     }
-    setCleanBgEnabled(false);
-    setCleanerMode(
-      doc.includes("thumb") || doc.includes("finger") ? "thumb" : "signature"
-    );
+    setIsWhitened(autoWhiten);
+    setShowOriginal(false);
+    setCleanerMode(thumbMatch ? "thumb" : "signature");
     setChalkSlateEnabled(activeSpec.specialFeature === "iaf-chalk-slate");
     setInkThreshold(72);
     setRidgeSensitivity(50);
@@ -197,14 +213,15 @@ export default function PhotoSignatureResizer({
     setRotation(0);
   }, [
     activeSpec.id,
+    activeSpec.slug,
+    activeSpec.docType,
     activeSpec.autoEnableNameDate,
     activeSpec.specialFeature,
   ]);
 
-  const handleAutoDetectThreshold = useCallback(async () => {
-    if (!sourceUrl) return;
+  const autoEstimateThresholdFromUrl = useCallback(async (imgUrl) => {
     try {
-      const img = await loadImage(sourceUrl);
+      const img = await loadImage(imgUrl);
       const sampleCanvas = document.createElement("canvas");
       const scale = Math.min(1, 400 / Math.max(img.width, img.height));
       sampleCanvas.width = Math.max(1, Math.round(img.width * scale));
@@ -214,9 +231,9 @@ export default function PhotoSignatureResizer({
       const est = estimateOptimalThreshold(sampleCanvas);
       setInkThreshold(Math.round(est * 100));
     } catch {
-      // Ignore sample errors
+      setInkThreshold(72);
     }
-  }, [sourceUrl]);
+  }, []);
 
   // Measure crop container so UPSC 75% Face Coverage Oval aligns with crop box
   useEffect(() => {
@@ -297,8 +314,17 @@ export default function PhotoSignatureResizer({
       setCrop({ x: 0, y: 0 });
       setZoom(1);
       setRotation(0);
+      setShowOriginal(false);
+      if (isAutoWhitenPreset) {
+        setIsWhitened(true);
+        if (!isThumbOrFinger) {
+          autoEstimateThresholdFromUrl(nextUrl);
+        }
+      } else {
+        setIsWhitened(false);
+      }
     },
-    [sourceUrl]
+    [sourceUrl, isAutoWhitenPreset, isThumbOrFinger, autoEstimateThresholdFromUrl]
   );
 
   const onDrop = (e) => {
@@ -345,10 +371,10 @@ export default function PhotoSignatureResizer({
               }
             : null,
           cleanSignature:
-            canShowCleanBg && cleanBgEnabled
+            canShowCleanBg && isWhitened
               ? {
                   enabled: true,
-                  mode: cleanerMode,
+                  mode: isThumbOrFinger ? "thumb" : cleanerMode,
                   threshold: inkThreshold / 100,
                   contrast: 1.3,
                   ridgeSensitivity,
@@ -428,7 +454,8 @@ export default function PhotoSignatureResizer({
     candidateName,
     photoDate,
     canShowCleanBg,
-    cleanBgEnabled,
+    isWhitened,
+    isThumbOrFinger,
     cleanerMode,
     inkThreshold,
     ridgeSensitivity,
@@ -742,8 +769,8 @@ export default function PhotoSignatureResizer({
           </div>
         )}
 
-        {/* Clean White Background / Paper Shadow Remover (Signature, Thumb & Custom views) */}
-        {canShowCleanBg && (
+        {/* Paper Whitening Controls: Auto-Whitening + Show Original (Signature/Thumb) OR Optional Toggle (Custom) */}
+        {isAutoWhitenPreset ? (
           <div className="mt-4 rounded-2xl border border-indigo-200/80 bg-indigo-50/40 p-3.5 sm:p-4">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-2">
@@ -753,128 +780,142 @@ export default function PhotoSignatureResizer({
                 />
                 <div>
                   <span className="text-xs font-bold text-slate-900">
-                    ✨ {t.cleanWhiteBg}
+                    ✨ Auto Paper Whitening{" "}
+                    <span className="ml-1 inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                      Auto-Applied on Upload
+                    </span>
                   </span>
                   <p className="text-[11px] text-slate-600">
-                    {t.cleanWhiteBgSub}
+                    {isThumbOrFinger
+                      ? "Turns yellow/gray paper shadows to pure #FFFFFF while keeping blue/black biometric ink ridges sharp."
+                      : "Automatically cleans paper shadows and lines to pure #FFFFFF with crisp dark ink."}
                   </p>
                 </div>
               </div>
 
-              <label className="inline-flex cursor-pointer items-center gap-2 select-none">
+              <label className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 select-none">
                 <input
                   type="checkbox"
-                  checked={cleanBgEnabled}
-                  onChange={(e) => setCleanBgEnabled(e.target.checked)}
+                  checked={showOriginal}
+                  onChange={(e) => setShowOriginal(e.target.checked)}
                   className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-600"
                 />
                 <span className="text-xs font-semibold text-slate-800">
-                  {cleanBgEnabled ? "Enabled" : "Off"}
+                  Show Original
                 </span>
               </label>
             </div>
 
-            {cleanBgEnabled && (
-              <div className="mt-3 space-y-3 border-t border-indigo-200/70 pt-3">
-                {/* Dual-Threshold Mode Switcher */}
-                <div
-                  role="group"
-                  aria-label="Paper cleaner mode"
-                  className="flex flex-wrap gap-1.5"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setCleanerMode("signature")}
-                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all ${
-                      cleanerMode === "signature"
-                        ? "border-indigo-600 bg-indigo-600 text-white shadow-2xs"
-                        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                    }`}
+            <div className="mt-3 border-t border-indigo-200/70 pt-3">
+              {isThumbOrFinger ? (
+                <div className="flex flex-1 items-center gap-3">
+                  <label
+                    htmlFor="ridge-sensitivity-slider"
+                    className="shrink-0 text-xs font-semibold text-slate-700"
                   >
-                    <PenTool className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>Signature Mode (Crisp Black/Blue Ink)</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setCleanerMode("thumb")}
-                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all ${
-                      cleanerMode === "thumb"
-                        ? "border-amber-600 bg-amber-600 text-white shadow-2xs"
-                        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                    }`}
-                  >
-                    <Hand className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>Biometric Thumb Mode (Ridge Preservation)</span>
-                  </button>
+                    Ink Ridge Sensitivity
+                  </label>
+                  <input
+                    id="ridge-sensitivity-slider"
+                    type="range"
+                    min={10}
+                    max={100}
+                    step={1}
+                    value={ridgeSensitivity}
+                    aria-label="Ink Ridge Sensitivity"
+                    onChange={(e) => setRidgeSensitivity(Number(e.target.value))}
+                    className="h-1.5 flex-1 cursor-pointer accent-indigo-600"
+                  />
+                  <span className="w-10 text-right font-mono text-xs font-bold text-indigo-700">
+                    {ridgeSensitivity}
+                  </span>
                 </div>
-
-                {cleanerMode === "signature" ? (
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                    <div className="flex flex-1 items-center gap-3">
-                      <label
-                        htmlFor="ink-threshold-slider"
-                        className="shrink-0 text-xs font-semibold text-slate-700"
-                      >
-                        Whitening Threshold
-                      </label>
-                      <input
-                        id="ink-threshold-slider"
-                        type="range"
-                        min={40}
-                        max={90}
-                        step={1}
-                        value={inkThreshold}
-                        aria-label="Whitening Threshold"
-                        onChange={(e) => setInkThreshold(Number(e.target.value))}
-                        className="h-1.5 flex-1 cursor-pointer accent-indigo-600"
-                      />
-                      <span className="w-10 text-right font-mono text-xs font-bold text-indigo-700">
-                        {inkThreshold}%
-                      </span>
-                    </div>
-
-                    {sourceUrl && (
-                      <button
-                        type="button"
-                        onClick={handleAutoDetectThreshold}
-                        className="w-fit rounded-xl border border-indigo-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-50"
-                      >
-                        Auto Detect
-                      </button>
-                    )}
-                  </div>
-                ) : (
-                  <div className="space-y-1.5">
-                    <div className="flex flex-1 items-center gap-3">
-                      <label
-                        htmlFor="ridge-sensitivity-slider"
-                        className="shrink-0 text-xs font-semibold text-slate-700"
-                      >
-                        Ink Ridge Sensitivity
-                      </label>
-                      <input
-                        id="ridge-sensitivity-slider"
-                        type="range"
-                        min={10}
-                        max={100}
-                        step={1}
-                        value={ridgeSensitivity}
-                        aria-label="Ink Ridge Sensitivity"
-                        onChange={(e) => setRidgeSensitivity(Number(e.target.value))}
-                        className="h-1.5 flex-1 cursor-pointer accent-amber-600"
-                      />
-                      <span className="w-10 text-right font-mono text-xs font-bold text-amber-700">
-                        {ridgeSensitivity}
-                      </span>
-                    </div>
+              ) : (
+                <div className="flex flex-1 items-center gap-3">
+                  <label
+                    htmlFor="ink-threshold-slider"
+                    className="shrink-0 text-xs font-semibold text-slate-700"
+                  >
+                    Whitening Threshold
+                  </label>
+                  <input
+                    id="ink-threshold-slider"
+                    type="range"
+                    min={40}
+                    max={90}
+                    step={1}
+                    value={inkThreshold}
+                    aria-label="Whitening Threshold"
+                    onChange={(e) => setInkThreshold(Number(e.target.value))}
+                    className="h-1.5 flex-1 cursor-pointer accent-indigo-600"
+                  />
+                  <span className="w-10 text-right font-mono text-xs font-bold text-indigo-700">
+                    {inkThreshold}%
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          isCustomSpec && (
+            <div className="mt-4 rounded-2xl border border-indigo-200/80 bg-indigo-50/40 p-3.5 sm:p-4">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-start gap-2">
+                  <Sparkles
+                    className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <span className="text-xs font-bold text-slate-900">
+                      ✨ {t.cleanWhiteBg}
+                    </span>
                     <p className="text-[11px] text-slate-600">
-                      Adaptive local background sampler whitens paper creases while preserving soft blue/black fingerprint ridge valleys intact.
+                      {t.cleanWhiteBgSub}
                     </p>
                   </div>
-                )}
+                </div>
+
+                <label className="inline-flex cursor-pointer items-center gap-2 select-none">
+                  <input
+                    type="checkbox"
+                    checked={isWhitened}
+                    onChange={(e) => setIsWhitened(e.target.checked)}
+                    className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-600"
+                  />
+                  <span className="text-xs font-semibold text-slate-800">
+                    {isWhitened ? "Enabled" : "Off"}
+                  </span>
+                </label>
               </div>
-            )}
-          </div>
+
+              {isWhitened && (
+                <div className="mt-3 border-t border-indigo-200/70 pt-3">
+                  <div className="flex flex-1 items-center gap-3">
+                    <label
+                      htmlFor="ink-threshold-slider"
+                      className="shrink-0 text-xs font-semibold text-slate-700"
+                    >
+                      Whitening Threshold
+                    </label>
+                    <input
+                      id="ink-threshold-slider"
+                      type="range"
+                      min={40}
+                      max={90}
+                      step={1}
+                      value={inkThreshold}
+                      aria-label="Whitening Threshold"
+                      onChange={(e) => setInkThreshold(Number(e.target.value))}
+                      className="h-1.5 flex-1 cursor-pointer accent-indigo-600"
+                    />
+                    <span className="w-10 text-right font-mono text-xs font-bold text-indigo-700">
+                      {inkThreshold}%
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          )
         )}
 
         {/* Name & Date of Photo (DOP) Controls — Photograph & Custom views */}
@@ -1077,7 +1118,7 @@ export default function PhotoSignatureResizer({
         {!sourceUrl ? (
           <div className={isCustomSpec ? "mt-5" : "mt-3"}>
             <SmallpdfDropzone
-              accent={isCleanableDocument ? "indigo" : "blue"}
+              accent={isAutoWhitenPreset ? "indigo" : "blue"}
               ctaText={t.chooseFile}
               dropHint={
                 isThumbOrFinger && lang === "en"
@@ -1239,7 +1280,9 @@ export default function PhotoSignatureResizer({
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold tracking-wider text-slate-600 uppercase">
-                    Processed Output Preview
+                    {isAutoWhitenPreset && showOriginal
+                      ? "Original Uploaded Preview"
+                      : "Processed Output Preview"}
                   </span>
                   <span className="font-mono text-xs font-semibold text-slate-700">
                     {activeSpec.widthPx}×{activeSpec.heightPx} px
@@ -1247,8 +1290,19 @@ export default function PhotoSignatureResizer({
                 </div>
 
                 {/* Output Image Stage */}
-                <div className="mt-3 flex min-h-56 items-center justify-center rounded-lg border border-slate-200 bg-white p-4">
-                  {outputResult ? (
+                <div className="mt-3 flex min-h-56 flex-col items-center justify-center rounded-lg border border-slate-200 bg-white p-4">
+                  {isAutoWhitenPreset && showOriginal && sourceUrl ? (
+                    <>
+                      <img
+                        src={sourceUrl}
+                        alt={`Raw original upload for ${activeSpec.exam} ${activeSpec.docType}`}
+                        className="max-h-56 max-w-full rounded border border-slate-200 object-contain shadow-xs"
+                      />
+                      <p className="mt-2 text-center text-[11px] font-medium text-indigo-700">
+                        Showing raw original — whitened #FFFFFF version is ready for download.
+                      </p>
+                    </>
+                  ) : outputResult ? (
                     <img
                       src={outputResult.url}
                       alt={`Processed ${activeSpec.exam} ${activeSpec.docType}`}

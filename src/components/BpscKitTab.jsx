@@ -68,7 +68,7 @@ function BpscSignatureCard({
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
   const [cropPixels, setCropPixels] = useState(null);
-  const [cleanPaper, setCleanPaper] = useState(false);
+  const [showOriginal, setShowOriginal] = useState(false);
   const [cleanThreshold, setCleanThreshold] = useState(0.72);
   const [output, setOutput] = useState(null);
   const [error, setError] = useState(null);
@@ -146,36 +146,18 @@ function BpscSignatureCard({
     [presetKey, title, filename, onProcessedOutput]
   );
 
-  const handleToggleCleanPaper = async () => {
-    if (!sourceUrl) return;
-    const nextEnabled = !cleanPaper;
-    let nextThreshold = cleanThreshold;
-
-    if (nextEnabled) {
-      try {
-        const img = await loadImage(sourceUrl);
-        const sampleCanvas = document.createElement("canvas");
-        const scale = Math.min(1, 350 / Math.max(img.width, img.height));
-        sampleCanvas.width = Math.max(1, Math.round(img.width * scale));
-        sampleCanvas.height = Math.max(1, Math.round(img.height * scale));
-        sampleCanvas
-          .getContext("2d")
-          .drawImage(img, 0, 0, sampleCanvas.width, sampleCanvas.height);
-        nextThreshold = estimateOptimalThreshold(sampleCanvas);
-        setCleanThreshold(nextThreshold);
-      } catch {
-        nextThreshold = 0.72;
-      }
+  const handleThresholdChange = (nextPct) => {
+    const nextThreshold = nextPct / 100;
+    setCleanThreshold(nextThreshold);
+    if (sourceUrl) {
+      processCrop(sourceUrl, cropPixels, {
+        enabled: true,
+        threshold: nextThreshold,
+      });
     }
-
-    setCleanPaper(nextEnabled);
-    processCrop(sourceUrl, cropPixels, {
-      enabled: nextEnabled,
-      threshold: nextThreshold,
-    });
   };
 
-  const handleFile = (file) => {
+  const handleFile = async (file) => {
     if (!file) return;
     if (!file.type.startsWith("image/")) {
       setError("Please upload a valid image file (JPG, PNG, or WebP).");
@@ -189,8 +171,28 @@ function BpscSignatureCard({
     setCrop({ x: 0, y: 0 });
     setZoom(1);
     setCropPixels(null);
-    setCleanPaper(false);
-    processCrop(nextSourceUrl, null, { enabled: false });
+    setShowOriginal(false);
+
+    let nextThreshold = 0.72;
+    try {
+      const img = await loadImage(nextSourceUrl);
+      const sampleCanvas = document.createElement("canvas");
+      const scale = Math.min(1, 350 / Math.max(img.width, img.height));
+      sampleCanvas.width = Math.max(1, Math.round(img.width * scale));
+      sampleCanvas.height = Math.max(1, Math.round(img.height * scale));
+      sampleCanvas
+        .getContext("2d")
+        .drawImage(img, 0, 0, sampleCanvas.width, sampleCanvas.height);
+      nextThreshold = estimateOptimalThreshold(sampleCanvas);
+      setCleanThreshold(nextThreshold);
+    } catch {
+      nextThreshold = 0.72;
+    }
+
+    processCrop(nextSourceUrl, null, {
+      enabled: true,
+      threshold: nextThreshold,
+    });
   };
 
   // Re-run compression when user adjusts crop inside optional cropper
@@ -198,12 +200,12 @@ function BpscSignatureCard({
     if (!showCropper || !sourceUrl || !cropPixels) return;
     const timer = setTimeout(() => {
       processCrop(sourceUrl, cropPixels, {
-        enabled: cleanPaper,
+        enabled: true,
         threshold: cleanThreshold,
       });
     }, 150);
     return () => clearTimeout(timer);
-  }, [showCropper, sourceUrl, cropPixels, cleanPaper, cleanThreshold, processCrop]);
+  }, [showCropper, sourceUrl, cropPixels, cleanThreshold, processCrop]);
 
   return (
     <article className="flex flex-col justify-between rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs">
@@ -323,15 +325,24 @@ function BpscSignatureCard({
                   const f = e.dataTransfer?.files?.[0];
                   if (f) handleFile(f);
                 }}
-                className={`flex h-36 items-center justify-center rounded-lg border bg-slate-50 p-3 ${
+                className={`flex h-36 flex-col items-center justify-center rounded-lg border bg-slate-50 p-3 ${
                   isDragging ? "border-blue-900 bg-blue-50" : "border-slate-200"
                 }`}
               >
                 <img
-                  src={output.url}
-                  alt={`Processed ${title}`}
-                  className="max-h-full max-w-full rounded border border-slate-200 bg-white object-contain shadow-xs"
+                  src={showOriginal && sourceUrl ? sourceUrl : output.url}
+                  alt={
+                    showOriginal
+                      ? `Original upload for ${title}`
+                      : `Processed ${title}`
+                  }
+                  className="max-h-28 max-w-full rounded border border-slate-200 bg-white object-contain shadow-xs"
                 />
+                {showOriginal && (
+                  <p className="mt-1 text-[10px] font-semibold text-indigo-700">
+                    Viewing original — whitened #FFFFFF version ready
+                  </p>
+                )}
               </div>
             )}
 
@@ -367,22 +378,45 @@ function BpscSignatureCard({
       </div>
 
       {output && (
-        <div className="mt-4 space-y-2 border-t border-slate-100 pt-3">
-          <button
-            type="button"
-            onClick={handleToggleCleanPaper}
-            aria-pressed={cleanPaper}
-            className={`inline-flex w-full items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
-              cleanPaper
-                ? "border-emerald-300 bg-emerald-50 text-emerald-900"
-                : "border-slate-300 bg-white text-slate-700 hover:border-blue-400 hover:bg-blue-50/50"
-            }`}
-          >
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>
-              {cleanPaper ? "Clean White Paper: ON" : "Clean White Paper"}
-            </span>
-          </button>
+        <div className="mt-4 space-y-2.5 border-t border-slate-100 pt-3">
+          <div className="space-y-2 rounded-xl border border-indigo-200/80 bg-indigo-50/40 p-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-800">
+                <Sparkles className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
+                <span>Auto-Whitened #FFFFFF</span>
+              </span>
+              <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-slate-700 select-none">
+                <input
+                  type="checkbox"
+                  checked={showOriginal}
+                  onChange={(e) => setShowOriginal(e.target.checked)}
+                  className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600"
+                />
+                <span>Show Original</span>
+              </label>
+            </div>
+            <div className="flex items-center gap-2">
+              <label
+                htmlFor={`${presetKey}-threshold`}
+                className="shrink-0 text-[11px] font-semibold text-slate-600"
+              >
+                Threshold
+              </label>
+              <input
+                id={`${presetKey}-threshold`}
+                type="range"
+                min={40}
+                max={90}
+                step={1}
+                value={Math.round(cleanThreshold * 100)}
+                onChange={(e) => handleThresholdChange(Number(e.target.value))}
+                className="h-1.5 flex-1 cursor-pointer accent-indigo-600"
+              />
+              <span className="w-8 text-right font-mono text-[11px] font-bold text-indigo-700">
+                {Math.round(cleanThreshold * 100)}%
+              </span>
+            </div>
+          </div>
 
           <div className="flex gap-2">
             <button

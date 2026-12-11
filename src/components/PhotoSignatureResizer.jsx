@@ -141,10 +141,8 @@ export default function PhotoSignatureResizer({
   const [chalkSlateEnabled, setChalkSlateEnabled] = useState(isChalkSlatePreset);
   const [cameraOpen, setCameraOpen] = useState(false);
 
-  // Name & Date of Photo (DOP) strip state (Photograph view only; auto-enabled for MPPSC / TNPSC / HSSC)
-  const [nameDateEnabled, setNameDateEnabled] = useState(
-    Boolean(isPhotoPreset && activeSpec.autoEnableNameDate)
-  );
+  // Name & Date of Photo (DOP) strip state — OFF by default (progressive disclosure)
+  const [nameDateEnabled, setNameDateEnabled] = useState(false);
   const [autoEnabledNote, setAutoEnabledNote] = useState(
     Boolean(isPhotoPreset && activeSpec.autoEnableNameDate)
   );
@@ -171,7 +169,7 @@ export default function PhotoSignatureResizer({
       isPhoto && activeSpec.autoEnableNameDate
     );
 
-    setNameDateEnabled(shouldAutoEnableNameDate);
+    setNameDateEnabled(false);
     setAutoEnabledNote(shouldAutoEnableNameDate);
     if (activeSpec.specialFeature === "upsc-face-guide") {
       setShowFaceGuide(true);
@@ -487,14 +485,9 @@ export default function PhotoSignatureResizer({
               )}
               <span>{t.cropFormatHeading}</span>
             </h2>
-            <div className="mt-1.5 flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-indigo-700">
-                {activeSpec.exam} — {activeSpec.docType}
-              </span>
-              <span className="inline-flex items-center rounded-full border border-indigo-200/80 bg-indigo-50/70 px-3 py-0.5 font-mono text-[11px] font-bold text-indigo-900">
-                {activeSpec.widthPx} × {activeSpec.heightPx} px • {activeSpec.dpi} DPI • {activeSpec.minKB}–{activeSpec.maxKB} KB • JPG
-              </span>
-            </div>
+            <p className="mt-1 text-xs font-semibold text-indigo-700 sm:text-sm">
+              {activeSpec.exam} — {activeSpec.docType}
+            </p>
             {hasStrictMinFloor && (
               <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
                 <span>
@@ -822,7 +815,7 @@ export default function PhotoSignatureResizer({
                         htmlFor="ink-threshold-slider"
                         className="shrink-0 text-xs font-semibold text-slate-700"
                       >
-                        Ink Threshold
+                        Whitening Threshold
                       </label>
                       <input
                         id="ink-threshold-slider"
@@ -831,7 +824,7 @@ export default function PhotoSignatureResizer({
                         max={90}
                         step={1}
                         value={inkThreshold}
-                        aria-label="Ink Threshold"
+                        aria-label="Whitening Threshold"
                         onChange={(e) => setInkThreshold(Number(e.target.value))}
                         className="h-1.5 flex-1 cursor-pointer accent-indigo-600"
                       />
@@ -898,10 +891,10 @@ export default function PhotoSignatureResizer({
                     <span className="text-xs font-bold text-slate-900">
                       {t.addNameDate}
                     </span>
-                    {autoEnabledNote && nameDateEnabled && (
+                    {autoEnabledNote && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-indigo-100 px-2 py-0.5 text-[11px] font-semibold text-indigo-900">
                         <Sparkles className="h-3 w-3" aria-hidden="true" />
-                        Required by this exam — enabled automatically.
+                        Recommended by this exam
                       </span>
                     )}
                   </div>
@@ -925,7 +918,7 @@ export default function PhotoSignatureResizer({
             </div>
 
             {nameDateEnabled && (
-              <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="mt-3 grid grid-cols-1 gap-2.5 border-t border-slate-200/80 pt-3 sm:grid-cols-2">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <label
@@ -1053,9 +1046,36 @@ export default function PhotoSignatureResizer({
           </div>
         )}
 
+        {/* Single-Line Compact Spec Pill Bar (official presets only) */}
+        {!isCustomSpec && (
+          <div className="mt-5 flex justify-center">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-slate-200/80 bg-slate-100 px-4 py-1.5 text-xs font-medium text-slate-700 tabular-nums sm:text-sm">
+              <span>
+                {activeSpec.widthPx} × {activeSpec.heightPx} px
+              </span>
+              <span aria-hidden="true" className="text-slate-400">
+                •
+              </span>
+              <span>{activeSpec.dpi} DPI</span>
+              <span aria-hidden="true" className="text-slate-400">
+                •
+              </span>
+              <span>
+                {activeSpec.minKB > 0
+                  ? `${activeSpec.minKB}–${activeSpec.maxKB} KB`
+                  : `Under ${activeSpec.maxKB} KB`}
+              </span>
+              <span aria-hidden="true" className="text-slate-400">
+                •
+              </span>
+              <span className="uppercase">{activeSpec.format || "JPG"}</span>
+            </div>
+          </div>
+        )}
+
         {/* Dropzone OR Active Cropper + Live Output Grid */}
         {!sourceUrl ? (
-          <div className="mt-5">
+          <div className={isCustomSpec ? "mt-5" : "mt-3"}>
             <SmallpdfDropzone
               accent={isCleanableDocument ? "indigo" : "blue"}
               ctaText={t.chooseFile}

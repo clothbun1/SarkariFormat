@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sarkariformat-v1';
+const CACHE_NAME = 'sarkariformat-__BUILD_TIMESTAMP__';
 
 const PRECACHE_URLS = [
   '/',
@@ -21,6 +21,20 @@ function isStaticAsset(pathname) {
   if (pathname === '/sw.js') return false;
   if (pathname.startsWith('/assets/')) return true;
   return STATIC_ASSET_EXTENSIONS.some((ext) => pathname.endsWith(ext));
+}
+
+function isScriptOrStyleAsset(pathname) {
+  return (
+    pathname.endsWith('.js') ||
+    pathname.endsWith('.mjs') ||
+    pathname.endsWith('.css')
+  );
+}
+
+function isHtmlResponse(response) {
+  if (!response) return false;
+  const contentType = (response.headers.get('content-type') || '').toLowerCase();
+  return contentType.includes('text/html');
 }
 
 self.addEventListener('install', (event) => {
@@ -55,7 +69,7 @@ self.addEventListener('fetch', (event) => {
 
   if (event.request.mode === 'navigate') {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: 'no-store' })
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
@@ -79,8 +93,24 @@ self.addEventListener('fetch', (event) => {
   if (isStaticAsset(url.pathname)) {
     event.respondWith(
       caches.match(event.request).then((cachedResponse) => {
-        if (cachedResponse) return cachedResponse;
+        if (
+          cachedResponse &&
+          !(isScriptOrStyleAsset(url.pathname) && isHtmlResponse(cachedResponse))
+        ) {
+          return cachedResponse;
+        }
+
         return fetch(event.request).then((networkResponse) => {
+          if (
+            isScriptOrStyleAsset(url.pathname) &&
+            isHtmlResponse(networkResponse)
+          ) {
+            return new Response('', {
+              status: 404,
+              statusText: 'Stale asset returned HTML fallback',
+            });
+          }
+
           if (networkResponse && networkResponse.ok) {
             const copy = networkResponse.clone();
             caches.open(CACHE_NAME).then((cache) => {

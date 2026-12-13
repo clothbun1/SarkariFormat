@@ -149,6 +149,15 @@ function prerenderOgHtml() {
     writtenCount++;
   }
 
+  const swDistPath = path.join(DIST_DIR, "sw.js");
+  if (fs.existsSync(swDistPath)) {
+    const buildTimestamp = String(Date.now());
+    const swRaw = fs.readFileSync(swDistPath, "utf8");
+    const swStamped = swRaw.replaceAll("__BUILD_TIMESTAMP__", buildTimestamp);
+    fs.writeFileSync(swDistPath, swStamped, "utf8");
+    console.log(`Stamped service worker cache version: sarkariformat-${buildTimestamp}`);
+  }
+
   console.log(
     `Prerendered static Open Graph & SEO meta HTML for ${writtenCount} landing routes in ${DIST_DIR}.`
   );

@@ -64,25 +64,28 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
       : "compress";
 
   return (
-    <section aria-labelledby="pdf-problem-heading" className="space-y-4">
+    <section
+      aria-labelledby="pdf-problem-heading"
+      className="divide-y divide-[#F3E4E7] rounded-xl border border-[#F3E4E7] bg-white"
+    >
       {/* Header + Two-Group Sub-Navigation */}
-      <div className="rounded-3xl border border-rose-100 bg-white p-5 shadow-xs sm:p-6">
+      <div className="p-5 sm:p-6">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1
               id="pdf-problem-heading"
-              className="font-display text-xl font-extrabold text-slate-900 sm:text-2xl"
+              className="font-display text-xl font-extrabold text-zinc-900 sm:text-2xl"
             >
               PDF Problem Solver
             </h1>
-            <p className="text-xs text-slate-500 sm:text-sm">
+            <p className="text-xs text-zinc-600 sm:text-sm">
               10 client-side PDF tools for Indian Central &amp; State exam forms
             </p>
           </div>
 
           <div
             role="status"
-            className="inline-flex w-fit items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3.5 py-1.5 text-xs font-semibold text-rose-700"
+            className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-3.5 py-1.5 text-xs font-semibold text-zinc-700"
           >
             <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
             <span>100% Private — Processed locally in your browser.</span>
@@ -92,14 +95,14 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
         {/* Two Compact Sub-Navigation Groups */}
         <nav
           aria-label="PDF Problem utilities"
-          className="mt-4 space-y-2.5 border-t border-rose-100 pt-4"
+          className="mt-4 space-y-2.5 border-t border-[#F3E4E7] pt-4"
         >
           {PDF_TOOL_GROUPS.map((group) => (
             <div
               key={group.groupLabel}
               className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2.5"
             >
-              <span className="w-28 shrink-0 text-[11px] font-bold tracking-wider text-slate-500 uppercase">
+              <span className="w-28 shrink-0 text-[11px] font-bold tracking-wider text-zinc-500 uppercase">
                 {group.groupLabel}
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -111,10 +114,10 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
                       key={tool.id}
                       to={`/pdf-tools/${tool.id}`}
                       aria-current={active ? "page" : undefined}
-                      className={`inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-semibold transition-all ${
+                      className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                         active
-                          ? "border-rose-600 bg-rose-600 text-white shadow-sm shadow-rose-200/50"
-                          : "border-rose-200/70 bg-rose-50/40 text-slate-700 hover:border-rose-400 hover:bg-rose-100/60 hover:text-rose-800"
+                          ? "border-rose-200 bg-rose-50 text-rose-700"
+                          : "border-[#F3E4E7] bg-white text-zinc-700 hover:border-rose-300 hover:text-zinc-900"
                       }`}
                     >
                       <Icon className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
@@ -136,7 +139,7 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
       </div>
 
       {/* Active Sub-Tool Workspace */}
-      <div className="rounded-3xl border border-rose-100 bg-white p-5 shadow-xs sm:p-6">
+      <div className="p-5 sm:p-6">
         {activeSubTool === "compress" && <CompressPdfTool />}
         {activeSubTool === "jpg-to-pdf" && <JpgToPdfTool />}
         {activeSubTool === "merge" && <MergePdfTool />}

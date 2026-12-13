@@ -34,33 +34,33 @@ export default function FaqSection() {
   return (
     <section
       aria-labelledby="faq-heading"
-      className="rounded-3xl border border-rose-100 bg-white p-5 shadow-xs sm:p-6"
+      className="border-t border-[#F3E4E7] pt-8"
     >
-      <div className="flex items-center gap-2 border-b border-rose-100 pb-3.5">
-        <HelpCircle className="h-4 w-4 text-rose-600" aria-hidden="true" />
+      <div className="flex items-center gap-2 pb-4">
+        <HelpCircle className="h-4 w-4 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
         <h2
           id="faq-heading"
-          className="font-display text-base font-bold text-slate-900 sm:text-lg"
+          className="font-display text-base font-bold text-zinc-900 sm:text-lg"
         >
           {t.faqsTitle}
         </h2>
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+      <div className="divide-y divide-[#F3E4E7] rounded-xl border border-[#F3E4E7] bg-white">
         {HOMEPAGE_FAQS.map((item) => (
           <details
             key={item.q}
             open
-            className="group rounded-2xl border border-rose-100 bg-rose-50/40 p-4"
+            className="group p-4 sm:p-5"
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold text-slate-900 sm:text-sm">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold text-zinc-900 sm:text-sm">
               <span>{lang === "hi" ? item.qHi : item.q}</span>
               <ChevronDown
-                className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180"
+                className="h-4 w-4 shrink-0 text-zinc-400 transition-transform group-open:rotate-180"
                 aria-hidden="true"
               />
             </summary>
-            <p className="mt-2 text-xs leading-relaxed text-slate-600">
+            <p className="mt-2 text-xs leading-relaxed text-zinc-600">
               {lang === "hi" ? item.aHi : item.a}
             </p>
           </details>

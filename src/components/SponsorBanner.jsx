@@ -30,14 +30,14 @@ export default function SponsorBanner() {
     <div
       role="region"
       aria-label="Partner notice"
-      className="border-b border-rose-200 bg-rose-50/90 text-slate-800"
+      className="border-b border-[#F3E4E7] bg-[#FFFDFD] text-zinc-800"
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-1.5 sm:px-6">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 text-xs">
-          <span className="shrink-0 rounded bg-rose-600 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">
+          <span className="shrink-0 rounded border border-[#F3E4E7] bg-[#FAF8F8] px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-zinc-700 uppercase">
             {SPONSOR.badge}
           </span>
-          <span className="font-medium leading-snug text-slate-700">
+          <span className="font-medium leading-snug text-zinc-700">
             {SPONSOR.text}
           </span>
           <a
@@ -58,7 +58,7 @@ export default function SponsorBanner() {
           type="button"
           onClick={handleDismiss}
           aria-label="Dismiss partner banner"
-          className="shrink-0 rounded p-1 text-slate-600 transition-colors hover:bg-rose-100 hover:text-slate-900"
+          className="shrink-0 rounded p-1 text-zinc-600 transition-colors hover:bg-rose-50 hover:text-zinc-900"
         >
           <X className="h-3.5 w-3.5" aria-hidden="true" />
         </button>

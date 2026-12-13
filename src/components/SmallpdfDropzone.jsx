@@ -3,10 +3,10 @@ import { AlertCircle, CheckCircle2, Download, Upload } from "lucide-react";
 
 const ROSE_DROPZONE_THEME = {
   borderHover:
-    "border-rose-300 bg-rose-50/40 hover:border-rose-500 hover:bg-rose-50/80",
-  borderDrag: "border-rose-500 bg-rose-50/90",
-  iconBg: "bg-rose-100/80 text-rose-600",
-  btn: "bg-rose-600 hover:bg-rose-700 shadow-lg shadow-rose-200/50 hover:shadow-rose-300/60",
+    "border-rose-300 bg-[#FFFDFD] hover:border-rose-500 hover:bg-rose-50/30",
+  borderDrag: "border-rose-500 bg-rose-50/40",
+  iconBg: "bg-rose-50 text-rose-600",
+  btn: "bg-rose-600 hover:bg-rose-700",
 };
 
 const ACCENT_STYLES = {
@@ -52,12 +52,12 @@ export function SmallpdfDropzone({
       }}
       onDragLeave={() => setIsDragging(false)}
       onDrop={handleDrop}
-      className={`rounded-3xl border-2 border-dashed text-center transition-all duration-200 ${
-        compact ? "p-6 sm:p-8" : "p-8 sm:p-12"
+      className={`rounded-lg border border-dashed text-center transition-colors ${
+        compact ? "p-6 sm:p-8" : "p-8 sm:p-10"
       } ${isDragging ? theme.borderDrag : theme.borderHover}`}
     >
       <div
-        className={`mx-auto flex items-center justify-center rounded-2xl ${theme.iconBg} ${
+        className={`mx-auto flex items-center justify-center rounded-lg ${theme.iconBg} ${
           compact ? "h-12 w-12" : "h-14 w-14"
         }`}
       >
@@ -79,7 +79,7 @@ export function SmallpdfDropzone({
           type="button"
           disabled={disabled}
           onClick={onClick}
-          className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl font-bold text-white transition-all disabled:cursor-not-allowed disabled:opacity-50 ${
+          className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg font-bold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
             compact ? "px-6 py-3 text-sm" : "px-8 py-4 text-base"
           } ${theme.btn}`}
         >
@@ -146,12 +146,12 @@ export function FormAcceptanceCard({
   return (
     <div
       role={status === "safe" ? "status" : "alert"}
-      className={`rounded-2xl border p-4 transition-all ${cardTheme}`}
+      className={`rounded-lg border p-4 transition-colors ${cardTheme}`}
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
           <div
-            className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white shadow-xs ${iconTheme}`}
+            className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white ${iconTheme}`}
           >
             {status === "safe" ? (
               <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
@@ -172,7 +172,7 @@ export function FormAcceptanceCard({
           <a
             href={downloadUrl}
             download={downloadFilename || undefined}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-rose-600 px-5 py-3 text-sm font-bold text-white shadow-md shadow-rose-200/50 transition-all hover:bg-rose-700"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-rose-600 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-rose-700"
           >
             <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
             <span>{downloadText}</span>

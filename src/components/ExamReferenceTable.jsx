@@ -40,21 +40,21 @@ export default function ExamReferenceTable({ selectedPresetId }) {
   return (
     <section
       aria-labelledby="reference-table-heading"
-      className="rounded-3xl border border-rose-100 bg-white shadow-xs"
+      className="rounded-xl border border-[#F3E4E7] bg-white"
     >
-      <div className="flex flex-col gap-3 border-b border-rose-100 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+      <div className="flex flex-col gap-3 border-b border-[#F3E4E7] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="flex items-start gap-2.5">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-600">
-            <Table2 className="h-4 w-4" aria-hidden="true" />
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#F3E4E7] bg-[#FAF8F8] text-rose-600">
+            <Table2 className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           </div>
           <div>
             <h2
               id="reference-table-heading"
-              className="text-base font-bold text-slate-900 sm:text-lg"
+              className="text-base font-bold text-zinc-900 sm:text-lg"
             >
               Official Exam Specifications Reference Table
             </h2>
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-zinc-600">
               Complete quick-reference chart across Central, State PCS, Police,
               Teaching &amp; Defence portals (showing {displayedRows.length} of{" "}
               {rows.length} entries)
@@ -70,10 +70,10 @@ export default function ExamReferenceTable({ selectedPresetId }) {
             to="/"
             end
             aria-current={categoryFilter === "ALL" ? "page" : undefined}
-            className={`rounded-xl border px-2.5 py-1 text-xs font-semibold transition-colors ${
+            className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors ${
               categoryFilter === "ALL"
-                ? "border-rose-200 bg-rose-100/80 text-rose-800"
-                : "border-transparent bg-rose-50/50 text-slate-600 hover:bg-rose-100/60"
+                ? "border-rose-200 bg-rose-50 text-rose-700"
+                : "border-transparent bg-transparent text-zinc-600 hover:border-[#F3E4E7] hover:bg-[#FAF8F8] hover:text-zinc-900"
             }`}
           >
             All ({EXAM_PRESETS.length})
@@ -83,10 +83,10 @@ export default function ExamReferenceTable({ selectedPresetId }) {
               key={cat.id}
               to={`/category/${categoryIdToSlug(cat.id)}`}
               aria-current={categoryFilter === cat.id ? "page" : undefined}
-              className={`rounded-xl border px-2.5 py-1 text-xs font-semibold transition-colors ${
+              className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors ${
                 categoryFilter === cat.id
-                  ? "border-rose-200 bg-rose-100/80 text-rose-800"
-                  : "border-transparent bg-rose-50/50 text-slate-600 hover:bg-rose-100/60"
+                  ? "border-rose-200 bg-rose-50 text-rose-700"
+                  : "border-transparent bg-transparent text-zinc-600 hover:border-[#F3E4E7] hover:bg-[#FAF8F8] hover:text-zinc-900"
               }`}
             >
               {cat.id}
@@ -98,7 +98,7 @@ export default function ExamReferenceTable({ selectedPresetId }) {
       <div className="overflow-x-auto">
         <table className="w-full min-w-[740px] border-collapse text-left text-xs">
           <thead>
-            <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold tracking-wider text-slate-600 uppercase">
+            <tr className="border-b border-[#F3E4E7] bg-[#FAF8F8] text-[11px] font-bold tracking-wider text-zinc-600 uppercase">
               <th className="px-4 py-3">Category</th>
               <th className="px-4 py-3">Exam</th>
               <th className="px-4 py-3">Document</th>
@@ -181,10 +181,10 @@ export default function ExamReferenceTable({ selectedPresetId }) {
                       to={`/${preset.slug}`}
                       aria-label={`Open ${preset.exam} ${preset.docType} tool`}
                       title={`Open ${preset.exam} ${preset.docType} tool`}
-                      className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                      className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                         isSelected
-                          ? "bg-rose-600 text-white"
-                          : "border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white"
+                          ? "border border-rose-200 bg-rose-50 text-rose-700"
+                          : "border border-[#F3E4E7] bg-white text-zinc-700 hover:border-rose-300 hover:text-rose-700"
                       }`}
                     >
                       <span>{isSelected ? "Active" : "Open Tool"}</span>
@@ -202,11 +202,11 @@ export default function ExamReferenceTable({ selectedPresetId }) {
       </div>
 
       {categoryFilter === "ALL" && rows.length > INITIAL_VISIBLE && (
-        <div className="flex justify-center border-t border-rose-100 bg-rose-50/40 px-4 py-3">
+        <div className="flex justify-center border-t border-[#F3E4E7] bg-[#FAF8F8] px-4 py-3">
           <button
             type="button"
             onClick={() => setShowAllRows((prev) => !prev)}
-            className="rounded-xl border border-rose-200 bg-white px-4 py-2 text-xs font-bold text-rose-700 transition-colors hover:border-rose-400 hover:bg-rose-50"
+            className="rounded-lg border border-[#F3E4E7] bg-white px-4 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:border-rose-300 hover:text-zinc-900"
           >
             {showAllRows
               ? "Show Top 15 Specs"

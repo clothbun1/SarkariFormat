@@ -44,13 +44,13 @@ export default function AdSlot({ slotId = "default-banner" }) {
       </div>
 
       {isPlaceholder ? (
-        <div className="flex min-h-[100px] w-full items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-100/70 px-4 text-center sm:min-h-[90px]">
+        <div className="flex min-h-[100px] w-full items-center justify-center rounded-lg border border-dashed border-[#F3E4E7] bg-[#FFFDFD] px-4 text-center sm:min-h-[90px]">
           <span className="text-xs font-medium text-slate-600">
             AdSense Slot — 728×90 Responsive
           </span>
         </div>
       ) : (
-        <div className="flex min-h-[100px] w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white sm:min-h-[90px]">
+        <div className="flex min-h-[100px] w-full items-center justify-center overflow-hidden rounded-lg border border-[#F3E4E7] bg-white sm:min-h-[90px]">
           <ins
             className="adsbygoogle block w-full"
             style={{ display: "block" }}

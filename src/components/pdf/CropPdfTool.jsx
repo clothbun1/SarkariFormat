@@ -257,7 +257,7 @@ export default function CropPdfTool() {
         }}
       />
 
-      <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-rose-300 bg-rose-50/40 px-5 py-6 text-center">
+      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-rose-300 bg-[#FFFDFD] px-5 py-6 text-center transition-colors hover:border-rose-500 hover:bg-rose-50/30">
         <p className="text-sm font-bold text-slate-900">
           {fileName
             ? `${fileName} (${numPages} pages)`
@@ -267,7 +267,7 @@ export default function CropPdfTool() {
           type="button"
           disabled={isBusy}
           onClick={() => inputRef.current?.click()}
-          className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700 disabled:opacity-50"
+          className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
         >
           <FileUp className="h-4 w-4" aria-hidden="true" />
           <span>{pdfBytes ? "Choose Another PDF" : "Upload PDF File"}</span>
@@ -286,7 +286,7 @@ export default function CropPdfTool() {
       )}
 
       {pdfBytes && !isBusy && (
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4">
+        <div className="space-y-4 border-t border-[#F3E4E7] pt-4">
           {/* Controls Toolbar */}
           <div className="flex flex-col gap-3 border-b border-slate-100 pb-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
@@ -489,7 +489,7 @@ export default function CropPdfTool() {
               <button
                 type="button"
                 onClick={handleApplyCrop}
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700"
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-rose-700"
               >
                 <Crop className="h-4 w-4" aria-hidden="true" />
                 <span>
@@ -503,7 +503,7 @@ export default function CropPdfTool() {
       )}
 
       {result && !isBusy && (
-        <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-[#F3E4E7] pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
             <PdfResultBadge
               hitTarget={result.hitTarget}
@@ -522,7 +522,7 @@ export default function CropPdfTool() {
           <a
             href={result.url}
             download={`${fileName.replace(/\.pdf$/i, "")}-cropped.pdf`}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-rose-700"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Download Cropped PDF</span>

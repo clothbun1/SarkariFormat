@@ -657,115 +657,58 @@ export default function App() {
         </Routes>
       </main>
 
-      {/* 3-Column Trust & Reassurance Footer */}
-      <footer className="mt-12 border-t border-[#F3E4E7] bg-[#FFFDFD] print:hidden">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            {/* Col 1: Security & Privacy Statement */}
-            <div className="space-y-3">
-              <Link to="/" className="inline-flex items-center gap-2">
-                <span className="font-display text-lg font-extrabold tracking-tight text-zinc-900">
-                  Sarkari<span className="text-rose-600">Format</span>
-                </span>
-                <span className="rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-0.5 text-[11px] font-semibold text-zinc-700">
-                  100% Client-Side
-                </span>
+      {/* Single-Column Maker's Note Footer */}
+      <footer className="mt-12 border-t border-rose-200/70 bg-rose-50/30 print:hidden">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
+          <div className="max-w-2xl space-y-3">
+            <h2 className="font-display text-sm font-bold tracking-tight text-zinc-800">
+              A note from the maker
+            </h2>
+            <p className="text-sm leading-relaxed text-zinc-600">
+              Every exam season, thousands of applicants get stuck on the final
+              upload screen—not because of their preparation, but because a
+              signature has a yellow phone-camera shadow or a photo is 4 KB over
+              the portal limit. I built SarkariFormat as a free, ad-free utility
+              that runs right inside your browser so your documents stay on your
+              device and you never have to visit a cyber cafe just to resize a
+              JPG.
+            </p>
+          </div>
+
+          <div className="mt-6 flex flex-col gap-3 border-t border-rose-200/70 pt-5 text-xs sm:flex-row sm:items-center sm:justify-between">
+            <nav
+              aria-label="Footer quick links"
+              className="flex flex-wrap items-center gap-x-5 gap-y-2"
+            >
+              <Link
+                to="/"
+                className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
+              >
+                All Exams
               </Link>
-              <p className="text-xs leading-relaxed text-zinc-600">
-                All image cropping, background whitening, and PDF compression
-                runs locally inside your browser via HTML5 Canvas and
-                WebAssembly. Zero files are ever uploaded to remote servers.
-              </p>
-              <p className="text-xs font-medium text-zinc-600">
-                &copy; SarkariFormat — Fast, Private Document Tools for Indian
-                Exam Forms
-              </p>
-            </div>
+              <Link
+                to="/bpsc"
+                className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
+              >
+                BPSC Tools
+              </Link>
+              <Link
+                to="/pdf"
+                className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
+              >
+                PDF Problem Solver
+              </Link>
+              <Link
+                to="/checklist"
+                className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
+              >
+                Exam Checklist
+              </Link>
+            </nav>
 
-            {/* Col 2: Quick Links to Popular Commissions */}
-            <div>
-              <h3 className="font-display text-xs font-bold tracking-wider text-zinc-900 uppercase">
-                Popular Commissions &amp; Tools
-              </h3>
-              <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
-                <li>
-                  <Link
-                    to="/bpsc"
-                    className="font-medium text-zinc-600 hover:text-rose-600"
-                  >
-                    BPSC Dual Sign &amp; 100 KB PDF
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/ssc-signature-resizer"
-                    className="font-medium text-zinc-600 hover:text-rose-600"
-                  >
-                    SSC CGL / CHSL Resizer
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/upsc-photo-resizer"
-                    className="font-medium text-zinc-600 hover:text-rose-600"
-                  >
-                    UPSC CSE / OTR Photo
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/rrb-photo-resizer"
-                    className="font-medium text-zinc-600 hover:text-rose-600"
-                  >
-                    Railway RRB NTPC / ALP
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/category/state-pcs"
-                    className="font-medium text-zinc-600 hover:text-rose-600"
-                  >
-                    State PCS (UPPSC / RPSC / MPPSC)
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/checklist"
-                    className="font-medium text-zinc-600 hover:text-rose-600"
-                  >
-                    All Exams Checklist
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Col 3: Privacy, Legal & Open Source */}
-            <div className="space-y-2.5">
-              <h3 className="font-display text-xs font-bold tracking-wider text-zinc-900 uppercase">
-                Privacy &amp; Open Source
-              </h3>
-              <ul className="space-y-2 text-xs text-zinc-600">
-                <li className="flex items-start gap-2">
-                  <ShieldCheck
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    <strong className="text-zinc-800">Privacy Policy:</strong>{" "}
-                    Zero file retention, zero analytics tracking on documents.
-                  </span>
-                </li>
-                <li>
-                  <strong className="text-zinc-800">Legal Notice:</strong>{" "}
-                  Independent formatting utility referencing public official
-                  exam notification dimensions.
-                </li>
-                <li>
-                  <strong className="text-zinc-800">Open Source Stack:</strong>{" "}
-                  Built with React, pdf.js (Mozilla), pdf-lib, and Tailwind CSS.
-                </li>
-              </ul>
-            </div>
+            <p className="text-xs font-medium text-zinc-600">
+              Files never leave your browser
+            </p>
           </div>
         </div>
       </footer>

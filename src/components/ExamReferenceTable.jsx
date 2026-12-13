@@ -40,11 +40,11 @@ export default function ExamReferenceTable({ selectedPresetId }) {
   return (
     <section
       aria-labelledby="reference-table-heading"
-      className="rounded-3xl border border-slate-200/70 bg-white shadow-xs"
+      className="rounded-3xl border border-rose-100 bg-white shadow-xs"
     >
-      <div className="flex flex-col gap-3 border-b border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+      <div className="flex flex-col gap-3 border-b border-rose-100 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="flex items-start gap-2.5">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-900 ring-1 ring-blue-200">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-600">
             <Table2 className="h-4 w-4" aria-hidden="true" />
           </div>
           <div>
@@ -70,10 +70,10 @@ export default function ExamReferenceTable({ selectedPresetId }) {
             to="/"
             end
             aria-current={categoryFilter === "ALL" ? "page" : undefined}
-            className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+            className={`rounded-xl border px-2.5 py-1 text-xs font-semibold transition-colors ${
               categoryFilter === "ALL"
-                ? "bg-blue-900 text-white"
-                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                ? "border-rose-200 bg-rose-100/80 text-rose-800"
+                : "border-transparent bg-rose-50/50 text-slate-600 hover:bg-rose-100/60"
             }`}
           >
             All ({EXAM_PRESETS.length})
@@ -83,10 +83,10 @@ export default function ExamReferenceTable({ selectedPresetId }) {
               key={cat.id}
               to={`/category/${categoryIdToSlug(cat.id)}`}
               aria-current={categoryFilter === cat.id ? "page" : undefined}
-              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+              className={`rounded-xl border px-2.5 py-1 text-xs font-semibold transition-colors ${
                 categoryFilter === cat.id
-                  ? "bg-blue-900 text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "border-rose-200 bg-rose-100/80 text-rose-800"
+                  : "border-transparent bg-rose-50/50 text-slate-600 hover:bg-rose-100/60"
               }`}
             >
               {cat.id}
@@ -121,8 +121,8 @@ export default function ExamReferenceTable({ selectedPresetId }) {
                   key={preset.id}
                   className={
                     isSelected
-                      ? "bg-blue-50/60"
-                      : "transition-colors hover:bg-slate-50"
+                      ? "bg-rose-50/70"
+                      : "transition-colors hover:bg-rose-50/40"
                   }
                 >
                   <td className="px-4 py-2.5 whitespace-nowrap">
@@ -135,7 +135,7 @@ export default function ExamReferenceTable({ selectedPresetId }) {
                   <td className="px-4 py-2.5 font-semibold text-slate-900">
                     {preset.exam}
                   </td>
-                  <td className="px-4 py-2.5 font-medium text-blue-900">
+                  <td className="px-4 py-2.5 font-medium text-rose-700">
                     {preset.docType}
                   </td>
                   <td className="px-4 py-2.5 font-mono whitespace-nowrap text-slate-700">
@@ -165,11 +165,11 @@ export default function ExamReferenceTable({ selectedPresetId }) {
                         </span>
                       </span>
                     ) : preset.autoEnableNameDate ? (
-                      <span className="font-medium text-indigo-800">
+                      <span className="font-medium text-rose-700">
                         Auto Name &amp; Date Strip
                       </span>
                     ) : preset.specialFeature ? (
-                      <span className="font-medium text-blue-800">
+                      <span className="font-medium text-rose-700">
                         {preset.specialFeature}
                       </span>
                     ) : (
@@ -181,10 +181,10 @@ export default function ExamReferenceTable({ selectedPresetId }) {
                       to={`/${preset.slug}`}
                       aria-label={`Open ${preset.exam} ${preset.docType} tool`}
                       title={`Open ${preset.exam} ${preset.docType} tool`}
-                      className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                      className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                         isSelected
-                          ? "bg-blue-900 text-white"
-                          : "border border-blue-200 bg-blue-50 text-blue-900 hover:bg-blue-900 hover:text-white"
+                          ? "bg-rose-600 text-white"
+                          : "border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white"
                       }`}
                     >
                       <span>{isSelected ? "Active" : "Open Tool"}</span>
@@ -202,11 +202,11 @@ export default function ExamReferenceTable({ selectedPresetId }) {
       </div>
 
       {categoryFilter === "ALL" && rows.length > INITIAL_VISIBLE && (
-        <div className="flex justify-center border-t border-slate-100 bg-slate-50/70 px-4 py-3">
+        <div className="flex justify-center border-t border-rose-100 bg-rose-50/40 px-4 py-3">
           <button
             type="button"
             onClick={() => setShowAllRows((prev) => !prev)}
-            className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+            className="rounded-xl border border-rose-200 bg-white px-4 py-2 text-xs font-bold text-rose-700 transition-colors hover:border-rose-400 hover:bg-rose-50"
           >
             {showAllRows
               ? "Show Top 15 Specs"

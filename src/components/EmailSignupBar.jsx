@@ -92,11 +92,11 @@ export default function EmailSignupBar() {
   return (
     <section
       aria-labelledby="email-signup-heading"
-      className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
+      className="rounded-2xl border border-rose-100 bg-white p-4 shadow-xs sm:p-5"
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-start gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-900 ring-1 ring-blue-200">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-rose-600">
             <BellRing className="h-4 w-4" aria-hidden="true" />
           </div>
           <div>
@@ -130,7 +130,7 @@ export default function EmailSignupBar() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
               aria-label="Email address for exam alerts"
-              className="w-full rounded-lg border border-slate-300 bg-slate-50 py-2 pr-3 pl-9 text-xs text-slate-900 placeholder:text-slate-600 focus:border-blue-900 focus:bg-white focus:outline-none sm:text-sm"
+              className="w-full rounded-xl border border-rose-200 bg-rose-50/40 py-2 pr-3 pl-9 text-xs text-slate-900 placeholder:text-slate-600 focus:border-rose-500 focus:bg-white focus:ring-2 focus:ring-rose-500/20 focus:outline-none sm:text-sm"
             />
           </div>
 
@@ -138,7 +138,7 @@ export default function EmailSignupBar() {
             value={exam}
             onChange={(e) => setExam(e.target.value)}
             aria-label="Primary Exam"
-            className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-medium text-slate-800 focus:border-blue-900 focus:bg-white focus:outline-none sm:text-sm"
+            className="rounded-xl border border-rose-200 bg-rose-50/40 px-2.5 py-2 text-xs font-medium text-slate-800 focus:border-rose-500 focus:bg-white focus:ring-2 focus:ring-rose-500/20 focus:outline-none sm:text-sm"
           >
             {EXAM_OPTIONS.map((opt) => (
               <option key={opt} value={opt}>
@@ -150,7 +150,7 @@ export default function EmailSignupBar() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="shrink-0 rounded-lg bg-blue-900 px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-blue-800 disabled:opacity-50 sm:text-sm"
+            className="shrink-0 rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white shadow-xs shadow-rose-200/50 transition-colors hover:bg-rose-700 disabled:opacity-50 sm:text-sm"
           >
             {isSubmitting ? "Saving..." : "Subscribe Free"}
           </button>

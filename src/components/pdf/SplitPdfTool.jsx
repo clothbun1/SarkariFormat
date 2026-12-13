@@ -166,8 +166,8 @@ export default function SplitPdfTool() {
         }}
       />
 
-      <div className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-7 text-center">
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-100 text-blue-900">
+      <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-rose-300 bg-rose-50/40 px-5 py-7 text-center">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-rose-100 text-rose-600">
           <FileUp className="h-5 w-5" aria-hidden="true" />
         </div>
         <p className="mt-2.5 text-sm font-bold text-slate-900">
@@ -182,7 +182,7 @@ export default function SplitPdfTool() {
           type="button"
           disabled={isBusy}
           onClick={() => inputRef.current?.click()}
-          className="mt-4 rounded-lg bg-blue-900 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+          className="mt-4 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700 disabled:opacity-50"
         >
           {pdfData ? "Choose Another PDF" : "Upload Multi-Page PDF"}
         </button>
@@ -233,8 +233,8 @@ export default function SplitPdfTool() {
                 onClick={() => setSplitMode("every")}
                 className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   splitMode === "every"
-                    ? "border-blue-900 bg-blue-900 text-white"
-                    : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                    ? "border-rose-600 bg-rose-600 text-white"
+                    : "border-rose-200 bg-rose-50/40 text-slate-700 hover:bg-rose-100/60"
                 }`}
               >
                 Extract Every Page as Separate PDF
@@ -244,8 +244,8 @@ export default function SplitPdfTool() {
                 onClick={() => setSplitMode("range")}
                 className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   splitMode === "range"
-                    ? "border-blue-900 bg-blue-900 text-white"
-                    : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                    ? "border-rose-600 bg-rose-600 text-white"
+                    : "border-rose-200 bg-rose-50/40 text-slate-700 hover:bg-rose-100/60"
                 }`}
               >
                 Split by Custom Range
@@ -270,7 +270,7 @@ export default function SplitPdfTool() {
                   value={rangeInput}
                   onChange={(e) => setRangeInput(e.target.value)}
                   placeholder="1-2, 3, 4-5"
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm text-slate-900 focus:border-blue-900 focus:outline-none sm:max-w-md"
+                  className="mt-1.5 w-full rounded-lg border border-rose-200 px-3 py-2 font-mono text-sm text-slate-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none sm:max-w-md"
                 />
               </div>
             )}
@@ -278,7 +278,7 @@ export default function SplitPdfTool() {
             <button
               type="button"
               onClick={handleSplit}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-900 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-800 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700 sm:w-auto"
             >
               <Scissors className="h-4 w-4" aria-hidden="true" />
               <span>
@@ -305,7 +305,7 @@ export default function SplitPdfTool() {
             <a
               href={result.zipUrl}
               download={result.zipFilename}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-blue-800"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700"
             >
               <Archive className="h-4 w-4" aria-hidden="true" />
               <span>Download All as ZIP ({result.zipSizeKB} KB)</span>

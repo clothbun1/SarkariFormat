@@ -44,8 +44,8 @@ const FEATURED_PDF_BENTO_CARDS = [
     summary: "Grayscale clean & shrink BPSC / State PCS certificates under 100 KB.",
     badges: ["Max 100 KB", "A4 PDF", "Grayscale"],
     icon: Minimize2,
-    tileClass: "bg-emerald-500 text-white shadow-emerald-500/20",
-    badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    tileClass: "bg-rose-600 text-white shadow-rose-200/60",
+    badgeClass: "border-rose-200 bg-rose-50 text-rose-700",
   },
   {
     slug: "aadhaar-pdf-unlocker",
@@ -53,8 +53,8 @@ const FEATURED_PDF_BENTO_CARDS = [
     summary: "Remove password protection from e-Aadhaar & e-PAN locally.",
     badges: ["Zero Upload", "A4 PDF", "Instant"],
     icon: LockOpen,
-    tileClass: "bg-emerald-500 text-white shadow-emerald-500/20",
-    badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    tileClass: "bg-pink-600 text-white shadow-pink-200/60",
+    badgeClass: "border-rose-200 bg-rose-50 text-rose-700",
   },
 ];
 
@@ -70,28 +70,28 @@ function getPresetTheme(preset) {
   if (isBihar) {
     return {
       icon: isSignature ? PenTool : FileText,
-      tileClass: "bg-rose-500 text-white shadow-rose-500/20",
+      tileClass: "bg-rose-600 text-white shadow-rose-200/60",
       badgeClass: "border-rose-200 bg-rose-50 text-rose-700",
     };
   }
   if (isSignature) {
     return {
       icon: PenTool,
-      tileClass: "bg-indigo-600 text-white shadow-indigo-500/20",
-      badgeClass: "border-indigo-200 bg-indigo-50 text-indigo-700",
+      tileClass: "bg-pink-600 text-white shadow-pink-200/60",
+      badgeClass: "border-rose-200 bg-rose-50 text-rose-700",
     };
   }
   if (isUpscOrCentral) {
     return {
       icon: Award,
-      tileClass: "bg-amber-500 text-white shadow-amber-500/20",
-      badgeClass: "border-amber-200 bg-amber-50 text-amber-700",
+      tileClass: "bg-rose-500 text-white shadow-rose-200/60",
+      badgeClass: "border-rose-200 bg-rose-50 text-rose-700",
     };
   }
   return {
     icon: ImageIcon,
-    tileClass: "bg-blue-600 text-white shadow-blue-500/20",
-    badgeClass: "border-blue-200 bg-blue-50 text-blue-700",
+    tileClass: "bg-rose-600 text-white shadow-rose-200/60",
+    badgeClass: "border-rose-200 bg-rose-50 text-rose-700",
   };
 }
 
@@ -172,7 +172,7 @@ export default function ExamSelector({
       className="space-y-6"
     >
       {/* Category Filter Bar + Tool Directory Header */}
-      <div className="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs sm:p-6">
+      <div className="rounded-3xl border border-rose-100 bg-white p-5 shadow-xs sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2
@@ -190,7 +190,7 @@ export default function ExamSelector({
           <div className="flex flex-wrap items-center gap-2">
             <Link
               to="/checklist"
-              className="inline-flex items-center gap-1.5 rounded-2xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-100"
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100"
             >
               <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Exam Checklist →</span>
@@ -199,8 +199,8 @@ export default function ExamSelector({
               to="/custom-resizer"
               className={`inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 isCustom
-                  ? "border-indigo-600 bg-indigo-600 text-white shadow-sm"
-                  : "border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-400 hover:text-indigo-700"
+                  ? "border-rose-600 bg-rose-600 text-white shadow-sm shadow-rose-200/50"
+                  : "border-rose-200/80 bg-rose-50/40 text-slate-700 hover:border-rose-400 hover:text-rose-700"
               }`}
             >
               <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
@@ -213,7 +213,7 @@ export default function ExamSelector({
         <div className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-center">
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-600"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-rose-400"
               aria-hidden="true"
             />
             <input
@@ -222,14 +222,14 @@ export default function ExamSelector({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter presets by exam, state, or document..."
               aria-label="Filter exam presets"
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pr-9 pl-10 text-sm text-slate-900 placeholder:text-slate-600 focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/15 focus:outline-none"
+              className="w-full rounded-2xl border border-rose-200 bg-rose-50/40 py-2.5 pr-9 pl-10 text-sm text-slate-900 placeholder:text-slate-600 focus:border-rose-500 focus:bg-white focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear filter search"
-                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-1 text-slate-600 hover:bg-slate-200 hover:text-slate-800"
+                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-1 text-slate-600 hover:bg-rose-100 hover:text-rose-800"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -300,10 +300,10 @@ export default function ExamSelector({
                   to={pill.to}
                   end={pill.id === "ALL"}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
+                  className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all ${
                     active
-                      ? "bg-slate-900 text-white shadow-xs"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
+                      ? "border-rose-200 bg-rose-100/80 text-rose-800 shadow-2xs"
+                      : "border-transparent bg-rose-50/50 text-slate-600 hover:bg-rose-100/60 hover:text-rose-800"
                   }`}
                 >
                   {pill.label}
@@ -316,7 +316,7 @@ export default function ExamSelector({
 
       {/* Bento Tool Card Matrix */}
       {filteredPresets.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center shadow-xs">
+        <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-rose-300 bg-white px-6 py-12 text-center shadow-xs">
           <p className="font-display text-base font-bold text-slate-800">
             No matching exam presets for &ldquo;{searchQuery}&rdquo;
           </p>
@@ -328,13 +328,13 @@ export default function ExamSelector({
             <Link
               to="/"
               onClick={() => setSearchQuery("")}
-              className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100"
             >
               Reset filters
             </Link>
             <Link
               to="/custom-resizer"
-              className="rounded-2xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700"
+              className="rounded-2xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700"
             >
               Use Custom Size
             </Link>
@@ -374,7 +374,7 @@ export default function ExamSelector({
                   <span className="rounded-lg border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
                     5–20 KB
                   </span>
-                  <span className="rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                  <span className="rounded-lg border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
                     White BG
                   </span>
                 </div>
@@ -387,7 +387,7 @@ export default function ExamSelector({
                     key={card.slug}
                     to={`/${card.slug}`}
                     aria-label={`Open ${card.title} tool`}
-                    className="group flex flex-col justify-between rounded-2xl border border-emerald-200/80 bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl"
+                    className="group flex flex-col justify-between rounded-2xl border border-rose-200/80 bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3">
@@ -397,7 +397,7 @@ export default function ExamSelector({
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </div>
                         <ArrowRight
-                          className="h-4 w-4 text-slate-600 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-emerald-600"
+                          className="h-4 w-4 text-slate-600 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-rose-600"
                           aria-hidden="true"
                         />
                       </div>
@@ -439,8 +439,8 @@ export default function ExamSelector({
                   aria-label={`Open ${preset.exam} ${preset.docType} tool (${preset.widthPx}×${preset.heightPx} px, ${preset.minKB}–${preset.maxKB} KB)`}
                   className={`group flex flex-col justify-between rounded-2xl border bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl ${
                     selected
-                      ? "border-indigo-500 ring-2 ring-indigo-500/20"
-                      : "border-slate-200/70"
+                      ? "border-rose-500 ring-2 ring-rose-500/20"
+                      : "border-rose-100 hover:border-rose-300"
                   }`}
                 >
                   <div>
@@ -452,12 +452,12 @@ export default function ExamSelector({
                       </div>
                       {selected ? (
                         <CheckCircle2
-                          className="h-5 w-5 shrink-0 text-indigo-600"
+                          className="h-5 w-5 shrink-0 text-rose-600"
                           aria-hidden="true"
                         />
                       ) : (
                         <ArrowRight
-                          className="h-4 w-4 shrink-0 text-slate-600 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-slate-900"
+                          className="h-4 w-4 shrink-0 text-slate-600 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-rose-600"
                           aria-hidden="true"
                         />
                       )}
@@ -466,7 +466,7 @@ export default function ExamSelector({
                     <h3 className="mt-4 font-display text-sm font-bold leading-snug text-slate-900">
                       {preset.exam}
                     </h3>
-                    <p className="text-xs font-semibold text-indigo-600">
+                    <p className="text-xs font-semibold text-rose-600">
                       {preset.docType}
                     </p>
                     <p className="mt-1.5 line-clamp-1 text-xs text-slate-600">
@@ -480,7 +480,7 @@ export default function ExamSelector({
                     >
                       {preset.minKB}–{preset.maxKB} KB
                     </span>
-                    <span className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-600">
+                    <span className="rounded-lg border border-rose-100 bg-rose-50/60 px-2 py-0.5 font-mono text-[11px] font-medium text-rose-800">
                       {preset.widthPx}×{preset.heightPx}
                     </span>
                     {preset.verifiedYear && (
@@ -489,12 +489,12 @@ export default function ExamSelector({
                       </span>
                     )}
                     {isSig && (
-                      <span className="rounded-lg border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
+                      <span className="rounded-lg border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
                         White BG
                       </span>
                     )}
                     {preset.autoEnableNameDate && (
-                      <span className="rounded-lg border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700">
+                      <span className="rounded-lg border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
                         Name+Date
                       </span>
                     )}
@@ -521,19 +521,19 @@ export default function ExamSelector({
               <Link
                 to="/custom-resizer"
                 aria-label="Open Custom Size Resizer tool"
-                className={`group flex flex-col justify-between rounded-2xl border border-dashed bg-slate-50/70 p-5 transition-all duration-200 hover:-translate-y-1 hover:bg-white hover:shadow-xl ${
+                className={`group flex flex-col justify-between rounded-2xl border border-dashed bg-rose-50/40 p-5 transition-all duration-200 hover:-translate-y-1 hover:bg-white hover:shadow-xl ${
                   isCustom
-                    ? "border-indigo-500 ring-2 ring-indigo-500/20"
-                    : "border-slate-300"
+                    ? "border-rose-500 ring-2 ring-rose-500/20"
+                    : "border-rose-300"
                 }`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-800 text-white shadow-md">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-600 text-white shadow-md shadow-rose-200/60">
                       <SlidersHorizontal className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <ArrowRight
-                      className="h-4 w-4 text-slate-600 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-slate-900"
+                      className="h-4 w-4 text-slate-600 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-rose-600"
                       aria-hidden="true"
                     />
                   </div>
@@ -545,10 +545,10 @@ export default function ExamSelector({
                   </p>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-1.5">
-                  <span className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                  <span className="rounded-lg border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
                     Any Unit
                   </span>
-                  <span className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                  <span className="rounded-lg border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
                     Custom KB
                   </span>
                 </div>
@@ -563,7 +563,7 @@ export default function ExamSelector({
                 type="button"
                 onClick={() => setShowAllPresets((prev) => !prev)}
                 aria-expanded={showAllPresets}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-slate-900 px-6 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-indigo-600 hover:shadow-lg"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-rose-600 px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-rose-200/50 transition-all hover:-translate-y-0.5 hover:bg-rose-700 hover:shadow-lg"
               >
                 <span>
                   {showAllPresets

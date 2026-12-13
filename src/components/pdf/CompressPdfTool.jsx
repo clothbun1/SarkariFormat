@@ -202,12 +202,12 @@ export default function CompressPdfTool({
   return (
     <div className="space-y-4">
       {lockedPreset ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3">
-          <div className="flex items-center gap-2 text-xs font-bold text-emerald-900">
-            <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-rose-200 bg-rose-50/60 px-4 py-3">
+          <div className="flex items-center gap-2 text-xs font-bold text-rose-900">
+            <Lock className="h-3.5 w-3.5 shrink-0 text-rose-600" aria-hidden="true" />
             <span>{lockedPreset.bannerLabel || lockedPreset.label}</span>
           </div>
-          <span className="rounded-full border border-emerald-200 bg-white px-3 py-1 font-mono text-[11px] font-bold text-emerald-800">
+          <span className="rounded-full border border-rose-200 bg-white px-3 py-1 font-mono text-[11px] font-bold text-rose-700">
             {lockedPreset.badge} • PDF
           </span>
         </div>
@@ -222,9 +222,9 @@ export default function CompressPdfTool({
       )}
 
       {/* Grayscale Document Enhance Toggle */}
-      <div className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-3.5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-2 rounded-xl border border-rose-100 bg-white p-3.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-2">
-          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-blue-900" aria-hidden="true" />
+          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" aria-hidden="true" />
           <div>
             <p className="text-xs font-bold text-slate-900">
               Grayscale / Document Enhance
@@ -240,7 +240,7 @@ export default function CompressPdfTool({
             type="checkbox"
             checked={grayscaleEnhance}
             onChange={(e) => setGrayscaleEnhance(e.target.checked)}
-            className="h-4 w-4 rounded border-slate-300 text-blue-900 focus:ring-blue-900"
+            className="h-4 w-4 rounded border-rose-300 text-rose-600 focus:ring-rose-500"
           />
           <span className="text-xs font-semibold text-slate-700">
             {grayscaleEnhance ? "Enabled" : "Off"}
@@ -263,7 +263,7 @@ export default function CompressPdfTool({
       />
 
       <SmallpdfDropzone
-        accent="emerald"
+        accent="rose"
         disabled={isBusy}
         selectedTitle={selectedFile ? selectedFile.name : null}
         ctaText={selectedFile ? "Choose Another PDF" : "Choose File"}

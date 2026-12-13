@@ -92,7 +92,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-blue-900 px-4 py-2 text-xs font-bold text-white hover:bg-blue-800"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700"
           >
             <Home className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to All Tools</span>
@@ -101,7 +101,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
             <Link
               key={item.slug}
               to={`/${item.slug}`}
-              className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:border-blue-900 hover:text-blue-900"
+              className="rounded-xl border border-rose-200 bg-rose-50/60 px-3 py-2 text-xs font-semibold text-rose-800 hover:border-rose-400 hover:bg-rose-100"
             >
               {item.label}
             </Link>
@@ -121,7 +121,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
         >
           <Link
             to="/"
-            className="inline-flex items-center gap-1 font-semibold text-blue-900 hover:underline"
+            className="inline-flex items-center gap-1 font-semibold text-rose-700 hover:underline"
           >
             <Home className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Home (SarkariFormat)</span>
@@ -134,11 +134,11 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
           </span>
         </nav>
 
-        <div className="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs sm:p-6">
+        <div className="rounded-3xl border border-rose-100 bg-white p-5 shadow-xs sm:p-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-block rounded-full bg-indigo-50 px-3 py-0.5 text-[11px] font-bold text-indigo-700 ring-1 ring-indigo-200">
+                <span className="inline-block rounded-full border border-rose-200 bg-rose-50 px-3 py-0.5 text-[11px] font-bold text-rose-700">
                   {pageContent.category} • Official Preset Locked
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
@@ -152,7 +152,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
             </div>
             <Link
               to="/"
-              className="inline-flex w-fit shrink-0 items-center gap-1 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+              className="inline-flex w-fit shrink-0 items-center gap-1 rounded-2xl border border-rose-200 bg-rose-50/70 px-3.5 py-2 text-xs font-semibold text-rose-800 transition-colors hover:bg-rose-100"
             >
               <span>← Change Exam</span>
             </Link>
@@ -244,18 +244,18 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
             <dt className="text-[11px] font-semibold text-slate-600">
               File Size (Min / Max)
             </dt>
-            <dd className="mt-0.5 font-mono text-sm font-bold text-blue-900">
+            <dd className="mt-0.5 font-mono text-sm font-bold text-rose-700">
               {pageContent.minKB}–{pageContent.maxKB} KB (Target ~{pageContent.targetKB} KB)
             </dd>
           </div>
         </dl>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-rose-100 bg-rose-50/40 px-3.5 py-2.5 text-xs">
           <div>
             <span className="font-semibold text-slate-600">
               Output Filename:{" "}
             </span>
-            <code className="rounded bg-white px-2 py-0.5 font-mono font-bold text-slate-900 ring-1 ring-slate-200">
+            <code className="rounded bg-white px-2 py-0.5 font-mono font-bold text-slate-900 ring-1 ring-rose-200">
               {pageContent.autoFilename}
             </code>
           </div>
@@ -263,7 +263,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
             href={pageContent.portalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-bold text-blue-900 hover:underline"
+            className="inline-flex items-center gap-1 font-bold text-rose-700 hover:underline"
           >
             <span>
               Official Portal: {pageContent.portalUrl.replace(/^https?:\/\//, "")}
@@ -366,7 +366,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
               key={item.step}
               className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5"
             >
-              <div className="flex items-center gap-1.5 text-xs font-bold text-blue-900">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-rose-700">
                 <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{item.step}</span>
               </div>
@@ -381,10 +381,10 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
       {/* Collapsible Exam-Specific FAQ Section */}
       <section
         aria-labelledby="landing-faq-heading"
-        className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
+        className="rounded-3xl border border-rose-100 bg-white p-4 shadow-xs sm:p-6"
       >
-        <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-          <HelpCircle className="h-4 w-4 text-blue-900" aria-hidden="true" />
+        <div className="flex items-center gap-2 border-b border-rose-100 pb-3">
+          <HelpCircle className="h-4 w-4 text-rose-600" aria-hidden="true" />
           <h2
             id="landing-faq-heading"
             className="text-base font-bold text-slate-900 sm:text-lg"
@@ -426,7 +426,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
             </h2>
             <Link
               to="/"
-              className="text-xs font-semibold text-blue-900 hover:underline"
+              className="text-xs font-semibold text-rose-700 hover:underline"
             >
               View All 85+ Tools →
             </Link>
@@ -437,7 +437,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
               <Link
                 key={rel.slug}
                 to={`/${rel.slug}`}
-                className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 transition-colors hover:border-blue-900 hover:bg-blue-50/50"
+                className="flex items-center justify-between gap-2 rounded-xl border border-rose-100 bg-rose-50/40 p-3 transition-colors hover:border-rose-400 hover:bg-rose-50"
               >
                 <div className="min-w-0">
                   <p className="truncate text-xs font-bold text-slate-900">
@@ -446,7 +446,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
                   <p className="text-[11px] text-slate-600">{rel.sub}</p>
                 </div>
                 <ArrowRight
-                  className="h-4 w-4 shrink-0 text-blue-900"
+                  className="h-4 w-4 shrink-0 text-rose-600"
                   aria-hidden="true"
                 />
               </Link>

@@ -257,7 +257,7 @@ export default function CropPdfTool() {
         }}
       />
 
-      <div className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-6 text-center">
+      <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-rose-300 bg-rose-50/40 px-5 py-6 text-center">
         <p className="text-sm font-bold text-slate-900">
           {fileName
             ? `${fileName} (${numPages} pages)`
@@ -267,7 +267,7 @@ export default function CropPdfTool() {
           type="button"
           disabled={isBusy}
           onClick={() => inputRef.current?.click()}
-          className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-blue-900 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+          className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700 disabled:opacity-50"
         >
           <FileUp className="h-4 w-4" aria-hidden="true" />
           <span>{pdfBytes ? "Choose Another PDF" : "Upload PDF File"}</span>
@@ -326,7 +326,7 @@ export default function CropPdfTool() {
                   onClick={() => setApplyToAll(false)}
                   className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
                     !applyToAll
-                      ? "bg-blue-900 text-white"
+                      ? "bg-rose-600 text-white"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -337,7 +337,7 @@ export default function CropPdfTool() {
                   onClick={() => setApplyToAll(true)}
                   className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
                     applyToAll
-                      ? "bg-blue-900 text-white"
+                      ? "bg-rose-600 text-white"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -388,32 +388,32 @@ export default function CropPdfTool() {
                       width: `${(activeCrop.right - activeCrop.left) * 100}%`,
                       height: `${(activeCrop.bottom - activeCrop.top) * 100}%`,
                     }}
-                    className="absolute cursor-move border-2 border-sky-400 shadow-[0_0_0_1px_rgba(15,23,42,0.5)]"
+                    className="absolute cursor-move border-2 border-rose-400 shadow-[0_0_0_1px_rgba(15,23,42,0.5)]"
                   >
                     {/* 4 Corner Handles */}
                     <button
                       type="button"
                       aria-label="Resize top-left crop corner"
                       onPointerDown={(e) => startDrag(e, "nw")}
-                      className="absolute -top-2 -left-2 h-4 w-4 cursor-nwse-resize rounded-full border-2 border-white bg-blue-900"
+                      className="absolute -top-2 -left-2 h-4 w-4 cursor-nwse-resize rounded-full border-2 border-white bg-rose-600"
                     />
                     <button
                       type="button"
                       aria-label="Resize top-right crop corner"
                       onPointerDown={(e) => startDrag(e, "ne")}
-                      className="absolute -top-2 -right-2 h-4 w-4 cursor-nesw-resize rounded-full border-2 border-white bg-blue-900"
+                      className="absolute -top-2 -right-2 h-4 w-4 cursor-nesw-resize rounded-full border-2 border-white bg-rose-600"
                     />
                     <button
                       type="button"
                       aria-label="Resize bottom-left crop corner"
                       onPointerDown={(e) => startDrag(e, "sw")}
-                      className="absolute -bottom-2 -left-2 h-4 w-4 cursor-nesw-resize rounded-full border-2 border-white bg-blue-900"
+                      className="absolute -bottom-2 -left-2 h-4 w-4 cursor-nesw-resize rounded-full border-2 border-white bg-rose-600"
                     />
                     <button
                       type="button"
                       aria-label="Resize bottom-right crop corner"
                       onPointerDown={(e) => startDrag(e, "se")}
-                      className="absolute -bottom-2 -right-2 h-4 w-4 cursor-nwse-resize rounded-full border-2 border-white bg-blue-900"
+                      className="absolute -bottom-2 -right-2 h-4 w-4 cursor-nwse-resize rounded-full border-2 border-white bg-rose-600"
                     />
                   </div>
                 </div>
@@ -480,7 +480,7 @@ export default function CropPdfTool() {
                       max={45}
                       value={ctrl.val}
                       onChange={(e) => ctrl.onChange(Number(e.target.value))}
-                      className="mt-1 h-1.5 w-full cursor-pointer accent-blue-900"
+                      className="mt-1 h-1.5 w-full cursor-pointer accent-rose-600"
                     />
                   </div>
                 ))}
@@ -489,7 +489,7 @@ export default function CropPdfTool() {
               <button
                 type="button"
                 onClick={handleApplyCrop}
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-900 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-800"
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700"
               >
                 <Crop className="h-4 w-4" aria-hidden="true" />
                 <span>
@@ -516,13 +516,13 @@ export default function CropPdfTool() {
             />
             <p className="text-xs text-slate-600">
               Pages: <strong>{result.pageCount}</strong> • Output Size:{" "}
-              <strong className="text-blue-900">{result.sizeKB} KB</strong>
+              <strong className="text-rose-700">{result.sizeKB} KB</strong>
             </p>
           </div>
           <a
             href={result.url}
             download={`${fileName.replace(/\.pdf$/i, "")}-cropped.pdf`}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-900 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-800"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Download Cropped PDF</span>

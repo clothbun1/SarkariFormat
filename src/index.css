@@ -7,7 +7,7 @@
 
 @layer base {
   body {
-    background-color: #f8fafc;
+    background-color: #fff1f2;
     color: #0f172a;
     font-family: var(--font-sans);
   }

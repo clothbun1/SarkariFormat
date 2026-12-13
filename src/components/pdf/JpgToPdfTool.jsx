@@ -171,8 +171,8 @@ export default function JpgToPdfTool() {
         }}
       />
 
-      <div className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-7 text-center">
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-100 text-blue-900">
+      <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-rose-300 bg-rose-50/40 px-5 py-7 text-center">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-rose-100 text-rose-600">
           <ImagePlus className="h-5 w-5" aria-hidden="true" />
         </div>
         <p className="mt-2.5 text-sm font-bold text-slate-900">
@@ -185,7 +185,7 @@ export default function JpgToPdfTool() {
           type="button"
           disabled={isBusy}
           onClick={() => inputRef.current?.click()}
-          className="mt-4 rounded-lg bg-blue-900 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+          className="mt-4 rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700 disabled:opacity-50"
         >
           Add Images ({images.length} added)
         </button>
@@ -202,7 +202,7 @@ export default function JpgToPdfTool() {
                 type="checkbox"
                 checked={grayscaleEnhance}
                 onChange={(e) => setGrayscaleEnhance(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-slate-300 text-blue-900"
+                className="h-3.5 w-3.5 rounded border-rose-300 text-rose-600"
               />
               <span>Grayscale Scan Enhance</span>
             </label>
@@ -267,7 +267,7 @@ export default function JpgToPdfTool() {
             type="button"
             disabled={isBusy}
             onClick={handleBuildPdf}
-            className="mt-2 w-full rounded-xl bg-blue-900 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-800 disabled:opacity-50"
+            className="mt-2 w-full rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700 disabled:opacity-50"
           >
             Convert {images.length} Image{images.length > 1 ? "s" : ""} to A4 PDF
           </button>
@@ -300,7 +300,7 @@ export default function JpgToPdfTool() {
           <a
             href={result.url}
             download={`sarkariformat-a4-${effectiveMaxKB}kb.pdf`}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-900 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-800"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Download A4 PDF</span>

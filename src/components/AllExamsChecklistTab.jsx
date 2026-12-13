@@ -181,10 +181,10 @@ export default function AllExamsChecklistTab({
   return (
     <section aria-labelledby="checklist-heading" className="space-y-4">
       {/* Header & Controls Card */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 print:border-0 print:shadow-none">
+      <div className="rounded-3xl border border-rose-100 bg-white p-4 shadow-xs sm:p-5 print:border-0 print:shadow-none">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-900 text-white print:hidden">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-600 text-white shadow-sm shadow-rose-200/50 print:hidden">
               <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
@@ -202,30 +202,30 @@ export default function AllExamsChecklistTab({
 
           <div
             role="status"
-            className="inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800 print:hidden"
+            className="inline-flex w-fit items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-medium text-rose-700 print:hidden"
           >
-            <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
+            <Lock className="h-3.5 w-3.5 shrink-0 text-rose-600" aria-hidden="true" />
             <span>Saved locally in your browser</span>
           </div>
         </div>
 
         {/* View Mode + Search + Exam Dropdown */}
-        <div className="mt-4 space-y-3 border-t border-slate-100 pt-4 print:hidden">
+        <div className="mt-4 space-y-3 border-t border-rose-100 pt-4 print:hidden">
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
             {/* Single Exam vs All Exams Summary Toggle */}
             <div
               role="group"
               aria-label="Checklist view mode"
-              className="inline-flex w-fit rounded-lg border border-slate-200 bg-slate-50 p-0.5"
+              className="inline-flex w-fit rounded-xl border border-rose-200 bg-rose-50/40 p-0.5"
             >
               <button
                 type="button"
                 onClick={() => setViewMode("single")}
                 aria-pressed={viewMode === "single"}
-                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                   viewMode === "single"
-                    ? "bg-blue-900 text-white shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-rose-600 text-white shadow-xs"
+                    : "text-slate-600 hover:text-rose-800"
                 }`}
               >
                 Single Exam Checklist
@@ -234,10 +234,10 @@ export default function AllExamsChecklistTab({
                 type="button"
                 onClick={() => setViewMode("all")}
                 aria-pressed={viewMode === "all"}
-                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                   viewMode === "all"
-                    ? "bg-blue-900 text-white shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-rose-600 text-white shadow-xs"
+                    : "text-slate-600 hover:text-rose-800"
                 }`}
               >
                 <Layers className="h-3.5 w-3.5" aria-hidden="true" />
@@ -253,7 +253,7 @@ export default function AllExamsChecklistTab({
               <button
                 type="button"
                 onClick={handleResetChecklist}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-rose-50"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Reset Checklist</span>
@@ -261,7 +261,7 @@ export default function AllExamsChecklistTab({
               <button
                 type="button"
                 onClick={handlePrint}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-blue-900 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-900 hover:bg-blue-100"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
               >
                 <Printer className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Print / Save Summary</span>
@@ -282,14 +282,14 @@ export default function AllExamsChecklistTab({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search exam (e.g. BPSC, UPSC, RPSC, NEET)..."
                 aria-label="Search checklist exams"
-                className="w-full rounded-lg border border-slate-300 bg-slate-50 py-2 pr-8 pl-9 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-900 focus:bg-white focus:outline-none sm:text-sm"
+                className="w-full rounded-xl border border-rose-200 bg-rose-50/40 py-2 pr-8 pl-9 text-xs text-slate-900 placeholder:text-slate-400 focus:border-rose-500 focus:bg-white focus:ring-2 focus:ring-rose-500/20 focus:outline-none sm:text-sm"
               />
               {searchQuery && (
                 <button
                   type="button"
                   aria-label="Clear checklist search"
                   onClick={() => setSearchQuery("")}
-                  className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-700"
+                  className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-rose-700"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -302,7 +302,7 @@ export default function AllExamsChecklistTab({
                   value={activeChecklist?.id || ""}
                   onChange={(e) => handleSelectExamChange(e.target.value)}
                   aria-label="Select exam checklist"
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:border-blue-900 focus:outline-none sm:text-sm"
+                  className="w-full rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none sm:text-sm"
                 >
                   {filteredChecklists.map((grp) => (
                     <option key={grp.id} value={grp.id}>
@@ -323,10 +323,10 @@ export default function AllExamsChecklistTab({
             <button
               type="button"
               onClick={() => setCategoryFilter("ALL")}
-              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+              className={`rounded-xl border px-2.5 py-1 text-xs font-semibold transition-colors ${
                 categoryFilter === "ALL"
-                  ? "bg-blue-900 text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "border-rose-200 bg-rose-100/80 text-rose-800"
+                  : "border-transparent bg-rose-50/50 text-slate-600 hover:bg-rose-100/60"
               }`}
             >
               All ({EXAM_PRESETS.length} Tools • {ALL_EXAM_CHECKLISTS.length} Exams)
@@ -334,10 +334,10 @@ export default function AllExamsChecklistTab({
             <button
               type="button"
               onClick={() => setCategoryFilter("Defence & Police")}
-              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+              className={`rounded-xl border px-2.5 py-1 text-xs font-semibold transition-colors ${
                 categoryFilter === "Defence & Police"
-                  ? "bg-blue-900 text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "border-rose-200 bg-rose-100/80 text-rose-800"
+                  : "border-transparent bg-rose-50/50 text-slate-600 hover:bg-rose-100/60"
               }`}
             >
               Police &amp; Defence ({categoryCounts["Defence & Police"] || 0})
@@ -347,10 +347,10 @@ export default function AllExamsChecklistTab({
                 key={cat.id}
                 type="button"
                 onClick={() => setCategoryFilter(cat.id)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+                className={`rounded-xl border px-2.5 py-1 text-xs font-semibold transition-colors ${
                   categoryFilter === cat.id
-                    ? "bg-blue-900 text-white"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    ? "border-rose-200 bg-rose-100/80 text-rose-800"
+                    : "border-transparent bg-rose-50/50 text-slate-600 hover:bg-rose-100/60"
                 }`}
               >
                 {cat.id} ({categoryCounts[cat.id] || 0})
@@ -360,16 +360,16 @@ export default function AllExamsChecklistTab({
         </div>
 
         {/* Live Progress Bar & Counter */}
-        <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50/70 p-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-blue-950 sm:text-sm">
+        <div className="mt-4 rounded-2xl border border-rose-200 bg-rose-50/60 p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-rose-950 sm:text-sm">
             <span>
               {viewMode === "single" && activeChecklist
                 ? `${stats.completed} of ${stats.total} items ready for ${activeChecklist.exam}`
                 : `${totalFilteredToolCount} Document Tools across ${visibleChecklists.length} ${visibleChecklists.length === 1 ? "Exam" : "Exams"} • ${stats.completed} of ${stats.total} checklist items ready`}
             </span>
-            <span className="font-mono text-blue-900">{stats.percent}%</span>
+            <span className="font-mono text-rose-700">{stats.percent}%</span>
           </div>
-          <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-blue-200">
+          <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-rose-200">
             <div
               className="h-full rounded-full bg-emerald-600 transition-all duration-200"
               style={{ width: `${stats.percent}%` }}
@@ -380,7 +380,7 @@ export default function AllExamsChecklistTab({
 
       {/* Checklist Groups */}
       {visibleChecklists.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
+        <div className="rounded-2xl border border-dashed border-rose-300 bg-white p-8 text-center">
           <p className="text-sm font-semibold text-slate-700">
             No exams match &ldquo;{searchQuery}&rdquo; in this category.
           </p>
@@ -390,7 +390,7 @@ export default function AllExamsChecklistTab({
               setSearchQuery("");
               setCategoryFilter("ALL");
             }}
-            className="mt-3 rounded-lg bg-blue-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-800"
+            className="mt-3 rounded-xl bg-rose-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-rose-700"
           >
             Reset Filters
           </button>
@@ -402,11 +402,11 @@ export default function AllExamsChecklistTab({
             return (
               <article
                 key={group.id}
-                className="rounded-xl border border-slate-200 bg-white shadow-sm"
+                className="rounded-2xl border border-rose-100 bg-white shadow-xs"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50/70 px-4 py-3 sm:px-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rose-100 bg-rose-50/40 px-4 py-3 sm:px-5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-bold text-blue-900">
+                    <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-bold text-rose-700">
                       {group.category}
                     </span>
                     <h2 className="text-sm font-bold text-slate-900 sm:text-base">
@@ -443,7 +443,7 @@ export default function AllExamsChecklistTab({
                             type="checkbox"
                             checked={isChecked}
                             onChange={() => toggleItem(item.id)}
-                            className="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 text-blue-900 focus:ring-blue-900"
+                            className="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded border-rose-300 text-rose-600 focus:ring-rose-500"
                           />
 
                           <div className="min-w-0 space-y-1">
@@ -464,8 +464,8 @@ export default function AllExamsChecklistTab({
                                   item.isLiveOnly
                                     ? "bg-amber-100 text-amber-900"
                                     : item.format === "PDF"
-                                      ? "bg-indigo-100 text-indigo-900"
-                                      : "bg-blue-100 text-blue-900"
+                                      ? "bg-pink-100 text-pink-900"
+                                      : "bg-rose-100 text-rose-900"
                                 }`}
                               >
                                 {item.isLiveOnly && (
@@ -507,7 +507,7 @@ export default function AllExamsChecklistTab({
                           <Link
                             to={resolveToolActionPath(item.toolAction)}
                             aria-label={`Open ${item.title} tool for ${group.exam}`}
-                            className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-lg border border-blue-900 bg-white px-3 py-1.5 text-xs font-bold text-blue-900 transition-colors hover:bg-blue-900 hover:text-white print:hidden"
+                            className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 transition-colors hover:bg-rose-600 hover:text-white print:hidden"
                           >
                             <span>{item.toolAction.label.replace(" →", "")}</span>
                             <span className="sr-only">

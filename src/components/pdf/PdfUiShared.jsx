@@ -14,7 +14,7 @@ export function ExamPresetStrip({
   showMinMaxCustom = false,
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-4">
+    <div className="rounded-2xl border border-rose-200/70 bg-rose-50/40 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-bold tracking-wider text-slate-600 uppercase">
           Select Exam Preset
@@ -35,14 +35,14 @@ export function ExamPresetStrip({
               aria-pressed={active}
               className={`flex flex-col items-start rounded-2xl border px-3.5 py-2.5 text-left transition-all ${
                 active
-                  ? "border-emerald-600 bg-emerald-600 text-white shadow-sm shadow-emerald-500/20"
-                  : "border-slate-200 bg-white text-slate-800 hover:border-emerald-400"
+                  ? "border-rose-600 bg-rose-600 text-white shadow-sm shadow-rose-200/50"
+                  : "border-rose-200/80 bg-white text-slate-800 hover:border-rose-400"
               }`}
             >
               <span className="text-xs font-bold">{preset.label}</span>
               <span
                 className={`text-[11px] ${
-                  active ? "text-blue-100" : "text-slate-500"
+                  active ? "text-rose-100" : "text-slate-500"
                 }`}
               >
                 {preset.specSummary}
@@ -53,7 +53,7 @@ export function ExamPresetStrip({
       </div>
 
       {selectedId === "custom" && (
-        <div className="mt-3 flex flex-wrap items-end gap-3 rounded-lg border border-slate-200 bg-white p-3">
+        <div className="mt-3 flex flex-wrap items-end gap-3 rounded-lg border border-rose-200 bg-white p-3">
           {showMinMaxCustom && (
             <div>
               <label
@@ -69,7 +69,7 @@ export function ExamPresetStrip({
                 max="5000"
                 value={customMinKB}
                 onChange={(e) => onCustomMinKBChange(Number(e.target.value) || 10)}
-                className="mt-1 w-28 rounded-md border border-slate-300 px-2.5 py-1.5 text-sm text-slate-900 focus:border-blue-900 focus:outline-none"
+                className="mt-1 w-28 rounded-md border border-rose-200 px-2.5 py-1.5 text-sm text-slate-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
               />
             </div>
           )}
@@ -87,7 +87,7 @@ export function ExamPresetStrip({
               max="10000"
               value={customKB}
               onChange={(e) => onCustomKBChange(Number(e.target.value) || 50)}
-              className="mt-1 w-32 rounded-md border border-slate-300 px-2.5 py-1.5 text-sm text-slate-900 focus:border-blue-900 focus:outline-none"
+              className="mt-1 w-32 rounded-md border border-rose-200 px-2.5 py-1.5 text-sm text-slate-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
             />
           </div>
         </div>
@@ -107,18 +107,18 @@ export function PdfProgressBar({ progress }) {
     <div
       role="status"
       aria-live="polite"
-      className="rounded-xl border border-blue-200 bg-blue-50/80 p-3.5"
+      className="rounded-xl border border-rose-200 bg-rose-50/80 p-3.5"
     >
-      <div className="flex items-center justify-between gap-2 text-xs font-semibold text-blue-950">
+      <div className="flex items-center justify-between gap-2 text-xs font-semibold text-rose-950">
         <span className="inline-flex items-center gap-2">
-          <Loader2 className="h-4 w-4 animate-spin text-blue-900" aria-hidden="true" />
+          <Loader2 className="h-4 w-4 animate-spin text-rose-600" aria-hidden="true" />
           <span>{progress.message || "Processing PDF locally..."}</span>
         </span>
         <span className="font-mono">{pct}%</span>
       </div>
-      <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-blue-200">
+      <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-rose-200">
         <div
-          className="h-full rounded-full bg-blue-900 transition-all duration-150"
+          className="h-full rounded-full bg-rose-600 transition-all duration-150"
           style={{ width: `${pct}%` }}
         />
       </div>

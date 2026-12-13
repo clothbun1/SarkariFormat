@@ -1,31 +1,19 @@
 import { useState } from "react";
 import { AlertTriangle, Check, Download, UploadCloud } from "lucide-react";
 
+const ROSE_DROPZONE_THEME = {
+  borderHover:
+    "border-rose-300 bg-rose-50/40 hover:border-rose-500 hover:bg-rose-50/80",
+  borderDrag: "border-rose-500 bg-rose-50/90",
+  iconBg: "bg-rose-100/80 text-rose-600",
+  btn: "bg-rose-600 hover:bg-rose-700 shadow-lg shadow-rose-200/50 hover:shadow-rose-300/60",
+};
+
 const ACCENT_STYLES = {
-  indigo: {
-    borderHover: "border-indigo-200 hover:border-indigo-500 hover:bg-indigo-50/20",
-    borderDrag: "border-indigo-500 bg-indigo-50/35",
-    iconBg: "bg-indigo-50 text-indigo-600",
-    btn: "bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/30",
-  },
-  emerald: {
-    borderHover: "border-emerald-200 hover:border-emerald-500 hover:bg-emerald-50/20",
-    borderDrag: "border-emerald-500 bg-emerald-50/35",
-    iconBg: "bg-emerald-50 text-emerald-600",
-    btn: "bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30",
-  },
-  blue: {
-    borderHover: "border-blue-200 hover:border-blue-500 hover:bg-blue-50/20",
-    borderDrag: "border-blue-500 bg-blue-50/35",
-    iconBg: "bg-blue-50 text-blue-600",
-    btn: "bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30",
-  },
-  rose: {
-    borderHover: "border-rose-200 hover:border-rose-500 hover:bg-rose-50/20",
-    borderDrag: "border-rose-500 bg-rose-50/35",
-    iconBg: "bg-rose-50 text-rose-600",
-    btn: "bg-rose-500 hover:bg-rose-600 shadow-lg shadow-rose-500/20 hover:shadow-rose-500/30",
-  },
+  rose: ROSE_DROPZONE_THEME,
+  indigo: ROSE_DROPZONE_THEME,
+  emerald: ROSE_DROPZONE_THEME,
+  blue: ROSE_DROPZONE_THEME,
 };
 
 /**
@@ -39,13 +27,13 @@ export function SmallpdfDropzone({
   dropHint = "or drop your photo / PDF here",
   supportText = "Supports JPG, PNG, PDF up to 25 MB",
   selectedTitle = null,
-  accent = "indigo",
+  accent = "rose",
   compact = false,
   multiple = false,
   children,
 }) {
   const [isDragging, setIsDragging] = useState(false);
-  const theme = ACCENT_STYLES[accent] || ACCENT_STYLES.indigo;
+  const theme = ACCENT_STYLES[accent] || ACCENT_STYLES.rose;
 
   const handleDrop = (e) => {
     e.preventDefault();
@@ -64,7 +52,7 @@ export function SmallpdfDropzone({
       }}
       onDragLeave={() => setIsDragging(false)}
       onDrop={handleDrop}
-      className={`rounded-3xl border-2 border-dashed bg-white text-center transition-all duration-200 ${
+      className={`rounded-3xl border-2 border-dashed text-center transition-all duration-200 ${
         compact ? "p-6 sm:p-8" : "p-8 sm:p-12"
       } ${isDragging ? theme.borderDrag : theme.borderHover}`}
     >
@@ -180,7 +168,7 @@ export function FormAcceptanceCard({
           <a
             href={downloadUrl}
             download={downloadFilename || undefined}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-md shadow-indigo-500/20 transition-all hover:bg-indigo-700"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-rose-600 px-5 py-3 text-sm font-bold text-white shadow-md shadow-rose-200/50 transition-all hover:bg-rose-700"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>{downloadText}</span>

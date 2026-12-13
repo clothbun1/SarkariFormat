@@ -158,8 +158,8 @@ export default function PdfToJpgTool() {
         }}
       />
 
-      <div className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-8 text-center">
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-100 text-blue-900">
+      <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-rose-300 bg-rose-50/40 px-5 py-8 text-center">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-rose-100 text-rose-600">
           <FileUp className="h-5 w-5" aria-hidden="true" />
         </div>
         <p className="mt-2.5 text-sm font-bold text-slate-900">
@@ -173,7 +173,7 @@ export default function PdfToJpgTool() {
             type="button"
             disabled={isBusy}
             onClick={() => inputRef.current?.click()}
-            className="rounded-lg bg-blue-900 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+            className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700 disabled:opacity-50"
           >
             {selectedFile ? "Choose Another PDF" : "Upload PDF File"}
           </button>
@@ -205,7 +205,7 @@ export default function PdfToJpgTool() {
         <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div className="flex items-center gap-2">
-              <FileImage className="h-4 w-4 text-blue-900" aria-hidden="true" />
+              <FileImage className="h-4 w-4 text-rose-600" aria-hidden="true" />
               <span className="text-xs font-bold text-slate-900">
                 Converted {pages.length} JPG Page{pages.length > 1 ? "s" : ""}
               </span>
@@ -214,7 +214,7 @@ export default function PdfToJpgTool() {
               <button
                 type="button"
                 onClick={handleDownloadAll}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-blue-800"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Download All ({pages.length})</span>
@@ -257,7 +257,7 @@ export default function PdfToJpgTool() {
                   <a
                     href={p.url}
                     download={p.filename}
-                    className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-blue-900 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-800"
+                    className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-rose-600 px-3 py-2 text-xs font-semibold text-white hover:bg-rose-700"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Download Page {p.pageNumber}</span>

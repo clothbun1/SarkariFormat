@@ -66,7 +66,7 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
   return (
     <section aria-labelledby="pdf-problem-heading" className="space-y-4">
       {/* Header + Two-Group Sub-Navigation */}
-      <div className="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs sm:p-6">
+      <div className="rounded-3xl border border-rose-100 bg-white p-5 shadow-xs sm:p-6">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1
@@ -82,9 +82,9 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
 
           <div
             role="status"
-            className="inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-700"
+            className="inline-flex w-fit items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3.5 py-1.5 text-xs font-semibold text-rose-700"
           >
-            <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
+            <Lock className="h-3.5 w-3.5 shrink-0 text-rose-600" aria-hidden="true" />
             <span>100% Private — Processed locally in your browser.</span>
           </div>
         </div>
@@ -92,7 +92,7 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
         {/* Two Compact Sub-Navigation Groups */}
         <nav
           aria-label="PDF Problem utilities"
-          className="mt-4 space-y-2.5 border-t border-slate-100 pt-4"
+          className="mt-4 space-y-2.5 border-t border-rose-100 pt-4"
         >
           {PDF_TOOL_GROUPS.map((group) => (
             <div
@@ -113,8 +113,8 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
                       aria-current={active ? "page" : undefined}
                       className={`inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-semibold transition-all ${
                         active
-                          ? "border-emerald-600 bg-emerald-600 text-white shadow-sm shadow-emerald-500/20"
-                          : "border-slate-200 bg-slate-50 text-slate-700 hover:border-emerald-300 hover:bg-emerald-50/40 hover:text-emerald-700"
+                          ? "border-rose-600 bg-rose-600 text-white shadow-sm shadow-rose-200/50"
+                          : "border-rose-200/70 bg-rose-50/40 text-slate-700 hover:border-rose-400 hover:bg-rose-100/60 hover:text-rose-800"
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -136,7 +136,7 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
       </div>
 
       {/* Active Sub-Tool Workspace */}
-      <div className="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs sm:p-6">
+      <div className="rounded-3xl border border-rose-100 bg-white p-5 shadow-xs sm:p-6">
         {activeSubTool === "compress" && <CompressPdfTool />}
         {activeSubTool === "jpg-to-pdf" && <JpgToPdfTool />}
         {activeSubTool === "merge" && <MergePdfTool />}

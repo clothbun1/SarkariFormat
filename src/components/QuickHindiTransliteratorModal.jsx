@@ -53,7 +53,7 @@ export default function QuickHindiTransliteratorModal({ isOpen, onClose }) {
       >
         <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-900 text-white">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-rose-600 text-white">
               <Languages className="h-4 w-4" aria-hidden="true" />
             </div>
             <div>
@@ -95,7 +95,7 @@ export default function QuickHindiTransliteratorModal({ isOpen, onClose }) {
               value={romanText}
               onChange={(e) => handleRomanChange(e.target.value)}
               placeholder="e.g. rohan sharma, suresh yadav"
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-blue-900 focus:bg-white focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-rose-200 bg-rose-50/40 px-3 py-2 text-sm text-slate-900 focus:border-rose-500 focus:bg-white focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
             />
           </div>
 
@@ -116,7 +116,7 @@ export default function QuickHindiTransliteratorModal({ isOpen, onClose }) {
                 fontFamily:
                   "'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', 'Segoe UI', sans-serif",
               }}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-semibold text-slate-900 focus:border-blue-900 focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-rose-200 bg-white px-3 py-2 text-base font-semibold text-slate-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
             />
           </div>
 
@@ -130,7 +130,7 @@ export default function QuickHindiTransliteratorModal({ isOpen, onClose }) {
                   key={ch}
                   type="button"
                   onClick={() => setHindiText((prev) => prev + ch)}
-                  className="h-7 min-w-7 rounded border border-slate-200 bg-white px-1.5 text-xs font-semibold text-slate-800 hover:border-blue-400 hover:bg-blue-50"
+                  className="h-7 min-w-7 rounded border border-rose-200 bg-white px-1.5 text-xs font-semibold text-slate-800 hover:border-rose-400 hover:bg-rose-50"
                 >
                   {ch}
                 </button>
@@ -155,7 +155,7 @@ export default function QuickHindiTransliteratorModal({ isOpen, onClose }) {
               type="button"
               disabled={!hindiText.trim()}
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-900 px-4 py-2 text-xs font-bold text-white hover:bg-blue-800 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700 disabled:opacity-50"
             >
               {copied ? (
                 <>

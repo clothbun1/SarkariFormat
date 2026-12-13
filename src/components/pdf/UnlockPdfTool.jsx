@@ -111,8 +111,8 @@ export default function UnlockPdfTool() {
       />
 
       {/* Helper Tip */}
-      <div className="flex items-start gap-2.5 rounded-xl border border-blue-200 bg-blue-50/80 p-3.5 text-xs text-blue-950">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-900" aria-hidden="true" />
+      <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50/70 p-3.5 text-xs text-rose-950">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" aria-hidden="true" />
         <p>
           <strong>Helper Tip:</strong> e-Aadhaar password is usually the{" "}
           <strong>first 4 letters of your name in CAPS + Birth Year</strong>,
@@ -142,7 +142,7 @@ export default function UnlockPdfTool() {
         onSubmit={handleUnlock}
         className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-5"
       >
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3.5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-dashed border-rose-300 bg-rose-50/40 p-3.5">
           <div className="min-w-0">
             <p className="text-xs font-bold text-slate-900">
               {selectedFile
@@ -183,7 +183,7 @@ export default function UnlockPdfTool() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="e.g. SONU1998"
-              className="w-full rounded-lg border border-slate-300 py-2 pr-10 pl-9 text-sm text-slate-900 focus:border-blue-900 focus:outline-none"
+              className="w-full rounded-lg border border-rose-200 py-2 pr-10 pl-9 text-sm text-slate-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
             />
             <button
               type="button"
@@ -203,7 +203,7 @@ export default function UnlockPdfTool() {
         <button
           type="submit"
           disabled={isBusy || !selectedFile}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-900 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-800 disabled:opacity-50"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700 disabled:opacity-50"
         >
           <LockOpen className="h-4 w-4" aria-hidden="true" />
           <span>
@@ -238,13 +238,13 @@ export default function UnlockPdfTool() {
             />
             <p className="text-xs text-slate-600">
               Pages: <strong>{result.pageCount}</strong> • Output Size:{" "}
-              <strong className="text-blue-900">{result.outputKB} KB</strong>
+              <strong className="text-rose-700">{result.outputKB} KB</strong>
             </p>
           </div>
           <a
             href={result.url}
             download={`${selectedFile.name.replace(/\.pdf$/i, "")}-unlocked.pdf`}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-900 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-800"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-rose-200/50 hover:bg-rose-700"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Download Unlocked PDF</span>

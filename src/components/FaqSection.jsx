@@ -34,10 +34,10 @@ export default function FaqSection() {
   return (
     <section
       aria-labelledby="faq-heading"
-      className="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs sm:p-6"
+      className="rounded-3xl border border-rose-100 bg-white p-5 shadow-xs sm:p-6"
     >
-      <div className="flex items-center gap-2 border-b border-slate-100 pb-3.5">
-        <HelpCircle className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+      <div className="flex items-center gap-2 border-b border-rose-100 pb-3.5">
+        <HelpCircle className="h-4 w-4 text-rose-600" aria-hidden="true" />
         <h2
           id="faq-heading"
           className="font-display text-base font-bold text-slate-900 sm:text-lg"
@@ -51,7 +51,7 @@ export default function FaqSection() {
           <details
             key={item.q}
             open
-            className="group rounded-2xl border border-slate-200 bg-slate-50/70 p-4"
+            className="group rounded-2xl border border-rose-100 bg-rose-50/40 p-4"
           >
             <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold text-slate-900 sm:text-sm">
               <span>{lang === "hi" ? item.qHi : item.q}</span>

@@ -208,9 +208,9 @@ function BpscSignatureCard({
   }, [showCropper, sourceUrl, cropPixels, cleanThreshold, processCrop]);
 
   return (
-    <article className="flex flex-col justify-between rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs">
+    <article className="flex flex-col justify-between rounded-3xl border border-rose-100 bg-white p-5 shadow-xs">
       <div>
-        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3.5">
+        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-rose-100 pb-3.5">
           <div>
             <span className="inline-block rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-bold text-rose-700">
               {badgeLabel}
@@ -226,7 +226,7 @@ function BpscSignatureCard({
                 type="button"
                 onClick={onOpenHindiHelper}
                 title="Open English to Hindi Transliterator"
-                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-100"
+                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-semibold text-rose-700 hover:bg-rose-100"
               >
                 <Languages className="h-3 w-3 shrink-0" aria-hidden="true" />
                 <span>अ/A Hindi</span>
@@ -378,11 +378,11 @@ function BpscSignatureCard({
       </div>
 
       {output && (
-        <div className="mt-4 space-y-2.5 border-t border-slate-100 pt-3">
-          <div className="space-y-2 rounded-xl border border-indigo-200/80 bg-indigo-50/40 p-2.5">
+        <div className="mt-4 space-y-2.5 border-t border-rose-100 pt-3">
+          <div className="space-y-2 rounded-xl border border-rose-200/80 bg-rose-50/45 p-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-800">
-                <Sparkles className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
+                <Sparkles className="h-3.5 w-3.5 text-rose-600" aria-hidden="true" />
                 <span>Auto-Whitened #FFFFFF</span>
               </span>
               <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-slate-700 select-none">
@@ -390,7 +390,7 @@ function BpscSignatureCard({
                   type="checkbox"
                   checked={showOriginal}
                   onChange={(e) => setShowOriginal(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600"
+                  className="h-3.5 w-3.5 rounded border-rose-300 text-rose-600"
                 />
                 <span>Show Original</span>
               </label>
@@ -410,9 +410,9 @@ function BpscSignatureCard({
                 step={1}
                 value={Math.round(cleanThreshold * 100)}
                 onChange={(e) => handleThresholdChange(Number(e.target.value))}
-                className="h-1.5 flex-1 cursor-pointer accent-indigo-600"
+                className="h-1.5 flex-1 cursor-pointer accent-rose-600"
               />
-              <span className="w-8 text-right font-mono text-[11px] font-bold text-indigo-700">
+              <span className="w-8 text-right font-mono text-[11px] font-bold text-rose-700">
                 {Math.round(cleanThreshold * 100)}%
               </span>
             </div>
@@ -422,7 +422,7 @@ function BpscSignatureCard({
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-rose-200 bg-rose-50/60 px-2.5 py-1.5 text-xs font-semibold text-rose-800 hover:bg-rose-100"
             >
               <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Replace</span>
@@ -430,7 +430,7 @@ function BpscSignatureCard({
             <button
               type="button"
               onClick={() => setShowCropper((v) => !v)}
-              className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-rose-200 bg-rose-50/60 px-2.5 py-1.5 text-xs font-semibold text-rose-800 hover:bg-rose-100"
             >
               <Crop className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{showCropper ? "Done Crop" : "Adjust Crop"}</span>
@@ -440,7 +440,7 @@ function BpscSignatureCard({
           <a
             href={output.url}
             download={filename}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-900 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-blue-800"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-rose-200/50 transition-colors hover:bg-rose-700"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Download {filename}</span>
@@ -531,11 +531,11 @@ function BpscPdfCompressCard({ onProcessedOutput = null }) {
   };
 
   return (
-    <article className="flex flex-col justify-between rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs">
+    <article className="flex flex-col justify-between rounded-3xl border border-rose-100 bg-white p-5 shadow-xs">
       <div>
-        <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3.5">
+        <div className="flex items-start justify-between gap-2 border-b border-rose-100 pb-3.5">
           <div>
-            <span className="inline-block rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+            <span className="inline-block rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-bold text-rose-700">
               Documents PDF
             </span>
             <h2 className="mt-1.5 font-display text-sm font-bold text-slate-900">
@@ -545,15 +545,15 @@ function BpscPdfCompressCard({ onProcessedOutput = null }) {
               10th Marksheet, Domicile &amp; Caste PDFs under 100 KB
             </p>
           </div>
-          <span className="shrink-0 rounded-lg bg-slate-100 px-2 py-1 font-mono text-[11px] font-semibold text-slate-800">
+          <span className="shrink-0 rounded-lg border border-rose-100 bg-rose-50 px-2 py-1 font-mono text-[11px] font-semibold text-rose-800">
             ≤100 KB
           </span>
         </div>
 
         {/* Grayscale Document Enhance Toggle */}
-        <label className="mt-3 flex cursor-pointer items-center justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-xs">
+        <label className="mt-3 flex cursor-pointer items-center justify-between rounded-2xl border border-rose-200 bg-rose-50/40 px-3.5 py-2.5 text-xs">
           <span className="inline-flex items-center gap-1.5 font-semibold text-slate-700">
-            <Sparkles className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+            <Sparkles className="h-3.5 w-3.5 text-rose-600" aria-hidden="true" />
             <span>Grayscale Text Enhance</span>
           </span>
           <input
@@ -564,7 +564,7 @@ function BpscPdfCompressCard({ onProcessedOutput = null }) {
               setGrayscaleEnhance(next);
               if (selectedFile) runCompress(selectedFile, next);
             }}
-            className="h-4 w-4 rounded border-slate-300 text-emerald-600"
+            className="h-4 w-4 rounded border-rose-300 text-rose-600"
           />
         </label>
 
@@ -630,11 +630,11 @@ function BpscPdfCompressCard({ onProcessedOutput = null }) {
       </div>
 
       {result && !isProcessing && (
-        <div className="mt-4 space-y-2 border-t border-slate-100 pt-3">
+        <div className="mt-4 space-y-2 border-t border-rose-100 pt-3">
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+            className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-rose-200 bg-rose-50/60 px-3 py-1.5 text-xs font-semibold text-rose-800 hover:bg-rose-100"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Replace PDF</span>
@@ -642,7 +642,7 @@ function BpscPdfCompressCard({ onProcessedOutput = null }) {
           <a
             href={result.url}
             download={`${selectedFile.name.replace(/\.pdf$/i, "")}-100kb.pdf`}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-900 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-blue-800"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-rose-200/50 transition-colors hover:bg-rose-700"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Download 100KB PDF</span>
@@ -660,7 +660,7 @@ export default function BpscKitTab({
   return (
     <section aria-labelledby="bpsc-kit-heading" className="space-y-4">
       {/* Top BPSC Webcam Notice & Privacy Header */}
-      <div className="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs sm:p-6">
+      <div className="rounded-3xl border border-rose-100 bg-white p-5 shadow-xs sm:p-6">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1
@@ -675,9 +675,9 @@ export default function BpscKitTab({
           </div>
           <div
             role="status"
-            className="inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-700"
+            className="inline-flex w-fit items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3.5 py-1.5 text-xs font-semibold text-rose-700"
           >
-            <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
+            <Lock className="h-3.5 w-3.5 shrink-0 text-rose-600" aria-hidden="true" />
             <span>100% Private — Processed locally in your browser</span>
           </div>
         </div>

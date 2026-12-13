@@ -40,7 +40,7 @@ const ExamLandingPage = lazy(() => import("./pages/ExamLandingPage"));
 
 function TabLoadingFallback({ label = "Loading tool..." }) {
   return (
-    <div className="flex min-h-[220px] items-center justify-center rounded-3xl border border-slate-200/70 bg-white p-6 text-xs font-medium text-slate-500 shadow-xs">
+    <div className="flex min-h-[220px] items-center justify-center rounded-3xl border border-rose-100 bg-white p-6 text-xs font-medium text-slate-500 shadow-xs">
       {label}
     </div>
   );
@@ -75,24 +75,24 @@ function HeroSection({ searchQuery, onSearchChange }) {
   return (
     <section
       aria-labelledby="hero-headline"
-      className="relative overflow-hidden rounded-3xl border border-slate-200/70 bg-white px-5 py-8 text-center shadow-xs sm:px-8 sm:py-12"
+      className="relative overflow-hidden rounded-3xl border border-rose-100 bg-gradient-to-br from-rose-50 via-pink-50/40 to-white px-5 py-8 text-center shadow-xs sm:px-8 sm:py-12"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full bg-indigo-50/80 blur-3xl"
+        className="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full bg-rose-200/45 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -bottom-24 h-64 w-64 rounded-full bg-emerald-50/80 blur-3xl"
+        className="pointer-events-none absolute -right-24 -bottom-24 h-64 w-64 rounded-full bg-pink-200/45 blur-3xl"
       />
 
       <div className="relative mx-auto max-w-3xl space-y-4">
         <div
           role="status"
-          className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 shadow-xs"
+          className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-3.5 py-1.5 text-xs font-semibold text-rose-700 shadow-xs"
         >
           <span
-            className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"
+            className="h-2 w-2 rounded-full bg-rose-500 animate-pulse"
             aria-hidden="true"
           />
           <span>{t.heroTag}</span>
@@ -113,7 +113,7 @@ function HeroSection({ searchQuery, onSearchChange }) {
         <div className="mx-auto mt-6 max-w-2xl">
           <div className="relative">
             <Search
-              className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-rose-400"
               aria-hidden="true"
             />
             <input
@@ -122,14 +122,14 @@ function HeroSection({ searchQuery, onSearchChange }) {
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={t.searchPlaceholder}
               aria-label={t.searchPlaceholder}
-              className="w-full rounded-2xl border border-slate-200 bg-[#F8FAFC] py-3.5 pr-10 pl-12 text-sm text-slate-900 shadow-inner placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/15 focus:outline-none"
+              className="w-full rounded-2xl border border-rose-200 bg-white py-3.5 pr-10 pl-12 text-sm text-slate-900 shadow-xs placeholder:text-slate-400 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/20 focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => onSearchChange("")}
                 aria-label="Clear search"
-                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700"
+                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:bg-rose-100 hover:text-rose-700"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -142,7 +142,7 @@ function HeroSection({ searchQuery, onSearchChange }) {
               <Link
                 key={tag.label}
                 to={tag.to}
-                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+                className="rounded-xl border border-rose-200 bg-white/80 px-3 py-1.5 text-xs font-semibold text-rose-800 transition-colors hover:border-rose-400 hover:bg-rose-100/80"
               >
                 {tag.label}
               </Link>
@@ -270,10 +270,10 @@ function ResizerRouteView({
     return (
       <>
         <div ref={workspaceRef} className="scroll-mt-24 space-y-4">
-          <div className="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs sm:p-6">
+          <div className="rounded-3xl border border-rose-100 bg-white p-5 shadow-xs sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span className="inline-block rounded-full bg-indigo-50 px-3 py-0.5 text-[11px] font-bold text-indigo-700 ring-1 ring-indigo-200">
+                <span className="inline-block rounded-full border border-rose-200 bg-rose-50 px-3 py-0.5 text-[11px] font-bold text-rose-700">
                   Custom Utility • 100% Client-Side
                 </span>
                 <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
@@ -282,7 +282,7 @@ function ResizerRouteView({
               </div>
               <Link
                 to="/"
-                className="inline-flex items-center gap-1 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+                className="inline-flex items-center gap-1 rounded-2xl border border-rose-200 bg-rose-50/60 px-3.5 py-2 text-xs font-semibold text-rose-800 transition-colors hover:bg-rose-100"
               >
                 <span>← Change Exam</span>
               </Link>
@@ -341,9 +341,9 @@ function ResizerRouteView({
         ) : (
           <section
             aria-label="Formatting workspace placeholder"
-            className="rounded-3xl border-2 border-dashed border-slate-200 bg-white px-6 py-10 text-center shadow-2xs sm:py-12"
+            className="rounded-3xl border-2 border-dashed border-rose-200 bg-white px-6 py-10 text-center shadow-2xs sm:py-12"
           >
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-600">
               <Sparkles className="h-6 w-6" aria-hidden="true" />
             </div>
             <h2 className="mt-4 font-display text-lg font-bold text-slate-900">
@@ -355,14 +355,14 @@ function ResizerRouteView({
             <div className="mt-5 flex flex-wrap justify-center gap-2.5">
               <Link
                 to="/custom-resizer"
-                className="inline-flex items-center gap-1.5 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+                className="inline-flex items-center gap-1.5 rounded-2xl border border-rose-200 bg-rose-50/70 px-4 py-2 text-xs font-semibold text-rose-800 transition-colors hover:border-rose-300 hover:bg-rose-100"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Use Custom Size</span>
               </Link>
               <Link
                 to="/bpsc"
-                className="inline-flex items-center gap-1.5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100"
+                className="inline-flex items-center gap-1.5 rounded-2xl bg-rose-600 px-4 py-2 text-xs font-bold text-white shadow-sm shadow-rose-200/50 transition-colors hover:bg-rose-700"
               >
                 <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Open BPSC Dual Sign + 100 KB Kit</span>
@@ -559,7 +559,7 @@ export default function App() {
 
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
+      <div className="min-h-screen bg-gradient-to-b from-rose-50 via-pink-50/40 to-[#FFF1F2] text-slate-900">
       <Navbar />
       <div className="print:hidden">
         <SponsorBanner />
@@ -664,16 +664,16 @@ export default function App() {
       </main>
 
       {/* 3-Column Trust & Reassurance Footer */}
-      <footer className="mt-10 border-t border-slate-200/80 bg-white print:hidden">
+      <footer className="mt-10 border-t border-rose-100 bg-white print:hidden">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {/* Col 1: Security & Privacy Statement */}
             <div className="space-y-3">
               <Link to="/" className="inline-flex items-center gap-2">
                 <span className="font-display text-lg font-extrabold tracking-tight text-slate-900">
-                  Sarkari<span className="text-indigo-600">Format</span>
+                  Sarkari<span className="text-rose-600">Format</span>
                 </span>
-                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                <span className="rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
                   100% Client-Side
                 </span>
               </Link>
@@ -697,7 +697,7 @@ export default function App() {
                 <li>
                   <Link
                     to="/bpsc"
-                    className="font-medium text-slate-600 hover:text-indigo-600"
+                    className="font-medium text-slate-600 hover:text-rose-600"
                   >
                     BPSC Dual Sign &amp; 100 KB PDF
                   </Link>
@@ -705,7 +705,7 @@ export default function App() {
                 <li>
                   <Link
                     to="/ssc-signature-resizer"
-                    className="font-medium text-slate-600 hover:text-indigo-600"
+                    className="font-medium text-slate-600 hover:text-rose-600"
                   >
                     SSC CGL / CHSL Resizer
                   </Link>
@@ -713,7 +713,7 @@ export default function App() {
                 <li>
                   <Link
                     to="/upsc-photo-resizer"
-                    className="font-medium text-slate-600 hover:text-indigo-600"
+                    className="font-medium text-slate-600 hover:text-rose-600"
                   >
                     UPSC CSE / OTR Photo
                   </Link>
@@ -721,7 +721,7 @@ export default function App() {
                 <li>
                   <Link
                     to="/rrb-photo-resizer"
-                    className="font-medium text-slate-600 hover:text-indigo-600"
+                    className="font-medium text-slate-600 hover:text-rose-600"
                   >
                     Railway RRB NTPC / ALP
                   </Link>
@@ -729,7 +729,7 @@ export default function App() {
                 <li>
                   <Link
                     to="/category/state-pcs"
-                    className="font-medium text-slate-600 hover:text-indigo-600"
+                    className="font-medium text-slate-600 hover:text-rose-600"
                   >
                     State PCS (UPPSC / RPSC / MPPSC)
                   </Link>
@@ -737,7 +737,7 @@ export default function App() {
                 <li>
                   <Link
                     to="/checklist"
-                    className="font-medium text-slate-600 hover:text-indigo-600"
+                    className="font-medium text-slate-600 hover:text-rose-600"
                   >
                     All Exams Checklist
                   </Link>

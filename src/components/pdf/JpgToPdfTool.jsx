@@ -171,14 +171,14 @@ export default function JpgToPdfTool() {
         }}
       />
 
-      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-rose-300 bg-[#FFFDFD] px-5 py-7 text-center transition-colors hover:border-rose-500 hover:bg-rose-50/30">
+      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-rose-300 bg-white px-5 py-7 text-center transition-colors hover:border-rose-500 hover:bg-rose-50/30">
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
           <ImagePlus className="h-5 w-5" aria-hidden="true" />
         </div>
-        <p className="mt-2.5 text-sm font-bold text-slate-900">
+        <p className="mt-2.5 text-sm font-bold text-stone-900">
           Add Aadhaar front/back, marksheets, or certificate photos
         </p>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-stone-500">
           Auto-fits each image onto standard A4 (210 × 297 mm) • Target: {limitText}
         </p>
         <button
@@ -192,12 +192,12 @@ export default function JpgToPdfTool() {
       </div>
 
       {images.length > 0 && (
-        <div className="space-y-2.5 border-t border-[#F3E4E7] pt-4">
+        <div className="space-y-2.5 border-t border-stone-200 pt-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+            <h3 className="text-xs font-bold tracking-wider text-stone-500 uppercase">
               Page Order ({images.length} pages)
             </h3>
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-700">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-stone-700">
               <input
                 type="checkbox"
                 checked={grayscaleEnhance}
@@ -208,7 +208,7 @@ export default function JpgToPdfTool() {
             </label>
           </div>
 
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-stone-100">
             {images.map((item, idx) => (
               <li
                 key={item.id}
@@ -218,13 +218,13 @@ export default function JpgToPdfTool() {
                   <img
                     src={item.url}
                     alt={`Page ${idx + 1}`}
-                    className="h-12 w-10 shrink-0 rounded border border-slate-200 object-cover"
+                    className="h-12 w-10 shrink-0 rounded border border-stone-200 object-cover"
                   />
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-slate-900">
+                    <p className="text-xs font-bold text-stone-900">
                       Page {idx + 1}
                     </p>
-                    <p className="truncate text-[11px] text-slate-500">
+                    <p className="truncate text-[11px] text-stone-500">
                       {item.name}
                     </p>
                   </div>
@@ -236,7 +236,7 @@ export default function JpgToPdfTool() {
                     aria-label={`Move page ${idx + 1} up`}
                     disabled={idx === 0 || isBusy}
                     onClick={() => moveImage(idx, -1)}
-                    className="rounded border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-35"
+                    className="rounded border border-stone-200 p-1.5 text-stone-600 hover:bg-stone-100 disabled:opacity-35"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
                   </button>
@@ -245,7 +245,7 @@ export default function JpgToPdfTool() {
                     aria-label={`Move page ${idx + 1} down`}
                     disabled={idx === images.length - 1 || isBusy}
                     onClick={() => moveImage(idx, 1)}
-                    className="rounded border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-35"
+                    className="rounded border border-stone-200 p-1.5 text-stone-600 hover:bg-stone-100 disabled:opacity-35"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
@@ -286,14 +286,14 @@ export default function JpgToPdfTool() {
       {isBusy && <PdfProgressBar progress={progress} />}
 
       {result && !isBusy && (
-        <div className="flex flex-col gap-3 border-t border-[#F3E4E7] pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-stone-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
             <PdfResultBadge
               hitTarget={result.hitTarget}
               sizeKB={result.compressedKB}
               limitText={limitText}
             />
-            <p className="font-mono tabular-nums text-xs text-slate-600">
+            <p className="font-mono tabular-nums text-xs text-stone-600">
               A4 PDF • {result.pageCount} pages • {result.compressedKB} KB
             </p>
           </div>

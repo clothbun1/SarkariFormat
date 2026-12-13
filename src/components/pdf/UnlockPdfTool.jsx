@@ -111,7 +111,7 @@ export default function UnlockPdfTool() {
       />
 
       {/* Helper Tip */}
-      <div className="flex items-start gap-2.5 border-b border-[#F3E4E7] pb-3.5 text-xs text-zinc-700">
+      <div className="flex items-start gap-2.5 border-b border-stone-200 pb-3.5 text-xs text-stone-700">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" aria-hidden="true" />
         <p>
           <strong>Helper Tip:</strong> e-Aadhaar password is usually the{" "}
@@ -140,16 +140,16 @@ export default function UnlockPdfTool() {
 
       <form
         onSubmit={handleUnlock}
-        className="space-y-4 border-t border-[#F3E4E7] pt-4"
+        className="space-y-4 border-t border-stone-200 pt-4"
       >
-        <div className="flex flex-col gap-3 rounded-lg border border-dashed border-rose-300 bg-[#FFFDFD] p-3.5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-lg border border-dashed border-rose-300 bg-white p-3.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <p className="text-xs font-bold text-slate-900">
+            <p className="text-xs font-bold text-stone-900">
               {selectedFile
                 ? selectedFile.name
                 : "1. Select locked e-Aadhaar / e-PAN / Bank PDF"}
             </p>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-stone-500">
               {selectedFile
                 ? `${(selectedFile.size / 1024).toFixed(1)} KB`
                 : "Processed 100% locally — password never leaves your device"}
@@ -159,7 +159,7 @@ export default function UnlockPdfTool() {
             type="button"
             disabled={isBusy}
             onClick={() => inputRef.current?.click()}
-            className="shrink-0 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+            className="shrink-0 rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100 disabled:opacity-50"
           >
             {selectedFile ? "Change PDF" : "Upload Locked PDF"}
           </button>
@@ -168,13 +168,13 @@ export default function UnlockPdfTool() {
         <div>
           <label
             htmlFor="pdf-unlock-password"
-            className="block text-xs font-bold text-slate-700"
+            className="block text-xs font-bold text-stone-700"
           >
             2. Enter PDF Password
           </label>
           <div className="relative mt-1.5 flex items-center">
             <KeyRound
-              className="pointer-events-none absolute left-3 h-4 w-4 text-slate-400"
+              className="pointer-events-none absolute left-3 h-4 w-4 text-stone-400"
               aria-hidden="true"
             />
             <input
@@ -183,13 +183,13 @@ export default function UnlockPdfTool() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="e.g. SONU1998"
-              className="w-full rounded-lg border border-rose-200 py-2 pr-10 pl-9 text-sm text-slate-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+              className="w-full rounded-lg border border-rose-200 py-2 pr-10 pl-9 text-sm text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
             />
             <button
               type="button"
               aria-label={showPassword ? "Hide password" : "Show password"}
               onClick={() => setShowPassword((v) => !v)}
-              className="absolute right-2.5 rounded p-1 text-slate-400 hover:text-slate-700"
+              className="absolute right-2.5 rounded p-1 text-stone-400 hover:text-stone-700"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -225,7 +225,7 @@ export default function UnlockPdfTool() {
       {isBusy && <PdfProgressBar progress={progress} />}
 
       {result && !isBusy && (
-        <div className="flex flex-col gap-3 border-t border-[#F3E4E7] pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-stone-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
             <PdfResultBadge
               hitTarget={result.hitTarget}
@@ -236,7 +236,7 @@ export default function UnlockPdfTool() {
                   : "Unlocked • Password Removed"
               }
             />
-            <p className="font-mono tabular-nums text-xs text-slate-600">
+            <p className="font-mono tabular-nums text-xs text-stone-600">
               Pages: <strong>{result.pageCount}</strong> • Output Size:{" "}
               <strong className="text-rose-700">{result.outputKB} KB</strong>
             </p>

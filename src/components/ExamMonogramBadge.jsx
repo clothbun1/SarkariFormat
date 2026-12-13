@@ -72,7 +72,7 @@ export default function ExamMonogramBadge({
         )}
       </div>
 
-      <span className="rounded border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-0.5 text-[11px] font-medium text-zinc-600">
+      <span className="rounded border border-stone-200 bg-[#FAF8F5] px-2 py-0.5 text-[11px] font-medium text-stone-600">
         {docPill}
       </span>
     </div>

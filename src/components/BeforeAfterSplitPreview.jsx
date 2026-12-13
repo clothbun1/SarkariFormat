@@ -63,16 +63,16 @@ export default function BeforeAfterSplitPreview({
   if (!canCompare) {
     return (
       <div
-        className={`flex ${heightClass} w-full items-center justify-center rounded-lg border border-[#F3E4E7] bg-[#FAF8F8] p-3`}
+        className={`flex ${heightClass} w-full items-center justify-center rounded-lg border border-stone-200 bg-white p-3`}
       >
         {whitenedUrl ? (
           <img
             src={whitenedUrl}
             alt={alt}
-            className="max-h-full max-w-full rounded border border-[#F3E4E7] bg-white object-contain"
+            className="max-h-full max-w-full rounded border border-stone-200 bg-white object-contain"
           />
         ) : (
-          <span className="text-xs text-zinc-600">Rendering preview...</span>
+          <span className="text-xs text-stone-600">Rendering preview...</span>
         )}
       </div>
     );
@@ -87,7 +87,7 @@ export default function BeforeAfterSplitPreview({
           setIsDragging(true);
           updatePercentFromClientX(e.clientX);
         }}
-        className={`relative ${heightClass} w-full select-none overflow-hidden rounded-lg border border-[#F3E4E7] bg-[#FAF8F8]`}
+        className={`relative ${heightClass} w-full select-none overflow-hidden rounded-lg border border-stone-200 bg-white`}
       >
         {showFullOriginal ? (
           <div className="flex h-full w-full items-center justify-center p-2">
@@ -157,10 +157,10 @@ export default function BeforeAfterSplitPreview({
             </div>
 
             {/* Subtle Corner Labels */}
-            <span className="pointer-events-none absolute top-2 left-2 z-10 rounded border border-[#F3E4E7] bg-white/90 px-1.5 py-0.5 font-mono text-[10px] font-medium text-zinc-700">
+            <span className="pointer-events-none absolute top-2 left-2 z-10 rounded border border-stone-200 bg-white/95 px-1.5 py-0.5 font-mono text-[10px] font-medium text-stone-700">
               Whitened
             </span>
-            <span className="pointer-events-none absolute top-2 right-2 z-10 rounded border border-[#F3E4E7] bg-white/90 px-1.5 py-0.5 font-mono text-[10px] font-medium text-zinc-700">
+            <span className="pointer-events-none absolute top-2 right-2 z-10 rounded border border-stone-200 bg-white/95 px-1.5 py-0.5 font-mono text-[10px] font-medium text-stone-700">
               Original
             </span>
           </>
@@ -171,7 +171,7 @@ export default function BeforeAfterSplitPreview({
         <button
           type="button"
           onClick={handleToggleFullOriginal}
-          className="cursor-pointer text-[11px] font-medium text-zinc-600 underline decoration-zinc-300 underline-offset-2 hover:text-rose-700"
+          className="cursor-pointer text-[11px] font-medium text-stone-600 underline decoration-stone-300 underline-offset-2 hover:text-rose-700"
         >
           {showFullOriginal ? "Back to Split Compare" : "Toggle Full Original"}
         </button>

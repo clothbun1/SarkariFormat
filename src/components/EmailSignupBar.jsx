@@ -92,22 +92,22 @@ export default function EmailSignupBar() {
   return (
     <section
       aria-labelledby="email-signup-heading"
-      className="border-t border-[#F3E4E7] pt-8"
+      className="border-t border-stone-200 pt-8"
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-start gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#F3E4E7] bg-white text-rose-600">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-white text-rose-600">
             <BellRing className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           </div>
           <div>
             <h2
               id="email-signup-heading"
-              className="text-sm font-bold text-zinc-900"
+              className="text-sm font-bold text-stone-900"
             >
               Never miss a form deadline — Get free Exam Alerts &amp;
               Official Upload Rule Updates (SSC, UPSC, State PCS).
             </h2>
-            <p className="mt-0.5 text-xs text-zinc-600">
+            <p className="mt-0.5 text-xs text-stone-600">
               Only official portal rule changes and application deadline alerts.
               No spam.
             </p>
@@ -120,7 +120,7 @@ export default function EmailSignupBar() {
         >
           <div className="relative flex-1 sm:w-56">
             <Mail
-              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-zinc-500"
+              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-stone-500"
               strokeWidth={1.5}
               aria-hidden="true"
             />
@@ -131,7 +131,7 @@ export default function EmailSignupBar() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
               aria-label="Email address for exam alerts"
-              className="w-full rounded-lg border border-[#F3E4E7] bg-white py-2 pr-3 pl-9 text-xs text-zinc-900 placeholder:text-zinc-500 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none sm:text-sm"
+              className="w-full rounded-lg border border-stone-200 bg-white py-2 pr-3 pl-9 text-xs text-stone-900 placeholder:text-stone-500 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none sm:text-sm"
             />
           </div>
 
@@ -139,7 +139,7 @@ export default function EmailSignupBar() {
             value={exam}
             onChange={(e) => setExam(e.target.value)}
             aria-label="Primary Exam"
-            className="rounded-lg border border-[#F3E4E7] bg-white px-2.5 py-2 text-xs font-medium text-zinc-800 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none sm:text-sm"
+            className="rounded-lg border border-stone-200 bg-white px-2.5 py-2 text-xs font-medium text-stone-800 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none sm:text-sm"
           >
             {EXAM_OPTIONS.map((opt) => (
               <option key={opt} value={opt}>

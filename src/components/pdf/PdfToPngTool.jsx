@@ -101,14 +101,14 @@ export default function PdfToPngTool() {
         }}
       />
 
-      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-rose-300 bg-[#FFFDFD] px-5 py-8 text-center transition-colors hover:border-rose-500 hover:bg-rose-50/30">
+      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-rose-300 bg-white px-5 py-8 text-center transition-colors hover:border-rose-500 hover:bg-rose-50/30">
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
           <FileUp className="h-5 w-5" aria-hidden="true" />
         </div>
-        <p className="mt-2.5 text-sm font-bold text-slate-900">
+        <p className="mt-2.5 text-sm font-bold text-stone-900">
           {selectedFile ? selectedFile.name : "Upload PDF to render lossless PNG images"}
         </p>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-stone-500">
           Selected quality: {activePreset.label} — crisp text for admit cards &amp; certificates
         </p>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
@@ -125,7 +125,7 @@ export default function PdfToPngTool() {
               type="button"
               disabled={isBusy}
               onClick={() => runConvert(selectedFile, activePreset.dpi)}
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+              className="rounded-lg border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100 disabled:opacity-50"
             >
               Re-render at {activePreset.dpi} DPI
             </button>
@@ -145,11 +145,11 @@ export default function PdfToPngTool() {
       )}
 
       {result && !isBusy && (
-        <div className="space-y-3 border-t border-[#F3E4E7] pt-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F3E4E7] pb-3">
+        <div className="space-y-3 border-t border-stone-200 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
             <div className="flex items-center gap-2">
               <FileImage className="h-4 w-4 text-rose-600" aria-hidden="true" />
-              <span className="text-xs font-bold text-slate-900">
+              <span className="text-xs font-bold text-stone-900">
                 Rendered {result.pages.length} Lossless PNG Page
                 {result.pages.length > 1 ? "s" : ""}
               </span>
@@ -168,21 +168,21 @@ export default function PdfToPngTool() {
             {result.pages.map((p) => (
               <div
                 key={p.pageNumber}
-                className="flex flex-col justify-between rounded-lg border border-slate-200 bg-slate-50/70 p-3"
+                className="flex flex-col justify-between rounded-lg border border-stone-200 bg-stone-50/70 p-3"
               >
                 <div>
                   <div className="mb-2 flex items-center justify-between text-xs">
-                    <span className="font-bold text-slate-900">
+                    <span className="font-bold text-stone-900">
                       Page {p.pageNumber}
                     </span>
-                    <span className="font-mono text-[11px] text-slate-500">
+                    <span className="font-mono text-[11px] text-stone-500">
                       {p.widthPx}×{p.heightPx}px
                     </span>
                   </div>
                   <img
                     src={p.url}
                     alt={`PNG page ${p.pageNumber}`}
-                    className="h-44 w-full rounded border border-slate-200 bg-white object-contain"
+                    className="h-44 w-full rounded border border-stone-200 bg-white object-contain"
                   />
                 </div>
 

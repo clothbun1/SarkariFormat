@@ -3,10 +3,10 @@ import { AlertCircle, CheckCircle2, Download, Upload } from "lucide-react";
 
 const ROSE_DROPZONE_THEME = {
   borderHover:
-    "border-rose-300 bg-[#FFFDFD] hover:border-rose-500 hover:bg-rose-50/30",
+    "border-stone-300 bg-white hover:border-rose-400 hover:bg-rose-50/30",
   borderDrag: "border-rose-500 bg-rose-50/40",
   iconBg: "bg-rose-50 text-rose-600",
-  btn: "bg-rose-600 hover:bg-rose-700",
+  btn: "bg-rose-600 hover:bg-rose-700 shadow-sm",
 };
 
 const ACCENT_STYLES = {
@@ -73,7 +73,7 @@ export function SmallpdfDropzone({
         </div>
 
         {selectedTitle && (
-          <p className="mt-3 truncate text-sm font-bold text-slate-900">
+          <p className="mt-3 truncate text-sm font-bold text-stone-900">
             {selectedTitle}
           </p>
         )}
@@ -92,7 +92,7 @@ export function SmallpdfDropzone({
           {children}
         </div>
 
-        <p className="mt-3 text-sm font-medium text-slate-700">{dropHint}</p>
+        <p className="mt-3 text-sm font-medium text-stone-700">{dropHint}</p>
         {sampleActionLabel && onSampleClick && (
           <p className="mt-1.5">
             <button
@@ -105,10 +105,10 @@ export function SmallpdfDropzone({
             </button>
           </p>
         )}
-        <p className="mt-1 font-mono tabular-nums text-xs text-slate-600">{supportText}</p>
+        <p className="mt-1 font-mono tabular-nums text-xs text-stone-600">{supportText}</p>
       </div>
       {privacyNote && (
-        <p className="mt-2.5 text-center text-xs text-zinc-600">{privacyNote}</p>
+        <p className="mt-2.5 text-center text-xs text-stone-600">{privacyNote}</p>
       )}
     </div>
   );
@@ -181,10 +181,10 @@ export function FormAcceptanceCard({
           </div>
           <div className="min-w-0 flex-1 space-y-0.5">
             {targetLabel && (
-              <p className="font-mono tabular-nums text-xs font-medium text-slate-600">{targetLabel}</p>
+              <p className="font-mono tabular-nums text-xs font-medium text-stone-600">{targetLabel}</p>
             )}
             <p className={`font-mono tabular-nums text-sm font-bold ${titleTheme}`}>{resultLabel}</p>
-            {metaLine && <p className="font-mono tabular-nums text-[11px] text-slate-600">{metaLine}</p>}
+            {metaLine && <p className="font-mono tabular-nums text-[11px] text-stone-600">{metaLine}</p>}
           </div>
         </div>
 
@@ -192,7 +192,7 @@ export function FormAcceptanceCard({
           <a
             href={downloadUrl}
             download={downloadFilename || undefined}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-rose-600 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-rose-700"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-rose-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-rose-700"
           >
             <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
             <span>{downloadText}</span>
@@ -201,8 +201,8 @@ export function FormAcceptanceCard({
       </div>
 
       {rangeBounds && (
-        <div className="mt-3 border-t border-slate-200/70 pt-2.5">
-          <div className="mb-1 flex items-center justify-between font-mono tabular-nums text-[10px] font-bold text-slate-600">
+        <div className="mt-3 border-t border-stone-200/70 pt-2.5">
+          <div className="mb-1 flex items-center justify-between font-mono tabular-nums text-[10px] font-bold text-stone-600">
             <span>Min: {rangeBounds.minKB} KB</span>
             <span className={titleTheme}>
               {status === "safe"
@@ -213,7 +213,7 @@ export function FormAcceptanceCard({
             </span>
             <span>Max: {rangeBounds.maxKB} KB</span>
           </div>
-          <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+          <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-stone-200">
             <div
               style={{
                 left: `${safeLeftPct}%`,

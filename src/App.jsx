@@ -40,7 +40,7 @@ const ExamLandingPage = lazy(() => import("./pages/ExamLandingPage"));
 
 function TabLoadingFallback({ label = "Loading tool..." }) {
   return (
-    <div className="flex min-h-[220px] items-center justify-center rounded-xl border border-[#F3E4E7] bg-white p-6 text-xs font-medium text-zinc-600">
+    <div className="flex min-h-[220px] items-center justify-center rounded-xl border border-stone-200 bg-white p-6 text-xs font-medium text-stone-600">
       {label}
     </div>
   );
@@ -80,7 +80,7 @@ function HeroSection({ searchQuery, onSearchChange }) {
       <div className="mx-auto max-w-3xl space-y-4">
         <div
           role="status"
-          className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#F3E4E7] bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-700"
+          className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-stone-700"
         >
           <ShieldCheck
             className="h-3.5 w-3.5 shrink-0 text-rose-600"
@@ -92,12 +92,12 @@ function HeroSection({ searchQuery, onSearchChange }) {
 
         <h1
           id="hero-headline"
-          className="font-display text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl"
+          className="font-display text-3xl font-extrabold tracking-tight text-stone-900 sm:text-5xl"
         >
           {t.heroTitle}
         </h1>
 
-        <p className="mx-auto max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
+        <p className="mx-auto max-w-2xl text-sm leading-relaxed text-stone-600 sm:text-base">
           {t.heroSubtitle}
         </p>
 
@@ -115,14 +115,14 @@ function HeroSection({ searchQuery, onSearchChange }) {
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={t.searchPlaceholder}
               aria-label={t.searchPlaceholder}
-              className="w-full rounded-lg border border-[#F3E4E7] bg-white py-3.5 pr-10 pl-12 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+              className="w-full rounded-lg border border-stone-200 bg-white py-3.5 pr-10 pl-12 text-sm text-stone-900 placeholder:text-stone-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => onSearchChange("")}
                 aria-label="Clear search"
-                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1 text-zinc-500 hover:bg-rose-50 hover:text-rose-700"
+                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1 text-stone-500 hover:bg-rose-50 hover:text-rose-700"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -135,7 +135,7 @@ function HeroSection({ searchQuery, onSearchChange }) {
               <Link
                 key={tag.label}
                 to={tag.to}
-                className="rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-rose-300 hover:text-rose-700"
+                className="rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:border-rose-300 hover:text-rose-700"
               >
                 {tag.label}
               </Link>
@@ -271,19 +271,19 @@ function ResizerRouteView({
     return (
       <>
         <div ref={workspaceRef} className="scroll-mt-24 space-y-4">
-          <div className="border-b border-[#F3E4E7] pb-4">
+          <div className="border-b border-stone-200 pb-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span className="inline-block rounded-full border border-[#F3E4E7] bg-white px-3 py-0.5 text-[11px] font-semibold text-zinc-700">
+                <span className="inline-block rounded-full border border-stone-200 bg-white px-3 py-0.5 text-[11px] font-semibold text-stone-700">
                   Custom Dimension Utility
                 </span>
-                <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl">
+                <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
                   Custom Photo &amp; Signature Resizer (px, cm, mm)
                 </h1>
               </div>
               <Link
                 to="/"
-                className="inline-flex items-center gap-1 rounded-lg border border-[#F3E4E7] bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:border-rose-300 hover:text-zinc-900"
+                className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
               >
                 <span>← Change Exam</span>
               </Link>
@@ -342,21 +342,21 @@ function ResizerRouteView({
         ) : (
           <section
             aria-label="Formatting workspace placeholder"
-            className="border-t border-[#F3E4E7] py-10 text-center sm:py-12"
+            className="border-t border-stone-200 py-10 text-center sm:py-12"
           >
-            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-lg border border-[#F3E4E7] bg-white text-rose-600">
+            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-lg border border-stone-200 bg-white text-rose-600">
               <Sparkles className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
             </div>
-            <h2 className="mt-4 font-display text-lg font-bold text-zinc-900">
+            <h2 className="mt-4 font-display text-lg font-bold text-stone-900">
               {t.cropFormatHeading}
             </h2>
-            <p className="mx-auto mt-1.5 max-w-md text-sm text-zinc-600">
+            <p className="mx-auto mt-1.5 max-w-md text-sm text-stone-600">
               {t.selectExamPrompt}
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2.5">
               <Link
                 to="/custom-resizer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#F3E4E7] bg-white px-4 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:border-rose-300 hover:text-zinc-900"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                 <span>Use Custom Size</span>
@@ -403,11 +403,11 @@ function BpscRouteView({ onOpenHindiHelper }) {
   return (
     <>
       <div className="space-y-4">
-        <div className="border-b border-[#F3E4E7] pb-4">
+        <div className="border-b border-stone-200 pb-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-block rounded-full border border-[#F3E4E7] bg-white px-3 py-0.5 text-[11px] font-semibold text-zinc-700">
+                <span className="inline-block rounded-full border border-stone-200 bg-white px-3 py-0.5 text-[11px] font-semibold text-stone-700">
                   State PCS • Official BPSC Workspace
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
@@ -415,16 +415,16 @@ function BpscRouteView({ onOpenHindiHelper }) {
                   <span>Verified 2026/2027 Rules</span>
                 </span>
               </div>
-              <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl">
+              <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
                 BPSC Photo, Dual Signature &amp; 100 KB PDF Suite
               </h1>
-              <p className="mt-1 text-xs text-zinc-600 sm:text-sm">
+              <p className="mt-1 text-xs text-stone-600 sm:text-sm">
                 Format your BPSC English &amp; Hindi Signatures and under-100 KB certificate PDFs cleanly inside one browser workspace.
               </p>
             </div>
             <Link
               to="/"
-              className="inline-flex w-fit shrink-0 items-center gap-1 rounded-lg border border-[#F3E4E7] bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:border-rose-300 hover:text-zinc-900"
+              className="inline-flex w-fit shrink-0 items-center gap-1 rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
             >
               <span>← Change Exam</span>
             </Link>
@@ -560,7 +560,7 @@ export default function App() {
 
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-[#FAF8F8] text-zinc-900">
+      <div className="min-h-screen bg-[#FAF8F5] text-stone-900">
       <Navbar />
       <div className="print:hidden">
         <SponsorBanner />
@@ -665,13 +665,13 @@ export default function App() {
       </main>
 
       {/* Single-Column Maker's Note Footer */}
-      <footer className="mt-12 border-t border-rose-200/70 bg-rose-50/30 print:hidden">
+      <footer className="mt-12 border-t border-stone-200 bg-[#FAF8F5]/95 backdrop-blur-sm print:hidden">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
           <div className="max-w-2xl space-y-3">
-            <h2 className="font-display text-sm font-bold tracking-tight text-zinc-800">
+            <h2 className="font-display text-sm font-bold tracking-tight text-stone-800">
               A note from the maker
             </h2>
-            <p className="text-sm leading-relaxed text-zinc-600">
+            <p className="text-sm leading-relaxed text-stone-600">
               Every exam season, thousands of applicants get stuck on the final
               upload screen—not because of their preparation, but because a
               signature has a yellow phone-camera shadow or a photo is 4 KB over
@@ -682,7 +682,7 @@ export default function App() {
             </p>
           </div>
 
-          <div className="mt-6 flex flex-col gap-3 border-t border-rose-200/70 pt-5 text-xs sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-3 border-t border-stone-200 pt-5 text-xs sm:flex-row sm:items-center sm:justify-between">
             <nav
               aria-label="Footer quick links"
               className="flex flex-wrap items-center gap-x-5 gap-y-2"
@@ -713,7 +713,7 @@ export default function App() {
               </Link>
             </nav>
 
-            <p className="text-xs font-medium text-zinc-600">
+            <p className="text-xs font-medium text-stone-600">
               Files never leave your browser
             </p>
           </div>

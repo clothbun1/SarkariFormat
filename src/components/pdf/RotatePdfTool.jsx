@@ -95,9 +95,9 @@ export default function RotatePdfTool() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-xs text-slate-600">
-        <strong className="text-slate-900">Lossless Rotation:</strong> Uses{" "}
-        <code className="rounded bg-white px-1.5 py-0.5 font-mono text-slate-800">
+      <div className="rounded-xl border border-stone-200 bg-stone-50/80 p-3.5 text-xs text-stone-600">
+        <strong className="text-stone-900">Lossless Rotation:</strong> Uses{" "}
+        <code className="rounded bg-white px-1.5 py-0.5 font-mono text-stone-800">
           pdf-lib
         </code>{" "}
         page orientation metadata so your original file quality and KB size are preserved.
@@ -116,14 +116,14 @@ export default function RotatePdfTool() {
         }}
       />
 
-      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-rose-300 bg-[#FFFDFD] px-5 py-7 text-center transition-colors hover:border-rose-500 hover:bg-rose-50/30">
+      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-rose-300 bg-white px-5 py-7 text-center transition-colors hover:border-rose-500 hover:bg-rose-50/30">
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
           <FileUp className="h-5 w-5" aria-hidden="true" />
         </div>
-        <p className="mt-2.5 text-sm font-bold text-slate-900">
+        <p className="mt-2.5 text-sm font-bold text-stone-900">
           {fileName ? `${fileName} (${thumbnails.length} pages)` : "Upload upside-down or sideways PDF scans"}
         </p>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-stone-500">
           Fix sideways mobile scans individually or rotate all pages at once
         </p>
         <button
@@ -148,17 +148,17 @@ export default function RotatePdfTool() {
       )}
 
       {thumbnails.length > 0 && !isBusy && (
-        <div className="space-y-4 border-t border-[#F3E4E7] pt-4">
+        <div className="space-y-4 border-t border-stone-200 pt-4">
           {/* Top Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <span className="text-xs font-bold text-slate-700">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+            <span className="text-xs font-bold text-stone-700">
               Page Orientation Controls
             </span>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={rotateAllCW}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:border-rose-300 hover:text-zinc-900"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:border-rose-300 hover:text-stone-900"
               >
                 <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Rotate All 90° CW</span>
@@ -166,7 +166,7 @@ export default function RotatePdfTool() {
               <button
                 type="button"
                 onClick={resetAll}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-stone-50 px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-100"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Reset</span>
@@ -180,18 +180,18 @@ export default function RotatePdfTool() {
               return (
                 <div
                   key={thumb.pageNumber}
-                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-2.5"
+                  className="flex flex-col justify-between rounded-xl border border-stone-200 bg-stone-50/70 p-2.5"
                 >
                   <div className="mb-1.5 flex items-center justify-between text-xs">
-                    <span className="font-bold text-slate-900">
+                    <span className="font-bold text-stone-900">
                       Page {thumb.pageNumber}
                     </span>
-                    <span className="rounded bg-slate-200 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700">
+                    <span className="rounded bg-stone-200 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-stone-700">
                       {deg}°
                     </span>
                   </div>
 
-                  <div className="flex h-36 w-full items-center justify-center overflow-hidden rounded border border-slate-200 bg-white p-2">
+                  <div className="flex h-36 w-full items-center justify-center overflow-hidden rounded border border-stone-200 bg-white p-2">
                     <img
                       src={thumb.dataUrl}
                       alt={`Page ${thumb.pageNumber}`}
@@ -205,7 +205,7 @@ export default function RotatePdfTool() {
                       type="button"
                       aria-label={`Rotate page ${thumb.pageNumber} 90° left`}
                       onClick={() => rotatePage(idx, -90)}
-                      className="inline-flex items-center justify-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
+                      className="inline-flex items-center justify-center gap-1 rounded border border-stone-300 bg-white px-2 py-1 text-[11px] font-semibold text-stone-700 hover:bg-stone-100"
                     >
                       <RotateCcw className="h-3 w-3" aria-hidden="true" />
                       <span>90° L</span>
@@ -214,7 +214,7 @@ export default function RotatePdfTool() {
                       type="button"
                       aria-label={`Rotate page ${thumb.pageNumber} 90° right`}
                       onClick={() => rotatePage(idx, 90)}
-                      className="inline-flex items-center justify-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
+                      className="inline-flex items-center justify-center gap-1 rounded border border-stone-300 bg-white px-2 py-1 text-[11px] font-semibold text-stone-700 hover:bg-stone-100"
                     >
                       <RotateCw className="h-3 w-3" aria-hidden="true" />
                       <span>90° R</span>
@@ -236,14 +236,14 @@ export default function RotatePdfTool() {
       )}
 
       {result && !isBusy && (
-        <div className="flex flex-col gap-3 border-t border-[#F3E4E7] pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-stone-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
             <PdfResultBadge
               hitTarget
               sizeKB={result.sizeKB}
               limitText="Lossless Rotation Applied"
             />
-            <p className="font-mono tabular-nums text-xs text-slate-600">
+            <p className="font-mono tabular-nums text-xs text-stone-600">
               {result.pageCount} page{result.pageCount > 1 ? "s" : ""} •{" "}
               <strong className="text-rose-700">{result.sizeKB} KB</strong>
             </p>

@@ -24,7 +24,7 @@ const CompressPdfTool = lazy(() => import("./pdf/CompressPdfTool"));
 
 function WorkspaceToolFallback({ label = "Loading workspace tool..." }) {
   return (
-    <div className="flex min-h-[220px] items-center justify-center rounded-xl border border-[#F3E4E7] bg-white p-6 text-xs font-medium text-zinc-600">
+    <div className="flex min-h-[220px] items-center justify-center rounded-xl border border-stone-200 bg-white p-6 text-xs font-medium text-stone-600">
       {label}
     </div>
   );
@@ -155,14 +155,14 @@ export default function ExamWorkspace({
   return (
     <section
       aria-label={`${exam} multi-document workspace`}
-      className="divide-y divide-[#F3E4E7] rounded-xl border border-[#F3E4E7] bg-white"
+      className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white"
     >
       {/* Exam Document Switcher Bar */}
       <div className="p-5 sm:p-6">
-        <div className="flex flex-col gap-2.5 border-b border-[#F3E4E7] pb-3.5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2.5 border-b border-stone-200 pb-3.5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-2.5 py-0.5 text-[11px] font-semibold text-zinc-700">
+              <span className="inline-flex items-center gap-1 rounded-full border border-stone-200 bg-[#FAF8F5] px-2.5 py-0.5 text-[11px] font-semibold text-stone-700">
                 <Sparkles className="h-3 w-3 shrink-0 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
                 <span>{exam} Document Suite</span>
               </span>
@@ -171,19 +171,19 @@ export default function ExamWorkspace({
                 <span>Verified {verifiedYear}</span>
               </span>
               {mode === "preset" && currentPreset && (
-                <span className="inline-flex items-center rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-3 py-0.5 font-mono tabular-nums text-[11px] font-semibold text-zinc-700">
+                <span className="inline-flex items-center rounded-full border border-stone-200 bg-[#FAF8F5] px-3 py-0.5 font-mono tabular-nums text-[11px] font-semibold text-stone-700">
                   {currentPreset.widthPx} × {currentPreset.heightPx} px •{" "}
                   {currentPreset.dpi} DPI • {currentPreset.minKB}–
                   {currentPreset.maxKB} KB • JPG
                 </span>
               )}
               {mode === "pdf" && (
-                <span className="inline-flex items-center rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-3 py-0.5 font-mono tabular-nums text-[11px] font-semibold text-zinc-700">
+                <span className="inline-flex items-center rounded-full border border-stone-200 bg-[#FAF8F5] px-3 py-0.5 font-mono tabular-nums text-[11px] font-semibold text-stone-700">
                   {pdfConfig.badge} • PDF
                 </span>
               )}
             </div>
-            <p className="mt-1 text-xs text-zinc-600">
+            <p className="mt-1 text-xs text-stone-600">
               Switch between official {exam} upload requirements below — all specs pre-locked for{" "}
               <a
                 href={portalUrl}
@@ -202,19 +202,19 @@ export default function ExamWorkspace({
                 <button
                   type="button"
                   onClick={onChangeExam}
-                  className="inline-flex w-fit items-center gap-1 rounded-lg border border-[#F3E4E7] bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-rose-300 hover:text-zinc-900"
+                  className="inline-flex w-fit items-center gap-1 rounded-lg border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
                 >
                   <span>← Change Exam</span>
                 </button>
               ) : (
                 <Link
                   to="/"
-                  className="inline-flex w-fit items-center gap-1 rounded-lg border border-[#F3E4E7] bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-rose-300 hover:text-zinc-900"
+                  className="inline-flex w-fit items-center gap-1 rounded-lg border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
                 >
                   <span>← Change Exam</span>
                 </Link>
               ))}
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-3 py-1 text-[11px] font-medium text-zinc-700">
+            <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-stone-200 bg-[#FAF8F5] px-3 py-1 text-[11px] font-medium text-stone-700">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
               <span>100% Client-Side</span>
             </span>
@@ -270,8 +270,8 @@ export default function ExamWorkspace({
               onClick={() => setModeState({ contextKey, value: "bpsc-kit" })}
               className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 mode === "bpsc-kit"
-                  ? "border-rose-200 bg-rose-50 text-rose-700"
-                  : "border-[#F3E4E7] bg-white text-zinc-700 hover:border-rose-300 hover:text-zinc-900"
+                  ? "border-rose-200 bg-rose-100/80 text-rose-800"
+                  : "border-stone-200 bg-white text-stone-700 hover:border-rose-300 hover:text-stone-900"
               }`}
             >
               <Layers className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
@@ -288,8 +288,8 @@ export default function ExamWorkspace({
 
             const className = `inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
               active
-                ? "border-rose-200 bg-rose-50 text-rose-700"
-                : "border-[#F3E4E7] bg-white text-zinc-700 hover:border-rose-300 hover:text-zinc-900"
+                ? "border-rose-200 bg-rose-100/80 text-rose-800"
+                : "border-stone-200 bg-white text-stone-700 hover:border-rose-300 hover:text-stone-900"
             }`;
 
             const content = (
@@ -306,7 +306,7 @@ export default function ExamWorkspace({
                   className={`rounded px-1.5 py-0.5 font-mono tabular-nums text-[10px] ${
                     active
                       ? "bg-white text-rose-700"
-                      : "bg-[#FAF8F8] text-zinc-600"
+                      : "bg-[#FAF8F5] text-stone-600"
                   }`}
                 >
                   {preset.widthPx}×{preset.heightPx}
@@ -359,8 +359,8 @@ export default function ExamWorkspace({
             onClick={() => setModeState({ contextKey, value: "pdf" })}
             className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
               mode === "pdf"
-                ? "border-rose-200 bg-rose-50 text-rose-700"
-                : "border-[#F3E4E7] bg-white text-zinc-700 hover:border-rose-300 hover:text-zinc-900"
+                ? "border-rose-200 bg-rose-100/80 text-rose-800"
+                : "border-stone-200 bg-white text-stone-700 hover:border-rose-300 hover:text-stone-900"
             }`}
           >
             <FileText className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
@@ -389,14 +389,14 @@ export default function ExamWorkspace({
         </div>
       ) : mode === "pdf" ? (
         <div className="space-y-4 p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F3E4E7] pb-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3.5">
             <div>
-              <h2 className="font-display text-base font-bold text-zinc-900 sm:text-lg">
+              <h2 className="font-display text-base font-bold text-stone-900 sm:text-lg">
                 {exam} — {pdfConfig.tabLabel}
               </h2>
-              <p className="text-xs text-zinc-600">{pdfConfig.description}</p>
+              <p className="text-xs text-stone-600">{pdfConfig.description}</p>
             </div>
-            <span className="rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-3 py-1 font-mono tabular-nums text-[11px] font-semibold text-zinc-700">
+            <span className="rounded-full border border-stone-200 bg-[#FAF8F5] px-3 py-1 font-mono tabular-nums text-[11px] font-semibold text-stone-700">
               {pdfConfig.badge}
             </span>
           </div>

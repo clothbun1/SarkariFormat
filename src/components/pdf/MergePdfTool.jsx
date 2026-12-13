@@ -163,14 +163,14 @@ export default function MergePdfTool() {
         }}
       />
 
-      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-rose-300 bg-[#FFFDFD] px-5 py-7 text-center transition-colors hover:border-rose-500 hover:bg-rose-50/30">
+      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-rose-300 bg-white px-5 py-7 text-center transition-colors hover:border-rose-500 hover:bg-rose-50/30">
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
           <FilePlus2 className="h-5 w-5" aria-hidden="true" />
         </div>
-        <p className="mt-2.5 text-sm font-bold text-slate-900">
+        <p className="mt-2.5 text-sm font-bold text-stone-900">
           Upload 2 or more PDF files to combine
         </p>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-stone-500">
           Ideal for combining multi-semester marksheets or front + back IDs
         </p>
         <button
@@ -184,22 +184,22 @@ export default function MergePdfTool() {
       </div>
 
       {pdfItems.length > 0 && (
-        <div className="space-y-2.5 border-t border-[#F3E4E7] pt-4">
-          <h3 className="text-xs font-bold tracking-wider text-slate-500 uppercase">
+        <div className="space-y-2.5 border-t border-stone-200 pt-4">
+          <h3 className="text-xs font-bold tracking-wider text-stone-500 uppercase">
             Merge Order ({pdfItems.length} files)
           </h3>
 
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-stone-100">
             {pdfItems.map((item, idx) => (
               <li
                 key={item.id}
                 className="flex items-center justify-between gap-3 py-2"
               >
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-slate-900">
+                  <p className="truncate text-xs font-bold text-stone-900">
                     {idx + 1}. {item.name}
                   </p>
-                  <p className="font-mono tabular-nums text-[11px] text-slate-500">{item.sizeKB} KB</p>
+                  <p className="font-mono tabular-nums text-[11px] text-stone-500">{item.sizeKB} KB</p>
                 </div>
 
                 <div className="flex shrink-0 items-center gap-1">
@@ -208,7 +208,7 @@ export default function MergePdfTool() {
                     aria-label={`Move PDF ${idx + 1} up`}
                     disabled={idx === 0 || isBusy}
                     onClick={() => moveItem(idx, -1)}
-                    className="rounded border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-35"
+                    className="rounded border border-stone-200 p-1.5 text-stone-600 hover:bg-stone-100 disabled:opacity-35"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
                   </button>
@@ -217,7 +217,7 @@ export default function MergePdfTool() {
                     aria-label={`Move PDF ${idx + 1} down`}
                     disabled={idx === pdfItems.length - 1 || isBusy}
                     onClick={() => moveItem(idx, 1)}
-                    className="rounded border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-35"
+                    className="rounded border border-stone-200 p-1.5 text-stone-600 hover:bg-stone-100 disabled:opacity-35"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
@@ -259,7 +259,7 @@ export default function MergePdfTool() {
       {isBusy && <PdfProgressBar progress={progress} />}
 
       {result && !isBusy && (
-        <div className="flex flex-col gap-3 border-t border-[#F3E4E7] pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-stone-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
             <PdfResultBadge
               hitTarget={result.hitTarget}
@@ -268,7 +268,7 @@ export default function MergePdfTool() {
                 effectiveMaxKB ? `Max ${effectiveMaxKB} KB` : "Original Quality"
               }
             />
-            <p className="font-mono tabular-nums text-xs text-slate-600">
+            <p className="font-mono tabular-nums text-xs text-stone-600">
               Combined {result.pageCount} pages • Total inputs {result.originalKB} KB →{" "}
               <strong className="text-rose-700">{result.compressedKB} KB</strong>
             </p>

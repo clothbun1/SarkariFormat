@@ -24,7 +24,7 @@ const UnlockPdfTool = lazy(() => import("../components/pdf/UnlockPdfTool"));
 
 function LazyToolFallback() {
   return (
-    <div className="flex min-h-[200px] items-center justify-center rounded-xl border border-slate-200 bg-white p-6 text-xs font-medium text-slate-500">
+    <div className="flex min-h-[200px] items-center justify-center rounded-xl border border-stone-200 bg-white p-6 text-xs font-medium text-stone-500">
       Loading tool...
     </div>
   );
@@ -76,13 +76,13 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
 
   if (!pageContent) {
     return (
-      <section className="rounded-xl border border-[#F3E4E7] bg-white p-6 text-center sm:p-10">
-        <h1 className="text-xl font-bold text-zinc-900">
+      <section className="rounded-xl border border-stone-200 bg-white p-6 text-center sm:p-10">
+        <h1 className="text-xl font-bold text-stone-900">
           Exam Tool Page Not Found
         </h1>
-        <p className="mx-auto mt-2 max-w-md text-xs text-zinc-600 sm:text-sm">
+        <p className="mx-auto mt-2 max-w-md text-xs text-stone-600 sm:text-sm">
           We couldn&apos;t find a preset matching{" "}
-          <code className="rounded border border-[#F3E4E7] bg-[#FAF8F8] px-1.5 py-0.5 font-mono text-zinc-800">
+          <code className="rounded border border-stone-200 bg-[#FAF8F5] px-1.5 py-0.5 font-mono text-stone-800">
             /{slug}
           </code>
           . Explore our full tool suite or jump directly to a popular exam
@@ -101,7 +101,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
             <Link
               key={item.slug}
               to={`/${item.slug}`}
-              className="rounded-lg border border-[#F3E4E7] bg-white px-3 py-2 text-xs font-semibold text-zinc-700 hover:border-rose-300 hover:text-zinc-900"
+              className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs font-semibold text-stone-700 hover:border-rose-300 hover:text-stone-900"
             >
               {item.label}
             </Link>
@@ -117,7 +117,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
       <div className="space-y-4">
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-600"
+          className="flex flex-wrap items-center gap-1.5 text-xs text-stone-600"
         >
           <Link
             to="/"
@@ -126,19 +126,19 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
             <Home className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Home (SarkariFormat)</span>
           </Link>
-          <ChevronRight className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
+          <ChevronRight className="h-3.5 w-3.5 text-stone-400" aria-hidden="true" />
           <span>{pageContent.category}</span>
-          <ChevronRight className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
-          <span className="font-semibold text-zinc-800">
+          <ChevronRight className="h-3.5 w-3.5 text-stone-400" aria-hidden="true" />
+          <span className="font-semibold text-stone-800">
             {pageContent.exam} {pageContent.docType}
           </span>
         </nav>
 
-        <div className="border-b border-[#F3E4E7] pb-4">
+        <div className="border-b border-stone-200 pb-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-block rounded-full border border-[#F3E4E7] bg-white px-3 py-0.5 text-[11px] font-semibold text-zinc-700">
+                <span className="inline-block rounded-full border border-stone-200 bg-white px-3 py-0.5 text-[11px] font-semibold text-stone-700">
                   {pageContent.category} • Official Preset Locked
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
@@ -146,13 +146,13 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
                   <span>Verified {pageContent.preset?.verifiedYear || "2026/2027"} Rules</span>
                 </span>
               </div>
-              <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl">
+              <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
                 {pageContent.h1}
               </h1>
             </div>
             <Link
               to="/"
-              className="inline-flex w-fit shrink-0 items-center gap-1 rounded-lg border border-[#F3E4E7] bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:border-rose-300 hover:text-zinc-900"
+              className="inline-flex w-fit shrink-0 items-center gap-1 rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
             >
               <span>← Change Exam</span>
             </Link>
@@ -195,7 +195,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
         )}
 
         {pageContent.kind === "pdf-unlock" && (
-          <section className="space-y-4 rounded-xl border border-[#F3E4E7] bg-white p-5 sm:p-6">
+          <section className="space-y-4 rounded-xl border border-stone-200 bg-white p-5 sm:p-6">
             <Suspense fallback={<LazyToolFallback />}>
               <UnlockPdfTool />
             </Suspense>
@@ -206,42 +206,42 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
       {/* Below the Fold: Official Specification Section */}
       <section
         aria-labelledby="official-specs-heading"
-        className="border-t border-[#F3E4E7] pt-8"
+        className="border-t border-stone-200 pt-8"
       >
         <h2
           id="official-specs-heading"
-          className="text-base font-bold text-zinc-900 sm:text-lg"
+          className="text-base font-bold text-stone-900 sm:text-lg"
         >
           Official {pageContent.exam} {pageContent.docType} Specifications
         </h2>
 
-        <dl className="mt-4 grid grid-cols-2 divide-y divide-[#F3E4E7] rounded-xl border border-[#F3E4E7] bg-white sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+        <dl className="mt-4 grid grid-cols-2 divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white sm:grid-cols-4 sm:divide-x sm:divide-y-0">
           <div className="p-3.5">
-            <dt className="text-[11px] font-semibold text-zinc-600">
+            <dt className="text-[11px] font-semibold text-stone-600">
               Pixel Dimensions
             </dt>
-            <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-zinc-900">
+            <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-stone-900">
               {pageContent.dimensionsLabel}
             </dd>
           </div>
           <div className="p-3.5">
-            <dt className="text-[11px] font-semibold text-zinc-600">
+            <dt className="text-[11px] font-semibold text-stone-600">
               Physical Size (cm)
             </dt>
-            <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-zinc-900">
+            <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-stone-900">
               {pageContent.cmLabel}
             </dd>
           </div>
           <div className="p-3.5">
-            <dt className="text-[11px] font-semibold text-zinc-600">
+            <dt className="text-[11px] font-semibold text-stone-600">
               Resolution / Format
             </dt>
-            <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-zinc-900">
+            <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-stone-900">
               {pageContent.dpi} DPI • {pageContent.format}
             </dd>
           </div>
           <div className="p-3.5">
-            <dt className="text-[11px] font-semibold text-zinc-600">
+            <dt className="text-[11px] font-semibold text-stone-600">
               File Size (Min / Max)
             </dt>
             <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-rose-700">
@@ -252,10 +252,10 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div>
-            <span className="font-semibold text-zinc-600">
+            <span className="font-semibold text-stone-600">
               Output Filename:{" "}
             </span>
-            <code className="rounded border border-[#F3E4E7] bg-white px-2 py-0.5 font-mono font-bold text-zinc-900">
+            <code className="rounded border border-stone-200 bg-white px-2 py-0.5 font-mono font-bold text-stone-900">
               {pageContent.autoFilename}
             </code>
           </div>
@@ -276,21 +276,21 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
       {/* Why Do Government Portals Reject Files? */}
       <section
         aria-labelledby="rejection-reasons-heading"
-        className="border-t border-[#F3E4E7] pt-8"
+        className="border-t border-stone-200 pt-8"
       >
         <div className="flex items-center gap-2">
           <ShieldAlert className="h-5 w-5 text-amber-700" strokeWidth={1.5} aria-hidden="true" />
           <h2
             id="rejection-reasons-heading"
-            className="text-base font-bold text-zinc-900 sm:text-lg"
+            className="text-base font-bold text-stone-900 sm:text-lg"
           >
             Why Do Government Portals Reject {pageContent.exam} Uploads?
           </h2>
         </div>
 
-        <ul className="mt-4 divide-y divide-[#F3E4E7] rounded-xl border border-[#F3E4E7] bg-white">
-          <li className="p-4 text-xs leading-relaxed text-zinc-700">
-            <strong className="block text-zinc-900">
+        <ul className="mt-4 divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
+          <li className="p-4 text-xs leading-relaxed text-stone-700">
+            <strong className="block text-stone-900">
               1. Strict Minimum &amp; Maximum KB Bounds
             </strong>
             Portals reject files above {pageContent.maxKB} KB AND often reject
@@ -298,24 +298,24 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
             {pageContent.targetKB} KB automatically so your upload lands safely
             in the middle.
           </li>
-          <li className="p-4 text-xs leading-relaxed text-zinc-700">
-            <strong className="block text-zinc-900">
+          <li className="p-4 text-xs leading-relaxed text-stone-700">
+            <strong className="block text-stone-900">
               2. Aspect Ratio &amp; Pixel Dimension Mismatches
             </strong>
             Stretching a mobile photo breaks portal validation. Our cropper
             locks exact {pageContent.dimensionsLabel} proportions before
             exporting.
           </li>
-          <li className="p-4 text-xs leading-relaxed text-zinc-700">
-            <strong className="block text-zinc-900">
+          <li className="p-4 text-xs leading-relaxed text-stone-700">
+            <strong className="block text-stone-900">
               3. Yellow Paper Shadows &amp; Block-Letter Signatures
             </strong>
             Dim phone scans and ruled lines can fail verification; use{" "}
             <strong>Clean White Background</strong> on signatures and avoid
             capital/block letters where prohibited.
           </li>
-          <li className="p-4 text-xs leading-relaxed text-zinc-700">
-            <strong className="block text-zinc-900">
+          <li className="p-4 text-xs leading-relaxed text-stone-700">
+            <strong className="block text-stone-900">
               4. Portal Naming, Live Webcam &amp; Password Rules
             </strong>
             {pageContent.preset?.livePhotoWarning ? (
@@ -337,11 +337,11 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
       {/* 3-Step How to Resize Guide */}
       <section
         aria-labelledby="how-to-resize-heading"
-        className="border-t border-[#F3E4E7] pt-8"
+        className="border-t border-stone-200 pt-8"
       >
         <h2
           id="how-to-resize-heading"
-          className="text-base font-bold text-zinc-900 sm:text-lg"
+          className="text-base font-bold text-stone-900 sm:text-lg"
         >
           How to Prepare Your {pageContent.exam} {pageContent.docType} in 3
           Steps
@@ -364,13 +364,13 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
           ].map((item) => (
             <li
               key={item.step}
-              className="rounded-lg border border-[#F3E4E7] bg-white p-4"
+              className="rounded-lg border border-stone-200 bg-white p-4"
             >
               <div className="flex items-center gap-1.5 text-xs font-bold text-rose-700">
                 <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                 <span>{item.step}</span>
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">
+              <p className="mt-1.5 text-xs leading-relaxed text-stone-600">
                 {item.desc}
               </p>
             </li>
@@ -381,29 +381,29 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
       {/* Collapsible Exam-Specific FAQ Section */}
       <section
         aria-labelledby="landing-faq-heading"
-        className="border-t border-[#F3E4E7] pt-8"
+        className="border-t border-stone-200 pt-8"
       >
         <div className="flex items-center gap-2 pb-4">
           <HelpCircle className="h-4 w-4 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
           <h2
             id="landing-faq-heading"
-            className="text-base font-bold text-zinc-900 sm:text-lg"
+            className="text-base font-bold text-stone-900 sm:text-lg"
           >
             {pageContent.exam} — {t.faqsTitle}
           </h2>
         </div>
 
-        <div className="divide-y divide-[#F3E4E7] rounded-xl border border-[#F3E4E7] bg-white">
+        <div className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
           {pageContent.faqs.map((item) => (
             <details key={item.q} className="group p-4 sm:p-5" open>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold text-zinc-900 sm:text-sm">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold text-stone-900 sm:text-sm">
                 <span>{item.q}</span>
                 <ChevronDown
-                  className="h-4 w-4 shrink-0 text-zinc-400 transition-transform group-open:rotate-180"
+                  className="h-4 w-4 shrink-0 text-stone-400 transition-transform group-open:rotate-180"
                   aria-hidden="true"
                 />
               </summary>
-              <p className="mt-2 text-xs leading-relaxed text-zinc-600">
+              <p className="mt-2 text-xs leading-relaxed text-stone-600">
                 {item.a}
               </p>
             </details>
@@ -415,12 +415,12 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
       {pageContent.relatedItems.length > 0 && (
         <section
           aria-labelledby="related-tools-heading"
-          className="border-t border-[#F3E4E7] pt-8"
+          className="border-t border-stone-200 pt-8"
         >
           <div className="flex items-center justify-between gap-2">
             <h2
               id="related-tools-heading"
-              className="text-base font-bold text-zinc-900 sm:text-lg"
+              className="text-base font-bold text-stone-900 sm:text-lg"
             >
               Related {pageContent.exam} &amp; Exam Tools
             </h2>
@@ -437,13 +437,13 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
               <Link
                 key={rel.slug}
                 to={`/${rel.slug}`}
-                className="flex items-center justify-between gap-2 rounded-lg border border-[#F3E4E7] bg-white p-3.5 transition-colors hover:border-rose-300 hover:bg-[#FFFDFD]"
+                className="flex items-center justify-between gap-2 rounded-lg border border-stone-200 bg-white p-3.5 transition-colors hover:border-rose-300 hover:bg-white"
               >
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-zinc-900">
+                  <p className="truncate text-xs font-bold text-stone-900">
                     {rel.title}
                   </p>
-                  <p className="text-[11px] text-zinc-600">{rel.sub}</p>
+                  <p className="text-[11px] text-stone-600">{rel.sub}</p>
                 </div>
                 <ArrowRight
                   className="h-4 w-4 shrink-0 text-rose-600"

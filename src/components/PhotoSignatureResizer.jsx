@@ -612,12 +612,12 @@ export default function PhotoSignatureResizer({
       {activeSpec.specialFeature === "upsssc-hindi-sign" ? (
         <UpssscSignatureHelper activeSpec={activeSpec} />
       ) : (
-      <div className={embedded ? "p-5 sm:p-6" : "rounded-xl border border-[#F3E4E7] bg-white p-5 sm:p-6"}>
-        <div className="flex flex-col gap-2 border-b border-[#F3E4E7] pb-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className={embedded ? "p-5 sm:p-6" : "rounded-xl border border-stone-200 bg-white p-5 sm:p-6"}>
+        <div className="flex flex-col gap-2 border-b border-stone-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2
               id="resizer-workspace-heading"
-              className="flex items-center gap-2 font-display text-lg font-bold text-zinc-900 sm:text-xl"
+              className="flex items-center gap-2 font-display text-lg font-bold text-stone-900 sm:text-xl"
             >
               {isCustomSpec && (
                 <SlidersHorizontal className="h-5 w-5 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
@@ -642,7 +642,7 @@ export default function PhotoSignatureResizer({
               <button
                 type="button"
                 onClick={onChangeExam}
-                className="inline-flex w-fit items-center gap-1 rounded-lg border border-[#F3E4E7] bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:border-rose-300 hover:text-zinc-900"
+                className="inline-flex w-fit items-center gap-1 rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
               >
                 <span>← Change Exam</span>
               </button>
@@ -652,7 +652,7 @@ export default function PhotoSignatureResizer({
                 <button
                   type="button"
                   onClick={() => setCameraOpen(true)}
-                  className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-[#F3E4E7] bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:border-rose-300 hover:text-zinc-900"
+                  className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
                 >
                   <Camera className="h-3.5 w-3.5 shrink-0 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
                   <span>{t.takePhotoGuide}</span>
@@ -663,7 +663,7 @@ export default function PhotoSignatureResizer({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-[#F3E4E7] bg-white px-3.5 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:border-rose-300 hover:text-zinc-900"
+                className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
               >
                 <Upload className="h-4 w-4 shrink-0 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
                 <span>Change Image</span>
@@ -674,12 +674,12 @@ export default function PhotoSignatureResizer({
 
         {/* Custom Size Unified Controls (immediately above toggles & dropzone) */}
         {isCustomSpec && (
-          <div className="border-b border-[#F3E4E7] py-4">
+          <div className="border-b border-stone-200 py-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-bold tracking-wide text-zinc-700 uppercase">
+              <span className="text-xs font-bold tracking-wide text-stone-700 uppercase">
                 Custom Dimensions, KB Bounds &amp; Output Filename
               </span>
-              <span className="inline-flex items-center rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-3 py-1 font-mono tabular-nums text-[11px] font-semibold text-zinc-700">
+              <span className="inline-flex items-center rounded-full border border-stone-200 bg-[#FAF8F5] px-3 py-1 font-mono tabular-nums text-[11px] font-semibold text-stone-700">
                 {activeSpec.widthPx} × {activeSpec.heightPx} px • {activeSpec.dpi} DPI • {activeSpec.minKB}–{activeSpec.maxKB} KB • JPG
               </span>
             </div>
@@ -688,7 +688,7 @@ export default function PhotoSignatureResizer({
               <div>
                 <label
                   htmlFor="custom-width"
-                  className="block text-[11px] font-semibold text-zinc-600"
+                  className="block text-[11px] font-semibold text-stone-600"
                 >
                   Width
                 </label>
@@ -699,13 +699,13 @@ export default function PhotoSignatureResizer({
                   step="any"
                   value={customConfig.width}
                   onChange={(e) => handleCustomField("width", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 font-mono tabular-nums text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-stone-200 bg-white px-3 py-1.5 font-mono tabular-nums text-sm text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
                 />
               </div>
               <div>
                 <label
                   htmlFor="custom-height"
-                  className="block text-[11px] font-semibold text-zinc-600"
+                  className="block text-[11px] font-semibold text-stone-600"
                 >
                   Height
                 </label>
@@ -716,13 +716,13 @@ export default function PhotoSignatureResizer({
                   step="any"
                   value={customConfig.height}
                   onChange={(e) => handleCustomField("height", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 font-mono tabular-nums text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-stone-200 bg-white px-3 py-1.5 font-mono tabular-nums text-sm text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
                 />
               </div>
               <div>
                 <label
                   htmlFor="custom-unit"
-                  className="block text-[11px] font-semibold text-zinc-600"
+                  className="block text-[11px] font-semibold text-stone-600"
                 >
                   Unit
                 </label>
@@ -730,7 +730,7 @@ export default function PhotoSignatureResizer({
                   id="custom-unit"
                   value={customConfig.unit}
                   onChange={(e) => handleCustomField("unit", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
                 >
                   <option value="px">px</option>
                   <option value="cm">cm</option>
@@ -740,7 +740,7 @@ export default function PhotoSignatureResizer({
               <div>
                 <label
                   htmlFor="custom-dpi"
-                  className="block text-[11px] font-semibold text-zinc-600"
+                  className="block text-[11px] font-semibold text-stone-600"
                 >
                   DPI
                 </label>
@@ -751,13 +751,13 @@ export default function PhotoSignatureResizer({
                   max="600"
                   value={customConfig.dpi}
                   onChange={(e) => handleCustomField("dpi", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 font-mono tabular-nums text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-stone-200 bg-white px-3 py-1.5 font-mono tabular-nums text-sm text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
                 />
               </div>
               <div>
                 <label
                   htmlFor="custom-min-kb"
-                  className="block text-[11px] font-semibold text-zinc-600"
+                  className="block text-[11px] font-semibold text-stone-600"
                 >
                   Min KB
                 </label>
@@ -767,13 +767,13 @@ export default function PhotoSignatureResizer({
                   min="1"
                   value={customConfig.minKB}
                   onChange={(e) => handleCustomField("minKB", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 font-mono tabular-nums text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-stone-200 bg-white px-3 py-1.5 font-mono tabular-nums text-sm text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
                 />
               </div>
               <div>
                 <label
                   htmlFor="custom-max-kb"
-                  className="block text-[11px] font-semibold text-zinc-600"
+                  className="block text-[11px] font-semibold text-stone-600"
                 >
                   Max KB
                 </label>
@@ -783,13 +783,13 @@ export default function PhotoSignatureResizer({
                   min="2"
                   value={customConfig.maxKB}
                   onChange={(e) => handleCustomField("maxKB", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 font-mono tabular-nums text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-stone-200 bg-white px-3 py-1.5 font-mono tabular-nums text-sm text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
                 />
               </div>
               <div className="col-span-2 sm:col-span-2 lg:col-span-1">
                 <label
                   htmlFor="custom-filename"
-                  className="block text-[11px] font-semibold text-zinc-600"
+                  className="block text-[11px] font-semibold text-stone-600"
                 >
                   Filename
                 </label>
@@ -799,7 +799,7 @@ export default function PhotoSignatureResizer({
                   value={customConfig.filename || "custom-resized.jpg"}
                   onChange={(e) => handleCustomField("filename", e.target.value)}
                   placeholder="custom-resized.jpg"
-                  className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 font-mono text-xs text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-stone-200 bg-white px-3 py-1.5 font-mono text-xs text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
                 />
               </div>
             </div>
@@ -831,7 +831,7 @@ export default function PhotoSignatureResizer({
 
         {/* UPSC Triple Signature Helper Switcher */}
         {activeSpec.specialFeature === "upsc-triple-sign" && (
-          <div className="border-b border-[#F3E4E7] py-4">
+          <div className="border-b border-stone-200 py-4">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-2">
                 <Layers
@@ -840,10 +840,10 @@ export default function PhotoSignatureResizer({
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="text-xs font-bold text-zinc-900">
+                  <p className="text-xs font-bold text-stone-900">
                     UPSC Triple Signature Canvas Helper
                   </p>
-                  <p className="text-[11px] text-zinc-600">
+                  <p className="text-[11px] text-stone-600">
                     Upload one clean signature to auto-stack it 3× vertically, or
                     crop a pre-signed triple sheet.
                   </p>
@@ -851,7 +851,7 @@ export default function PhotoSignatureResizer({
               </div>
 
               <div
-                className="inline-flex rounded-lg border border-[#F3E4E7] bg-[#FAF8F8] p-0.5"
+                className="inline-flex rounded-lg border border-stone-200 bg-[#FAF8F5] p-0.5"
                 role="group"
                 aria-label="UPSC Triple Signature mode"
               >
@@ -861,7 +861,7 @@ export default function PhotoSignatureResizer({
                   className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
                     tripleSignMode === "stack"
                       ? "border border-rose-200 bg-rose-50 text-rose-700"
-                      : "text-zinc-600 hover:text-zinc-900"
+                      : "text-stone-600 hover:text-stone-900"
                   }`}
                 >
                   Auto-Stack 1 Sign (×3)
@@ -872,7 +872,7 @@ export default function PhotoSignatureResizer({
                   className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
                     tripleSignMode === "sheet"
                       ? "border border-rose-200 bg-rose-50 text-rose-700"
-                      : "text-zinc-600 hover:text-zinc-900"
+                      : "text-stone-600 hover:text-stone-900"
                   }`}
                 >
                   Crop Triple Sheet
@@ -884,7 +884,7 @@ export default function PhotoSignatureResizer({
 
         {/* Paper Whitening Controls: Auto-Whitening + Show Original (Signature/Thumb) OR Optional Toggle (Custom) */}
         {isAutoWhitenPreset ? (
-          <div className="border-b border-[#F3E4E7] py-4">
+          <div className="border-b border-stone-200 py-4">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-2">
                 <SlidersHorizontal
@@ -893,13 +893,13 @@ export default function PhotoSignatureResizer({
                   aria-hidden="true"
                 />
                 <div>
-                  <span className="text-xs font-bold text-zinc-900">
+                  <span className="text-xs font-bold text-stone-900">
                     Auto Paper Whitening{" "}
-                    <span className="ml-1 inline-flex items-center rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-0.5 text-[10px] font-semibold text-zinc-700">
+                    <span className="ml-1 inline-flex items-center rounded-full border border-stone-200 bg-[#FAF8F5] px-2 py-0.5 text-[10px] font-semibold text-stone-700">
                       Auto-Applied on Upload
                     </span>
                   </span>
-                  <p className="text-[11px] text-zinc-600">
+                  <p className="text-[11px] text-stone-600">
                     {isThumbOrFinger
                       ? "Turns yellow/gray paper shadows to pure #FFFFFF while keeping blue/black biometric ink ridges sharp."
                       : "Automatically cleans paper shadows and lines to pure #FFFFFF with crisp dark ink."}
@@ -907,7 +907,7 @@ export default function PhotoSignatureResizer({
                 </div>
               </div>
 
-              <span className="text-[11px] font-medium text-zinc-600">
+              <span className="text-[11px] font-medium text-stone-600">
                 Drag slider below preview to compare Whitened vs Original
               </span>
             </div>
@@ -917,7 +917,7 @@ export default function PhotoSignatureResizer({
                 <div className="flex flex-1 items-center gap-3">
                   <label
                     htmlFor="ridge-sensitivity-slider"
-                    className="shrink-0 text-xs font-semibold text-zinc-700"
+                    className="shrink-0 text-xs font-semibold text-stone-700"
                   >
                     Ink Ridge Sensitivity
                   </label>
@@ -940,7 +940,7 @@ export default function PhotoSignatureResizer({
                 <div className="flex flex-1 items-center gap-3">
                   <label
                     htmlFor="ink-threshold-slider"
-                    className="shrink-0 text-xs font-semibold text-zinc-700"
+                    className="shrink-0 text-xs font-semibold text-stone-700"
                   >
                     Whitening Threshold
                   </label>
@@ -964,7 +964,7 @@ export default function PhotoSignatureResizer({
           </div>
         ) : (
           isCustomSpec && (
-            <div className="border-b border-[#F3E4E7] py-4">
+            <div className="border-b border-stone-200 py-4">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-2">
                   <SlidersHorizontal
@@ -973,10 +973,10 @@ export default function PhotoSignatureResizer({
                     aria-hidden="true"
                   />
                   <div>
-                    <span className="text-xs font-bold text-zinc-900">
+                    <span className="text-xs font-bold text-stone-900">
                       {t.cleanWhiteBg}
                     </span>
-                    <p className="text-[11px] text-zinc-600">
+                    <p className="text-[11px] text-stone-600">
                       {t.cleanWhiteBgSub}
                     </p>
                   </div>
@@ -989,18 +989,18 @@ export default function PhotoSignatureResizer({
                     onChange={(e) => setIsWhitened(e.target.checked)}
                     className="h-4 w-4 rounded border-rose-300 text-rose-600 focus:ring-rose-500"
                   />
-                  <span className="text-xs font-semibold text-zinc-800">
+                  <span className="text-xs font-semibold text-stone-800">
                     {isWhitened ? "Enabled" : "Off"}
                   </span>
                 </label>
               </div>
 
               {isWhitened && (
-                <div className="mt-3 border-t border-[#F3E4E7] pt-3">
+                <div className="mt-3 border-t border-stone-200 pt-3">
                   <div className="flex flex-1 items-center gap-3">
                     <label
                       htmlFor="ink-threshold-slider"
-                      className="shrink-0 text-xs font-semibold text-zinc-700"
+                      className="shrink-0 text-xs font-semibold text-stone-700"
                     >
                       Whitening Threshold
                     </label>
@@ -1027,7 +1027,7 @@ export default function PhotoSignatureResizer({
 
         {/* Name & Date of Photo (DOP) Controls — Photograph & Custom views */}
         {canShowNameDate && (
-          <div className="border-b border-[#F3E4E7] py-4">
+          <div className="border-b border-stone-200 py-4">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2">
                 <Type
@@ -1037,17 +1037,17 @@ export default function PhotoSignatureResizer({
                 />
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-bold text-zinc-900">
+                    <span className="text-xs font-bold text-stone-900">
                       {t.addNameDate}
                     </span>
                     {autoEnabledNote && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-0.5 text-[11px] font-medium text-zinc-700">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-stone-200 bg-[#FAF8F5] px-2 py-0.5 text-[11px] font-medium text-stone-700">
                         <Sparkles className="h-3 w-3 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
                         Recommended by this exam
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-zinc-600">
+                  <p className="text-[11px] text-stone-600">
                     Renders a crisp white slate strip at the bottom of your photograph with centered black Name &amp; DOP text.
                   </p>
                 </div>
@@ -1060,7 +1060,7 @@ export default function PhotoSignatureResizer({
                   onChange={(e) => setNameDateEnabled(e.target.checked)}
                   className="h-4 w-4 rounded border-rose-300 text-rose-600 focus:ring-rose-500"
                 />
-                <span className="text-xs font-semibold text-zinc-700">
+                <span className="text-xs font-semibold text-stone-700">
                   {nameDateEnabled ? "Enabled" : "Off"}
                 </span>
               </label>
@@ -1072,7 +1072,7 @@ export default function PhotoSignatureResizer({
                   <div className="flex items-center justify-between gap-2">
                     <label
                       htmlFor="candidate-name-input"
-                      className="block text-[11px] font-semibold text-zinc-600"
+                      className="block text-[11px] font-semibold text-stone-600"
                     >
                       Candidate Name
                     </label>
@@ -1093,13 +1093,13 @@ export default function PhotoSignatureResizer({
                     value={candidateName}
                     onChange={(e) => setCandidateName(e.target.value)}
                     placeholder="e.g. RAHUL KUMAR SHARMA"
-                    className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="photo-date-input"
-                    className="block text-[11px] font-semibold text-zinc-600"
+                    className="block text-[11px] font-semibold text-stone-600"
                   >
                     Date of Photo (DOP)
                   </label>
@@ -1109,7 +1109,7 @@ export default function PhotoSignatureResizer({
                     value={photoDate}
                     onChange={(e) => setPhotoDate(e.target.value)}
                     placeholder="DOP: DD-MM-YYYY"
-                    className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
                   />
                 </div>
               </div>
@@ -1119,7 +1119,7 @@ export default function PhotoSignatureResizer({
 
         {/* IAF Agniveervayu / Navy Digital Chalk Slate Photo Generator */}
         {isChalkSlatePreset && (
-          <div className="border-b border-[#F3E4E7] py-4">
+          <div className="border-b border-stone-200 py-4">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-2.5">
                 <Sparkles
@@ -1129,14 +1129,14 @@ export default function PhotoSignatureResizer({
                 />
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-bold text-zinc-900">
+                    <span className="text-xs font-bold text-stone-900">
                       Digital Black Chalk Slate Generator (Chest Overlay)
                     </span>
-                    <span className="rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-0.5 text-[10px] font-semibold text-zinc-700">
+                    <span className="rounded-full border border-stone-200 bg-[#FAF8F5] px-2 py-0.5 text-[10px] font-semibold text-stone-700">
                       White Chalk Lettering
                     </span>
                   </div>
-                  <p className="mt-0.5 text-[11px] text-zinc-600">
+                  <p className="mt-0.5 text-[11px] text-stone-600">
                     Automatically overlays a black chest slate across your lower torso with CAPITAL candidate name &amp; DOP in white chalk.
                   </p>
                 </div>
@@ -1149,7 +1149,7 @@ export default function PhotoSignatureResizer({
                   onChange={(e) => setChalkSlateEnabled(e.target.checked)}
                   className="h-4 w-4 rounded border-rose-300 text-rose-600 focus:ring-rose-500"
                 />
-                <span className="text-xs font-semibold text-zinc-800">
+                <span className="text-xs font-semibold text-stone-800">
                   {chalkSlateEnabled ? "Enabled" : "Off"}
                 </span>
               </label>
@@ -1160,7 +1160,7 @@ export default function PhotoSignatureResizer({
                 <div>
                   <label
                     htmlFor="slate-candidate-name"
-                    className="block text-[11px] font-semibold text-zinc-600"
+                    className="block text-[11px] font-semibold text-stone-600"
                   >
                     Candidate Name (Auto-UPPERCASE Chalk)
                   </label>
@@ -1172,13 +1172,13 @@ export default function PhotoSignatureResizer({
                       setCandidateName(e.target.value.toUpperCase())
                     }
                     placeholder="e.g. VIKRAM SINGH RATHORE"
-                    className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 text-sm font-semibold uppercase text-zinc-900 placeholder:text-zinc-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm font-semibold uppercase text-stone-900 placeholder:text-stone-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="slate-photo-date"
-                    className="block text-[11px] font-semibold text-zinc-600"
+                    className="block text-[11px] font-semibold text-stone-600"
                   >
                     Date of Photo (DOP)
                   </label>
@@ -1188,7 +1188,7 @@ export default function PhotoSignatureResizer({
                     value={photoDate}
                     onChange={(e) => setPhotoDate(e.target.value.toUpperCase())}
                     placeholder="DOP: DD-MM-YYYY"
-                    className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 text-sm font-semibold uppercase text-zinc-900 placeholder:text-zinc-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm font-semibold uppercase text-stone-900 placeholder:text-stone-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
                   />
                 </div>
               </div>
@@ -1199,15 +1199,15 @@ export default function PhotoSignatureResizer({
         {/* Single-Line Compact Spec Pill Bar (official presets only) */}
         {!isCustomSpec && (
           <div className="mt-5 flex justify-center">
-            <div className="inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-4 py-1.5 font-mono text-xs font-medium text-zinc-700 tabular-nums sm:text-sm">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-stone-200 bg-[#FAF8F5] px-4 py-1.5 font-mono text-xs font-medium text-stone-700 tabular-nums sm:text-sm">
               <span>
                 {activeSpec.widthPx} × {activeSpec.heightPx} px
               </span>
-              <span aria-hidden="true" className="text-zinc-400">
+              <span aria-hidden="true" className="text-stone-400">
                 •
               </span>
               <span>{activeSpec.dpi} DPI</span>
-              <span aria-hidden="true" className="text-zinc-400">
+              <span aria-hidden="true" className="text-stone-400">
                 •
               </span>
               <span>
@@ -1215,7 +1215,7 @@ export default function PhotoSignatureResizer({
                   ? `${activeSpec.minKB}–${activeSpec.maxKB} KB`
                   : `Under ${activeSpec.maxKB} KB`}
               </span>
-              <span aria-hidden="true" className="text-zinc-400">
+              <span aria-hidden="true" className="text-stone-400">
                 •
               </span>
               <span className="uppercase">{activeSpec.format || "JPG"}</span>
@@ -1259,7 +1259,7 @@ export default function PhotoSignatureResizer({
                   <button
                     type="button"
                     onClick={() => setCameraOpen(true)}
-                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#F3E4E7] bg-white px-5 py-3.5 text-sm font-semibold text-zinc-700 transition-colors hover:border-rose-300 hover:text-zinc-900"
+                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-stone-200 bg-white px-5 py-3.5 text-sm font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
                   >
                     <Camera className="h-4 w-4 shrink-0 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
                     <span>{t.takePhotoGuide}</span>
@@ -1272,12 +1272,12 @@ export default function PhotoSignatureResizer({
             {/* Left: Interactive Cropper */}
             <div className="space-y-3 lg:col-span-7">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="truncate text-xs font-semibold text-zinc-600">
-                  Source: <span className="text-zinc-900">{sourceName}</span>
+                <span className="truncate text-xs font-semibold text-stone-600">
+                  Source: <span className="text-stone-900">{sourceName}</span>
                 </span>
 
                 {activeSpec.specialFeature === "upsc-face-guide" && (
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#F3E4E7] bg-[#FAF8F8] px-2.5 py-1 text-xs font-semibold text-zinc-700 select-none">
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-stone-200 bg-[#FAF8F5] px-2.5 py-1 text-xs font-semibold text-stone-700 select-none">
                     <input
                       type="checkbox"
                       checked={showFaceGuide}
@@ -1293,7 +1293,7 @@ export default function PhotoSignatureResizer({
               {/* Cropper Viewport */}
               <div
                 ref={cropContainerRef}
-                className="relative h-80 w-full overflow-hidden rounded-lg border border-[#F3E4E7] bg-zinc-900 sm:h-96"
+                className="relative h-80 w-full overflow-hidden rounded-lg border border-stone-200 bg-stone-900 sm:h-96"
               >
                 <Cropper
                   image={sourceUrl}
@@ -1347,7 +1347,7 @@ export default function PhotoSignatureResizer({
                             strokeDasharray="2 2"
                           />
                         </svg>
-                        <span className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded bg-slate-950/75 px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap text-sky-300">
+                        <span className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded bg-stone-950/75 px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap text-sky-300">
                           Align face inside oval (~75% coverage)
                         </span>
                       </div>
@@ -1356,13 +1356,13 @@ export default function PhotoSignatureResizer({
               </div>
 
               {/* Zoom & Rotate Controls */}
-              <div className="flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
+              <div className="flex flex-wrap items-center gap-3 rounded-lg border border-stone-200 bg-stone-50 p-3">
                 <div className="flex min-w-[180px] flex-1 items-center gap-2">
                   <button
                     type="button"
                     aria-label="Zoom out"
                     onClick={() => setZoom((z) => Math.max(1, Number((z - 0.1).toFixed(2))))}
-                    className="rounded border border-slate-300 bg-white p-1 text-slate-600 hover:bg-slate-100"
+                    className="rounded border border-stone-300 bg-white p-1 text-stone-600 hover:bg-stone-100"
                   >
                     <ZoomOut className="h-3.5 w-3.5" />
                   </button>
@@ -1380,11 +1380,11 @@ export default function PhotoSignatureResizer({
                     type="button"
                     aria-label="Zoom in"
                     onClick={() => setZoom((z) => Math.min(3, Number((z + 0.1).toFixed(2))))}
-                    className="rounded border border-slate-300 bg-white p-1 text-slate-600 hover:bg-slate-100"
+                    className="rounded border border-stone-300 bg-white p-1 text-stone-600 hover:bg-stone-100"
                   >
                     <ZoomIn className="h-3.5 w-3.5" />
                   </button>
-                  <span className="w-10 text-right font-mono tabular-nums text-xs text-slate-600">
+                  <span className="w-10 text-right font-mono tabular-nums text-xs text-stone-600">
                     {zoom.toFixed(1)}×
                   </span>
                 </div>
@@ -1392,7 +1392,7 @@ export default function PhotoSignatureResizer({
                 <button
                   type="button"
                   onClick={() => setRotation((r) => (r + 90) % 360)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-100"
                 >
                   <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Rotate 90°</span>
@@ -1401,15 +1401,15 @@ export default function PhotoSignatureResizer({
             </div>
 
             {/* Right: Processed Preview & Download */}
-            <div className="flex flex-col justify-between border-t border-[#F3E4E7] pt-5 lg:col-span-5 lg:border-t-0 lg:border-l lg:border-[#F3E4E7] lg:pt-0 lg:pl-6">
+            <div className="flex flex-col justify-between border-t border-stone-200 pt-5 lg:col-span-5 lg:border-t-0 lg:border-l lg:border-stone-200 lg:pt-0 lg:pl-6">
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold tracking-wider text-zinc-600 uppercase">
+                  <span className="text-xs font-bold tracking-wider text-stone-600 uppercase">
                     {isAutoWhitenPreset && showOriginal
                       ? "Original Uploaded Preview"
                       : "Processed Output Preview"}
                   </span>
-                  <span className="font-mono tabular-nums text-xs font-semibold text-zinc-700">
+                  <span className="font-mono tabular-nums text-xs font-semibold text-stone-700">
                     {activeSpec.widthPx}×{activeSpec.heightPx} px
                   </span>
                 </div>
@@ -1426,15 +1426,15 @@ export default function PhotoSignatureResizer({
                     />
                   </div>
                 ) : (
-                  <div className="mt-3 flex min-h-56 flex-col items-center justify-center rounded-lg border border-[#F3E4E7] bg-[#FAF8F8] p-4">
+                  <div className="mt-3 flex min-h-56 flex-col items-center justify-center rounded-lg border border-stone-200 bg-white p-4">
                     {outputResult ? (
                       <img
                         src={outputResult.url}
                         alt={`Processed ${activeSpec.exam} ${activeSpec.docType}`}
-                        className="max-h-60 max-w-full rounded border border-[#F3E4E7] object-contain"
+                        className="max-h-60 max-w-full rounded border border-stone-200 object-contain"
                       />
                     ) : (
-                      <span className="text-xs text-zinc-600">
+                      <span className="text-xs text-stone-600">
                         Rendering preview...
                       </span>
                     )}
@@ -1444,7 +1444,7 @@ export default function PhotoSignatureResizer({
                 {/* Validation Badge */}
                 <div className="mt-3">
                   {isProcessing ? (
-                    <div className="inline-flex items-center gap-1.5 rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-3.5 py-1.5 text-xs font-semibold text-zinc-700">
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-semibold text-stone-700">
                       <span>Optimizing KB size locally...</span>
                     </div>
                   ) : outputResult ? (
@@ -1477,9 +1477,9 @@ export default function PhotoSignatureResizer({
               </div>
 
               {/* Auto-Filename Info + Download Button */}
-              <div className="mt-4 space-y-2.5 border-t border-[#F3E4E7] pt-4">
-                <div className="relative flex items-center justify-between border-b border-[#F3E4E7] pb-2.5 text-xs">
-                  <span className="flex items-center gap-1.5 font-medium text-zinc-600">
+              <div className="mt-4 space-y-2.5 border-t border-stone-200 pt-4">
+                <div className="relative flex items-center justify-between border-b border-stone-200 pb-2.5 text-xs">
+                  <span className="flex items-center gap-1.5 font-medium text-stone-600">
                     <span>Download as</span>
                     <button
                       type="button"
@@ -1488,12 +1488,12 @@ export default function PhotoSignatureResizer({
                       onMouseLeave={() => setShowFilenameTip(false)}
                       aria-label="Why is this filename auto-set?"
                       title={filenameTooltip}
-                      className="rounded-full text-zinc-600 hover:text-rose-600 focus:text-rose-600 focus:outline-none"
+                      className="rounded-full text-stone-600 hover:text-rose-600 focus:text-rose-600 focus:outline-none"
                     >
                       <HelpCircle className="h-3.5 w-3.5" />
                     </button>
                   </span>
-                  <code className="rounded border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-0.5 font-mono font-bold text-zinc-900">
+                  <code className="rounded border border-stone-200 bg-[#FAF8F5] px-2 py-0.5 font-mono font-bold text-stone-900">
                     {outputResult
                       ? formatExportFilename(
                           activeSpec,
@@ -1508,7 +1508,7 @@ export default function PhotoSignatureResizer({
                   {showFilenameTip && (
                     <div
                       role="tooltip"
-                      className="absolute right-0 bottom-full left-0 z-20 mb-2 rounded-lg border border-zinc-700 bg-zinc-900 p-3 text-[11px] leading-relaxed text-white"
+                      className="absolute right-0 bottom-full left-0 z-20 mb-2 rounded-lg border border-stone-700 bg-stone-900 p-3 text-[11px] leading-relaxed text-white"
                     >
                       <div className="flex items-start gap-1.5">
                         <Info
@@ -1533,7 +1533,7 @@ export default function PhotoSignatureResizer({
                     <a
                       href={outputResult.url}
                       download={exportFilename}
-                      className="flex w-full items-center justify-center gap-2 rounded-lg bg-rose-600 px-5 py-3.5 font-mono tabular-nums text-xs font-bold text-white transition-colors hover:bg-rose-700 sm:text-sm"
+                      className="flex w-full items-center justify-center gap-2 rounded-lg bg-rose-600 px-5 py-3.5 font-mono tabular-nums text-xs font-bold text-white shadow-sm transition-colors hover:bg-rose-700 sm:text-sm"
                     >
                       <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                       <span className="truncate">
@@ -1547,7 +1547,7 @@ export default function PhotoSignatureResizer({
                   <button
                     type="button"
                     disabled
-                    className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-zinc-200 px-5 py-3.5 font-mono tabular-nums text-xs font-bold text-zinc-500 sm:text-sm"
+                    className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-stone-200 px-5 py-3.5 font-mono tabular-nums text-xs font-bold text-stone-500 sm:text-sm"
                   >
                     <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                     <span className="truncate">

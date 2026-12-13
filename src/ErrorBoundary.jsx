@@ -56,20 +56,20 @@ export default class ErrorBoundary extends Component {
     if (this.state.hasError) {
       const errorMessage = this.state.error?.message;
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#FAF8F8] px-4 text-zinc-900">
-          <div className="w-full max-w-md rounded-xl border border-[#F3E4E7] bg-white p-6 text-center">
-            <h1 className="font-display text-lg font-bold text-zinc-900">
+        <div className="flex min-h-screen items-center justify-center bg-[#FAF8F5] px-4 text-stone-900">
+          <div className="w-full max-w-md rounded-xl border border-stone-200 bg-white p-6 text-center">
+            <h1 className="font-display text-lg font-bold text-stone-900">
               {this.state.isOfflineChunkError
                 ? "New Update Available or Offline"
                 : "Something went wrong"}
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+            <p className="mt-2 text-sm leading-relaxed text-stone-600">
               {this.state.isOfflineChunkError
                 ? "A newer version of SarkariFormat was deployed or your connection dropped before this tool finished loading."
                 : "An unexpected error occurred while rendering this page."}
             </p>
             {errorMessage && (
-              <pre className="mt-3 max-h-32 overflow-auto rounded-lg border border-[#F3E4E7] bg-[#FAF8F8] px-3 py-2 text-left font-mono text-xs break-words whitespace-pre-wrap text-rose-700">
+              <pre className="mt-3 max-h-32 overflow-auto rounded-lg border border-stone-200 bg-[#FAF8F5] px-3 py-2 text-left font-mono text-xs break-words whitespace-pre-wrap text-rose-700">
                 {errorMessage}
               </pre>
             )}

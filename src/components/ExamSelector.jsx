@@ -8,7 +8,7 @@ import {
   CheckCircle2,
   ClipboardCheck,
 } from "lucide-react";
-import DocumentProportionThumb from "./DocumentProportionThumb";
+import ExamMonogramBadge from "./ExamMonogramBadge";
 import {
   EXAM_PRESETS,
   CUSTOM_PRESET_ID,
@@ -315,7 +315,7 @@ export default function ExamSelector({
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
-                    <DocumentProportionThumb kind="signature" widthPx={300} heightPx={180} />
+                    <ExamMonogramBadge examCode="BPSC" docLabel="Signature" />
                     <ArrowRight
                       className="h-4 w-4 text-zinc-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-rose-600"
                       aria-hidden="true"
@@ -351,7 +351,10 @@ export default function ExamSelector({
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3">
-                        <DocumentProportionThumb kind="document" widthPx={210} heightPx={297} />
+                        <ExamMonogramBadge
+                          examCode={card.slug.includes("aadhaar") ? "UIDAI" : "BPSC"}
+                          docLabel="PDF"
+                        />
                         <ArrowRight
                           className="h-4 w-4 text-zinc-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-rose-600"
                           aria-hidden="true"
@@ -400,7 +403,7 @@ export default function ExamSelector({
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <DocumentProportionThumb preset={preset} />
+                      <ExamMonogramBadge preset={preset} />
                       {selected ? (
                         <CheckCircle2
                           className="h-5 w-5 shrink-0 text-rose-600"
@@ -481,7 +484,7 @@ export default function ExamSelector({
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <DocumentProportionThumb kind="photo" widthPx={350} heightPx={450} />
+                    <ExamMonogramBadge examCode="CUSTOM" docLabel="Photo" />
                     <ArrowRight
                       className="h-4 w-4 text-zinc-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-rose-600"
                       aria-hidden="true"

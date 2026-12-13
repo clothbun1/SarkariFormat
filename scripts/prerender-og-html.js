@@ -73,7 +73,9 @@ function buildRouteHeadBlock(seo) {
   const lines = [
     `<title>${escapeHtmlText(seo.metaTitle)}</title>`,
     `    <meta name="description" content="${escapeAttr(seo.metaDescription)}" />`,
-    `    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />`,
+    `    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />`,
+    `    <link rel="alternate icon" type="image/png" href="/icon-192.png?v=2" />`,
+    `    <link rel="shortcut icon" href="/favicon.ico?v=2" />`,
     `    <link rel="canonical" href="${escapeAttr(pageUrl)}" />`,
     `    <meta property="og:type" content="website" />`,
     `    <meta property="og:site_name" content="SarkariFormat" />`,

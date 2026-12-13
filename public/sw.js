@@ -14,6 +14,7 @@ const STATIC_ASSET_EXTENSIONS = [
   '.css',
   '.png',
   '.svg',
+  '.ico',
   '.woff2',
 ];
 

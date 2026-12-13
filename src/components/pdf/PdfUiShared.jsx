@@ -41,7 +41,7 @@ export function ExamPresetStrip({
             >
               <span className="text-xs font-bold">{preset.label}</span>
               <span
-                className={`text-[11px] ${
+                className={`font-mono tabular-nums text-[11px] ${
                   active ? "text-rose-600" : "text-zinc-500"
                 }`}
               >
@@ -69,7 +69,7 @@ export function ExamPresetStrip({
                 max="5000"
                 value={customMinKB}
                 onChange={(e) => onCustomMinKBChange(Number(e.target.value) || 10)}
-                className="mt-1 w-28 rounded-md border border-[#F3E4E7] bg-white px-2.5 py-1.5 text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+                className="mt-1 w-28 rounded-md border border-[#F3E4E7] bg-white px-2.5 py-1.5 font-mono tabular-nums text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
               />
             </div>
           )}
@@ -87,7 +87,7 @@ export function ExamPresetStrip({
               max="10000"
               value={customKB}
               onChange={(e) => onCustomKBChange(Number(e.target.value) || 50)}
-              className="mt-1 w-32 rounded-md border border-[#F3E4E7] bg-white px-2.5 py-1.5 text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+              className="mt-1 w-32 rounded-md border border-[#F3E4E7] bg-white px-2.5 py-1.5 font-mono tabular-nums text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
             />
           </div>
         </div>
@@ -114,7 +114,7 @@ export function PdfProgressBar({ progress }) {
           <Loader2 className="h-4 w-4 animate-spin text-rose-600" aria-hidden="true" />
           <span>{progress.message || "Processing PDF locally..."}</span>
         </span>
-        <span className="font-mono">{pct}%</span>
+        <span className="font-mono tabular-nums">{pct}%</span>
       </div>
       <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-rose-100">
         <div
@@ -132,7 +132,7 @@ export function PdfProgressBar({ progress }) {
 export function PdfResultBadge({ hitTarget, sizeKB, limitText }) {
   if (hitTarget) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
+      <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono tabular-nums text-xs font-bold text-emerald-800">
         <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" strokeWidth={1.5} aria-hidden="true" />
         <span>
           Valid: {sizeKB} KB ({limitText})
@@ -141,7 +141,7 @@ export function PdfResultBadge({ hitTarget, sizeKB, limitText }) {
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900">
+    <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1 font-mono tabular-nums text-xs font-bold text-amber-900">
       <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
       <span>
         Best achieved: {sizeKB} KB ({limitText})

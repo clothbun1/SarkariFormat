@@ -369,10 +369,10 @@ export default function ExamSelector({
                   </p>
                 </div>
                 <div className="mt-3.5 flex flex-wrap gap-1.5">
-                  <span className="rounded border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-0.5 text-[11px] font-medium text-zinc-700">
+                  <span className="rounded border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-0.5 font-mono tabular-nums text-[11px] font-medium text-zinc-700">
                     Dual Lang
                   </span>
-                  <span className="rounded border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-0.5 text-[11px] font-medium text-zinc-700">
+                  <span className="rounded border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-0.5 font-mono tabular-nums text-[11px] font-medium text-zinc-700">
                     5–20 KB
                   </span>
                   <span className="rounded border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-0.5 text-[11px] font-medium text-zinc-700">
@@ -413,7 +413,7 @@ export default function ExamSelector({
                       {card.badges.map((b) => (
                         <span
                           key={b}
-                          className={`rounded border px-2 py-0.5 text-[11px] font-medium ${card.badgeClass}`}
+                          className={`rounded border px-2 py-0.5 font-mono tabular-nums text-[11px] font-medium ${card.badgeClass}`}
                         >
                           {b}
                         </span>
@@ -477,11 +477,11 @@ export default function ExamSelector({
 
                   <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
                     <span
-                      className={`rounded border px-2 py-0.5 text-[11px] font-medium ${theme.badgeClass}`}
+                      className={`rounded border px-2 py-0.5 font-mono tabular-nums text-[11px] font-medium ${theme.badgeClass}`}
                     >
                       {preset.minKB}–{preset.maxKB} KB
                     </span>
-                    <span className="rounded border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-0.5 font-mono text-[11px] font-medium text-zinc-700">
+                    <span className="rounded border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-0.5 font-mono tabular-nums text-[11px] font-medium text-zinc-700">
                       {preset.widthPx}×{preset.heightPx}
                     </span>
                     {preset.verifiedYear && (

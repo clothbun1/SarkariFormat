@@ -349,14 +349,14 @@ function BpscSignatureCard({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span
                 role="status"
-                className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800"
+                className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono tabular-nums text-[11px] font-bold text-emerald-800"
               >
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>
                   Valid: {output.sizeKB} KB (5–20 KB)
                 </span>
               </span>
-              <span className="font-mono text-[11px] text-zinc-600">
+              <span className="font-mono tabular-nums text-[11px] text-zinc-600">
                 300×180 px
               </span>
             </div>
@@ -412,7 +412,7 @@ function BpscSignatureCard({
                 onChange={(e) => handleThresholdChange(Number(e.target.value))}
                 className="h-1.5 flex-1 cursor-pointer accent-rose-600"
               />
-              <span className="w-8 text-right font-mono text-[11px] font-bold text-rose-700">
+              <span className="w-8 text-right font-mono tabular-nums text-[11px] font-bold text-rose-700">
                 {Math.round(cleanThreshold * 100)}%
               </span>
             </div>
@@ -545,7 +545,7 @@ function BpscPdfCompressCard({ onProcessedOutput = null }) {
               10th Marksheet, Domicile &amp; Caste PDFs under 100 KB
             </p>
           </div>
-          <span className="shrink-0 rounded border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-1 font-mono text-[11px] font-semibold text-zinc-700">
+          <span className="shrink-0 rounded border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-1 font-mono tabular-nums text-[11px] font-semibold text-zinc-700">
             ≤100 KB
           </span>
         </div>

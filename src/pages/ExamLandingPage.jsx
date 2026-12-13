@@ -220,7 +220,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
             <dt className="text-[11px] font-semibold text-zinc-600">
               Pixel Dimensions
             </dt>
-            <dd className="mt-0.5 font-mono text-sm font-bold text-zinc-900">
+            <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-zinc-900">
               {pageContent.dimensionsLabel}
             </dd>
           </div>
@@ -228,7 +228,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
             <dt className="text-[11px] font-semibold text-zinc-600">
               Physical Size (cm)
             </dt>
-            <dd className="mt-0.5 font-mono text-sm font-bold text-zinc-900">
+            <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-zinc-900">
               {pageContent.cmLabel}
             </dd>
           </div>
@@ -236,7 +236,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
             <dt className="text-[11px] font-semibold text-zinc-600">
               Resolution / Format
             </dt>
-            <dd className="mt-0.5 font-mono text-sm font-bold text-zinc-900">
+            <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-zinc-900">
               {pageContent.dpi} DPI • {pageContent.format}
             </dd>
           </div>
@@ -244,7 +244,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
             <dt className="text-[11px] font-semibold text-zinc-600">
               File Size (Min / Max)
             </dt>
-            <dd className="mt-0.5 font-mono text-sm font-bold text-rose-700">
+            <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-rose-700">
               {pageContent.minKB}–{pageContent.maxKB} KB (Target ~{pageContent.targetKB} KB)
             </dd>
           </div>

@@ -236,7 +236,7 @@ export default function UnlockPdfTool() {
                   : "Unlocked • Password Removed"
               }
             />
-            <p className="text-xs text-slate-600">
+            <p className="font-mono tabular-nums text-xs text-slate-600">
               Pages: <strong>{result.pageCount}</strong> • Output Size:{" "}
               <strong className="text-rose-700">{result.outputKB} KB</strong>
             </p>

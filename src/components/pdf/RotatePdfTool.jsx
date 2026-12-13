@@ -243,7 +243,7 @@ export default function RotatePdfTool() {
               sizeKB={result.sizeKB}
               limitText="Lossless Rotation Applied"
             />
-            <p className="text-xs text-slate-600">
+            <p className="font-mono tabular-nums text-xs text-slate-600">
               {result.pageCount} page{result.pageCount > 1 ? "s" : ""} •{" "}
               <strong className="text-rose-700">{result.sizeKB} KB</strong>
             </p>

@@ -308,7 +308,7 @@ export default function SplitPdfTool() {
               className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-rose-700"
             >
               <Archive className="h-4 w-4" aria-hidden="true" />
-              <span>Download All as ZIP ({result.zipSizeKB} KB)</span>
+              <span className="font-mono tabular-nums">Download All as ZIP ({result.zipSizeKB} KB)</span>
             </a>
           </div>
 

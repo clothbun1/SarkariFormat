@@ -570,7 +570,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
                     <SlidersHorizontal className="h-4 w-4 shrink-0 text-slate-400" strokeWidth={1.5} aria-hidden="true" />
                     <span>Signature Size</span>
                   </span>
-                  <span className="font-mono">{signatureScale}%</span>
+                  <span className="font-mono tabular-nums">{signatureScale}%</span>
                 </div>
                 <input
                   type="range"
@@ -587,7 +587,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
               <div>
                 <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
                   <span>Hindi Text Size</span>
-                  <span className="font-mono">{hindiTextSize}px</span>
+                  <span className="font-mono tabular-nums">{hindiTextSize}px</span>
                 </div>
                 <input
                   type="range"
@@ -611,7 +611,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
               <span className="text-xs font-bold tracking-wider text-zinc-600 uppercase">
                 Live Composite Preview
               </span>
-              <span className="font-mono text-xs font-semibold text-zinc-700">
+              <span className="font-mono tabular-nums text-xs font-semibold text-zinc-700">
                 350×150 px (7:3)
               </span>
             </div>
@@ -639,7 +639,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
               ) : output ? (
                 <div
                   role="status"
-                  className="inline-flex flex-wrap items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800"
+                  className="inline-flex flex-wrap items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 font-mono tabular-nums text-xs font-bold text-emerald-800"
                 >
                   <CheckCircle2
                     className="h-4 w-4 shrink-0 text-emerald-700"
@@ -653,7 +653,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
               ) : null}
 
               {output && (
-                <p className="mt-1.5 text-[11px] text-zinc-600">
+                <p className="mt-1.5 font-mono tabular-nums text-[11px] text-zinc-600">
                   200 DPI JFIF • JPEG Quality{" "}
                   {Math.round(output.quality * 100)}%
                   {output.wasPadded

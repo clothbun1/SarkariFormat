@@ -187,7 +187,7 @@ export default function PdfToPngTool() {
                 </div>
 
                 <div className="mt-3 space-y-2">
-                  <div className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
+                  <div className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono tabular-nums text-[11px] font-bold text-emerald-800">
                     <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                     <span>
                       {p.sizeKB} KB • Lossless PNG ({activePreset.dpi} DPI)
@@ -196,7 +196,7 @@ export default function PdfToPngTool() {
                   <a
                     href={p.url}
                     download={p.filename}
-                    className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-rose-600 px-3 py-2 text-xs font-semibold text-white hover:bg-rose-700"
+                    className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-rose-600 px-3 py-2 text-xs font-semibold text-white hover:bg-rose-700"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Download Page {p.pageNumber}</span>

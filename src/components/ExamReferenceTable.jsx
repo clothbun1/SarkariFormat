@@ -138,13 +138,13 @@ export default function ExamReferenceTable({ selectedPresetId }) {
                   <td className="px-4 py-2.5 font-medium text-rose-700">
                     {preset.docType}
                   </td>
-                  <td className="px-4 py-2.5 font-mono whitespace-nowrap text-slate-700">
+                  <td className="px-4 py-2.5 font-mono tabular-nums whitespace-nowrap text-slate-700">
                     {preset.widthPx}×{preset.heightPx} px
                   </td>
-                  <td className="px-4 py-2.5 font-mono whitespace-nowrap text-slate-600">
+                  <td className="px-4 py-2.5 font-mono tabular-nums whitespace-nowrap text-slate-600">
                     {preset.dpi}
                   </td>
-                  <td className="px-4 py-2.5 font-mono whitespace-nowrap text-slate-700">
+                  <td className="px-4 py-2.5 font-mono tabular-nums whitespace-nowrap text-slate-700">
                     {preset.minKB}–{preset.maxKB} KB{" "}
                     <span className="text-slate-600">(~{preset.targetKB})</span>
                   </td>

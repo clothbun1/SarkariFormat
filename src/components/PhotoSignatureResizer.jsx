@@ -568,7 +568,7 @@ export default function PhotoSignatureResizer({
               <span className="text-xs font-bold tracking-wide text-zinc-700 uppercase">
                 Custom Dimensions, KB Bounds &amp; Output Filename
               </span>
-              <span className="inline-flex items-center rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-3 py-1 font-mono text-[11px] font-semibold text-zinc-700">
+              <span className="inline-flex items-center rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-3 py-1 font-mono tabular-nums text-[11px] font-semibold text-zinc-700">
                 {activeSpec.widthPx} × {activeSpec.heightPx} px • {activeSpec.dpi} DPI • {activeSpec.minKB}–{activeSpec.maxKB} KB • JPG
               </span>
             </div>
@@ -588,7 +588,7 @@ export default function PhotoSignatureResizer({
                   step="any"
                   value={customConfig.width}
                   onChange={(e) => handleCustomField("width", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 font-mono tabular-nums text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
                 />
               </div>
               <div>
@@ -605,7 +605,7 @@ export default function PhotoSignatureResizer({
                   step="any"
                   value={customConfig.height}
                   onChange={(e) => handleCustomField("height", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 font-mono tabular-nums text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
                 />
               </div>
               <div>
@@ -640,7 +640,7 @@ export default function PhotoSignatureResizer({
                   max="600"
                   value={customConfig.dpi}
                   onChange={(e) => handleCustomField("dpi", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 font-mono tabular-nums text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
                 />
               </div>
               <div>
@@ -656,7 +656,7 @@ export default function PhotoSignatureResizer({
                   min="1"
                   value={customConfig.minKB}
                   onChange={(e) => handleCustomField("minKB", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 font-mono tabular-nums text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
                 />
               </div>
               <div>
@@ -672,7 +672,7 @@ export default function PhotoSignatureResizer({
                   min="2"
                   value={customConfig.maxKB}
                   onChange={(e) => handleCustomField("maxKB", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 font-mono tabular-nums text-sm text-zinc-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
                 />
               </div>
               <div className="col-span-2 sm:col-span-2 lg:col-span-1">
@@ -1096,7 +1096,7 @@ export default function PhotoSignatureResizer({
         {/* Single-Line Compact Spec Pill Bar (official presets only) */}
         {!isCustomSpec && (
           <div className="mt-5 flex justify-center">
-            <div className="inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-4 py-1.5 text-xs font-medium text-zinc-700 tabular-nums sm:text-sm">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-4 py-1.5 font-mono text-xs font-medium text-zinc-700 tabular-nums sm:text-sm">
               <span>
                 {activeSpec.widthPx} × {activeSpec.heightPx} px
               </span>
@@ -1265,7 +1265,7 @@ export default function PhotoSignatureResizer({
                   >
                     <ZoomIn className="h-3.5 w-3.5" />
                   </button>
-                  <span className="w-10 text-right font-mono text-xs text-slate-600">
+                  <span className="w-10 text-right font-mono tabular-nums text-xs text-slate-600">
                     {zoom.toFixed(1)}×
                   </span>
                 </div>
@@ -1290,7 +1290,7 @@ export default function PhotoSignatureResizer({
                       ? "Original Uploaded Preview"
                       : "Processed Output Preview"}
                   </span>
-                  <span className="font-mono text-xs font-semibold text-zinc-700">
+                  <span className="font-mono tabular-nums text-xs font-semibold text-zinc-700">
                     {activeSpec.widthPx}×{activeSpec.heightPx} px
                   </span>
                 </div>

@@ -371,7 +371,7 @@ export default function AllExamsChecklistTab({
                 ? `${stats.completed} of ${stats.total} items ready for ${activeChecklist.exam}`
                 : `${totalFilteredToolCount} Document Tools across ${visibleChecklists.length} ${visibleChecklists.length === 1 ? "Exam" : "Exams"} • ${stats.completed} of ${stats.total} checklist items ready`}
             </span>
-            <span className="font-mono text-rose-700">{stats.percent}%</span>
+            <span className="font-mono tabular-nums text-rose-700">{stats.percent}%</span>
           </div>
           <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#F3E4E7]">
             <div
@@ -473,16 +473,16 @@ export default function AllExamsChecklistTab({
                                 <span>{item.format}</span>
                               </span>
 
-                              <span className="rounded border border-[#F3E4E7] bg-[#FAF8F8] px-1.5 py-0.5 font-mono font-medium text-zinc-700">
+                              <span className="rounded border border-[#F3E4E7] bg-[#FAF8F8] px-1.5 py-0.5 font-mono tabular-nums font-medium text-zinc-700">
                                 {item.dimensions}
                               </span>
 
-                              <span className="rounded border border-[#F3E4E7] bg-[#FAF8F8] px-1.5 py-0.5 font-mono font-bold text-zinc-900">
+                              <span className="rounded border border-[#F3E4E7] bg-[#FAF8F8] px-1.5 py-0.5 font-mono tabular-nums font-bold text-zinc-900">
                                 {item.kbRange}
                               </span>
 
                               {item.strictMinFloor && (
-                                <span className="rounded bg-amber-50 px-1.5 py-0.5 font-semibold text-amber-900 ring-1 ring-amber-200">
+                                <span className="rounded bg-amber-50 px-1.5 py-0.5 font-mono tabular-nums font-semibold text-amber-900 ring-1 ring-amber-200">
                                   Min {item.strictMinFloor} KB floor
                                 </span>
                               )}

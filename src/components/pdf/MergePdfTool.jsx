@@ -199,7 +199,7 @@ export default function MergePdfTool() {
                   <p className="truncate text-xs font-bold text-slate-900">
                     {idx + 1}. {item.name}
                   </p>
-                  <p className="text-[11px] text-slate-500">{item.sizeKB} KB</p>
+                  <p className="font-mono tabular-nums text-[11px] text-slate-500">{item.sizeKB} KB</p>
                 </div>
 
                 <div className="flex shrink-0 items-center gap-1">
@@ -268,7 +268,7 @@ export default function MergePdfTool() {
                 effectiveMaxKB ? `Max ${effectiveMaxKB} KB` : "Original Quality"
               }
             />
-            <p className="text-xs text-slate-600">
+            <p className="font-mono tabular-nums text-xs text-slate-600">
               Combined {result.pageCount} pages • Total inputs {result.originalKB} KB →{" "}
               <strong className="text-rose-700">{result.compressedKB} KB</strong>
             </p>

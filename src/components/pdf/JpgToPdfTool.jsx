@@ -293,7 +293,7 @@ export default function JpgToPdfTool() {
               sizeKB={result.compressedKB}
               limitText={limitText}
             />
-            <p className="text-xs text-slate-600">
+            <p className="font-mono tabular-nums text-xs text-slate-600">
               A4 PDF • {result.pageCount} pages • {result.compressedKB} KB
             </p>
           </div>

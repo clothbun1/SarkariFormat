@@ -349,7 +349,7 @@ export default function OrganizePdfTool() {
                   : `${result.modeLabel} • ${result.pageCount} pages`
               }
             />
-            <p className="text-xs text-slate-600">
+            <p className="font-mono tabular-nums text-xs text-slate-600">
               Exported {result.pageCount} page{result.pageCount > 1 ? "s" : ""} •{" "}
               <strong className="text-rose-700">{result.sizeKB} KB</strong>
             </p>

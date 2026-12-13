@@ -89,7 +89,7 @@ export function SmallpdfDropzone({
       </div>
 
       <p className="mt-3 text-sm font-medium text-slate-700">{dropHint}</p>
-      <p className="mt-1 text-xs text-slate-600">{supportText}</p>
+      <p className="mt-1 font-mono tabular-nums text-xs text-slate-600">{supportText}</p>
     </div>
   );
 }
@@ -161,10 +161,10 @@ export function FormAcceptanceCard({
           </div>
           <div className="min-w-0 flex-1 space-y-0.5">
             {targetLabel && (
-              <p className="text-xs font-medium text-slate-600">{targetLabel}</p>
+              <p className="font-mono tabular-nums text-xs font-medium text-slate-600">{targetLabel}</p>
             )}
-            <p className={`text-sm font-bold ${titleTheme}`}>{resultLabel}</p>
-            {metaLine && <p className="text-[11px] text-slate-600">{metaLine}</p>}
+            <p className={`font-mono tabular-nums text-sm font-bold ${titleTheme}`}>{resultLabel}</p>
+            {metaLine && <p className="font-mono tabular-nums text-[11px] text-slate-600">{metaLine}</p>}
           </div>
         </div>
 
@@ -182,7 +182,7 @@ export function FormAcceptanceCard({
 
       {rangeBounds && (
         <div className="mt-3 border-t border-slate-200/70 pt-2.5">
-          <div className="mb-1 flex items-center justify-between text-[10px] font-bold text-slate-600">
+          <div className="mb-1 flex items-center justify-between font-mono tabular-nums text-[10px] font-bold text-slate-600">
             <span>Min: {rangeBounds.minKB} KB</span>
             <span className={titleTheme}>
               {status === "safe"

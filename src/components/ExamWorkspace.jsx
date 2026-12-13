@@ -159,14 +159,14 @@ export default function ExamWorkspace({
                 <span>Verified {verifiedYear}</span>
               </span>
               {mode === "preset" && currentPreset && (
-                <span className="inline-flex items-center rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-3 py-0.5 font-mono text-[11px] font-semibold text-zinc-700">
+                <span className="inline-flex items-center rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-3 py-0.5 font-mono tabular-nums text-[11px] font-semibold text-zinc-700">
                   {currentPreset.widthPx} × {currentPreset.heightPx} px •{" "}
                   {currentPreset.dpi} DPI • {currentPreset.minKB}–
                   {currentPreset.maxKB} KB • JPG
                 </span>
               )}
               {mode === "pdf" && (
-                <span className="inline-flex items-center rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-3 py-0.5 font-mono text-[11px] font-semibold text-zinc-700">
+                <span className="inline-flex items-center rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-3 py-0.5 font-mono tabular-nums text-[11px] font-semibold text-zinc-700">
                   {pdfConfig.badge} • PDF
                 </span>
               )}
@@ -291,7 +291,7 @@ export default function ExamWorkspace({
                 />
                 <span>{preset.docType}</span>
                 <span
-                  className={`rounded px-1.5 py-0.5 font-mono text-[10px] ${
+                  className={`rounded px-1.5 py-0.5 font-mono tabular-nums text-[10px] ${
                     active
                       ? "bg-white text-rose-700"
                       : "bg-[#FAF8F8] text-zinc-600"
@@ -384,7 +384,7 @@ export default function ExamWorkspace({
               </h2>
               <p className="text-xs text-zinc-600">{pdfConfig.description}</p>
             </div>
-            <span className="rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-3 py-1 font-mono text-[11px] font-semibold text-zinc-700">
+            <span className="rounded-full border border-[#F3E4E7] bg-[#FAF8F8] px-3 py-1 font-mono tabular-nums text-[11px] font-semibold text-zinc-700">
               {pdfConfig.badge}
             </span>
           </div>

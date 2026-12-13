@@ -24,8 +24,9 @@ export function SmallpdfDropzone({
   onClick,
   disabled = false,
   ctaText = "Choose File",
-  dropHint = "or drop your photo / PDF here",
+  dropHint = "Drop your photo or signature here — or paste (Ctrl+V) directly",
   supportText = "Supports JPG, PNG, PDF up to 25 MB",
+  privacyNote = "Your photos stay on your device—everything runs right inside your browser.",
   selectedTitle = null,
   accent = "rose",
   compact = false,
@@ -45,51 +46,56 @@ export function SmallpdfDropzone({
   };
 
   return (
-    <div
-      onDragOver={(e) => {
-        e.preventDefault();
-        if (!disabled) setIsDragging(true);
-      }}
-      onDragLeave={() => setIsDragging(false)}
-      onDrop={handleDrop}
-      className={`rounded-lg border border-dashed text-center transition-colors ${
-        compact ? "p-6 sm:p-8" : "p-8 sm:p-10"
-      } ${isDragging ? theme.borderDrag : theme.borderHover}`}
-    >
+    <div>
       <div
-        className={`mx-auto flex items-center justify-center rounded-lg ${theme.iconBg} ${
-          compact ? "h-12 w-12" : "h-14 w-14"
-        }`}
+        onDragOver={(e) => {
+          e.preventDefault();
+          if (!disabled) setIsDragging(true);
+        }}
+        onDragLeave={() => setIsDragging(false)}
+        onDrop={handleDrop}
+        className={`rounded-lg border border-dashed text-center transition-colors ${
+          compact ? "p-6 sm:p-8" : "p-8 sm:p-10"
+        } ${isDragging ? theme.borderDrag : theme.borderHover}`}
       >
-        <Upload
-          className={compact ? "h-5 w-5 shrink-0" : "h-6 w-6 shrink-0"}
-          strokeWidth={1.5}
-          aria-hidden="true"
-        />
-      </div>
-
-      {selectedTitle && (
-        <p className="mt-3 truncate text-sm font-bold text-slate-900">
-          {selectedTitle}
-        </p>
-      )}
-
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-        <button
-          type="button"
-          disabled={disabled}
-          onClick={onClick}
-          className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg font-bold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-            compact ? "px-6 py-3 text-sm" : "px-8 py-4 text-base"
-          } ${theme.btn}`}
+        <div
+          className={`mx-auto flex items-center justify-center rounded-lg ${theme.iconBg} ${
+            compact ? "h-12 w-12" : "h-14 w-14"
+          }`}
         >
-          <span>{ctaText}</span>
-        </button>
-        {children}
-      </div>
+          <Upload
+            className={compact ? "h-5 w-5 shrink-0" : "h-6 w-6 shrink-0"}
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
+        </div>
 
-      <p className="mt-3 text-sm font-medium text-slate-700">{dropHint}</p>
-      <p className="mt-1 font-mono tabular-nums text-xs text-slate-600">{supportText}</p>
+        {selectedTitle && (
+          <p className="mt-3 truncate text-sm font-bold text-slate-900">
+            {selectedTitle}
+          </p>
+        )}
+
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            disabled={disabled}
+            onClick={onClick}
+            className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg font-bold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+              compact ? "px-6 py-3 text-sm" : "px-8 py-4 text-base"
+            } ${theme.btn}`}
+          >
+            <span>{ctaText}</span>
+          </button>
+          {children}
+        </div>
+
+        <p className="mt-3 text-sm font-medium text-slate-700">{dropHint}</p>
+        <p className="mt-1 font-mono tabular-nums text-xs text-slate-600">{supportText}</p>
+      </div>
+      {privacyNote && (
+        <p className="mt-2.5 text-center text-xs text-zinc-600">{privacyNote}</p>
+      )}
     </div>
   );
 }
@@ -186,10 +192,10 @@ export function FormAcceptanceCard({
             <span>Min: {rangeBounds.minKB} KB</span>
             <span className={titleTheme}>
               {status === "safe"
-                ? `Safe (${rangeBounds.sizeKB} KB)`
+                ? `Ready (${rangeBounds.sizeKB} KB)`
                 : status === "too_low"
-                  ? `Too Low (${rangeBounds.sizeKB} KB)`
-                  : `Too Large (${rangeBounds.sizeKB} KB)`}
+                  ? `Too small (${rangeBounds.sizeKB} KB)`
+                  : `Too large (${rangeBounds.sizeKB} KB)`}
             </span>
             <span>Max: {rangeBounds.maxKB} KB</span>
           </div>

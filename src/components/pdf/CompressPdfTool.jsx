@@ -301,8 +301,8 @@ export default function CompressPdfTool({
           isValid={result.hitTarget}
           resultLabel={
             result.hitTarget
-              ? `${result.compressedKB} KB (100% Portal Compliant)`
-              : `Best achieved: ${result.compressedKB} KB (${limitText})`
+              ? `Ready to upload — ${result.compressedKB} KB (fits ${activePreset.label}'s ${activePreset.minKB || 1}–${effectiveMaxKB} KB limit)`
+              : `Too large — ${result.compressedKB} KB (must be under ${effectiveMaxKB} KB)`
           }
           metaLine={`Original: ${result.originalKB} KB • Compressed: ${result.compressedKB} KB • ${result.pageCount} page(s)`}
           downloadUrl={result.url}

@@ -200,6 +200,7 @@ function ResizerRouteView({
         maxKB,
         targetKB: Math.round((minKB + maxKB) / 2),
         livePhotoWarning: null,
+        customFilename: cleanName,
         autoFilename: cleanName.toLowerCase().endsWith(".jpg") || cleanName.toLowerCase().endsWith(".jpeg")
           ? cleanName
           : `${cleanName}.jpg`,
@@ -267,7 +268,7 @@ function ResizerRouteView({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span className="inline-block rounded-full border border-[#F3E4E7] bg-white px-3 py-0.5 text-[11px] font-semibold text-zinc-700">
-                  Custom Utility • 100% Client-Side
+                  Custom Dimension Utility
                 </span>
                 <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl">
                   Custom Photo &amp; Signature Resizer (px, cm, mm)

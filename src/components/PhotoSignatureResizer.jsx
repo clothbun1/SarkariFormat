@@ -26,6 +26,7 @@ import {
   renderTargetCanvas,
 } from "../utils/imageProcessor";
 import { estimateOptimalThreshold } from "../utils/signatureCleaner";
+import { getSmartFilename } from "../utils/filenameHelper";
 import UpssscSignatureHelper from "./UpssscSignatureHelper";
 import CameraCaptureModal from "./CameraCaptureModal";
 import { FormAcceptanceCard, SmallpdfDropzone } from "./SmallpdfDropzone";
@@ -335,6 +336,49 @@ export default function PhotoSignatureResizer({
     if (file) handleFile(file);
   };
 
+  // Support Ctrl+V / Cmd+V image paste directly into the active workspace
+  useEffect(() => {
+    if (activeSpec.specialFeature === "upsssc-hindi-sign") return undefined;
+    const handlePaste = (e) => {
+      const files = e.clipboardData?.files;
+      let pastedImage = files && files.length > 0
+        ? Array.from(files).find((f) => f.type.startsWith("image/"))
+        : null;
+
+      if (!pastedImage && e.clipboardData?.items) {
+        for (const item of e.clipboardData.items) {
+          if (item.kind === "file" && item.type.startsWith("image/")) {
+            pastedImage = item.getAsFile();
+            if (pastedImage) break;
+          }
+        }
+      }
+
+      if (pastedImage) {
+        e.preventDefault();
+        handleFile(pastedImage);
+      }
+    };
+    window.addEventListener("paste", handlePaste);
+    return () => window.removeEventListener("paste", handlePaste);
+  }, [activeSpec.specialFeature, handleFile]);
+
+  const smartFilename = useMemo(
+    () =>
+      getSmartFilename(
+        activeSpec,
+        activeSpec.widthPx,
+        activeSpec.heightPx,
+        activeSpec.format || "jpg"
+      ),
+    [activeSpec]
+  );
+
+  const cleanExamLabel =
+    String(activeSpec.exam || "")
+      .replace(/\s*\([^)]*\)/g, "")
+      .trim() || activeSpec.exam;
+
   const onCropComplete = useCallback((_, croppedPixels) => {
     setCroppedAreaPixels(croppedPixels);
   }, []);
@@ -416,7 +460,7 @@ export default function PhotoSignatureResizer({
             dpi: activeSpec.dpi,
             minKB: activeSpec.minKB,
             maxKB: activeSpec.maxKB,
-            filename: activeSpec.autoFilename,
+            filename: smartFilename,
             blob: compressed.blob,
             sizeKB: compressed.sizeKB,
             isValid: compressed.isValid,
@@ -1128,10 +1172,10 @@ export default function PhotoSignatureResizer({
               ctaText={t.chooseFile}
               dropHint={
                 isThumbOrFinger && lang === "en"
-                  ? "or drop your thumb / finger impression scan here"
+                  ? "Drop your thumb or finger impression here — or paste (Ctrl+V) directly"
                   : t.dropText
               }
-              supportText={`Supports JPG, PNG, WebP up to 25 MB • Auto-fits ${activeSpec.widthPx}×${activeSpec.heightPx} px (${activeSpec.minKB}–${activeSpec.maxKB} KB)`}
+              supportText={`Supports JPG, PNG, WebP up to 25 MB • Fits ${activeSpec.widthPx}×${activeSpec.heightPx} px (${activeSpec.minKB}–${activeSpec.maxKB} KB)`}
               onClick={() => fileInputRef.current?.click()}
               onFiles={(file) => handleFile(file)}
             >
@@ -1339,10 +1383,12 @@ export default function PhotoSignatureResizer({
                       }}
                       resultLabel={
                         outputResult.status === "safe"
-                          ? `${outputResult.sizeKB} KB (${t.compliant} • ${activeSpec.minKB}–${activeSpec.maxKB} KB)`
+                          ? isCustomSpec
+                            ? `Ready to upload — ${outputResult.sizeKB} KB (fits your ${activeSpec.minKB}–${activeSpec.maxKB} KB target)`
+                            : `Ready to upload — ${outputResult.sizeKB} KB (fits ${cleanExamLabel}'s ${activeSpec.minKB}–${activeSpec.maxKB} KB limit)`
                           : outputResult.status === "too_low"
-                            ? `${outputResult.sizeKB} KB is too small (Min: ${activeSpec.minKB} KB) — Auto-adjusting quality to pass portal checks`
-                            : `${outputResult.sizeKB} KB exceeds max ${activeSpec.maxKB} KB limit`
+                            ? `Too small — ${outputResult.sizeKB} KB (portal requires at least ${activeSpec.minKB} KB)`
+                            : `Too large — ${outputResult.sizeKB} KB (must be under ${activeSpec.maxKB} KB)`
                       }
                       metaLine={`${activeSpec.dpi} DPI JFIF • JPEG Quality ${Math.round(outputResult.quality * 100)}%${
                         outputResult.wasPadded
@@ -1372,7 +1418,7 @@ export default function PhotoSignatureResizer({
                     </button>
                   </span>
                   <code className="rounded border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-0.5 font-mono font-bold text-zinc-900">
-                    {activeSpec.autoFilename}
+                    {smartFilename}
                   </code>
 
                   {showFilenameTip && (
@@ -1394,14 +1440,14 @@ export default function PhotoSignatureResizer({
                 {outputResult ? (
                   <a
                     href={outputResult.url}
-                    download={activeSpec.autoFilename}
+                    download={smartFilename}
                     className="flex w-full items-center justify-center gap-2 rounded-lg bg-rose-600 px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-rose-700"
                   >
                     <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                     <span>
                       {lang === "hi"
-                        ? `${t.downloadBtn} (${activeSpec.autoFilename})`
-                        : `Download ${activeSpec.autoFilename}`}
+                        ? `${t.downloadBtn} (${smartFilename})`
+                        : `Download ${smartFilename}`}
                     </span>
                   </a>
                 ) : (
@@ -1413,8 +1459,8 @@ export default function PhotoSignatureResizer({
                     <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                     <span>
                       {lang === "hi"
-                        ? `${t.downloadBtn} (${activeSpec.autoFilename})`
-                        : `Download ${activeSpec.autoFilename}`}
+                        ? `${t.downloadBtn} (${smartFilename})`
+                        : `Download ${smartFilename}`}
                     </span>
                   </button>
                 )}

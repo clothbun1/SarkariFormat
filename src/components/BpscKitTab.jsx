@@ -19,6 +19,7 @@ import {
   renderTargetCanvas,
 } from "../utils/imageProcessor";
 import { estimateOptimalThreshold } from "../utils/signatureCleaner";
+import { getSmartFilename } from "../utils/filenameHelper";
 import { compressPdfFile } from "../utils/pdfTools";
 import { PdfProgressBar } from "./pdf/PdfUiShared";
 import { FormAcceptanceCard, SmallpdfDropzone } from "./SmallpdfDropzone";
@@ -52,11 +53,17 @@ function BpscSignatureCard({
   presetKey,
   title,
   subtitle,
-  filename,
   badgeLabel,
   onOpenHindiHelper,
   onProcessedOutput = null,
+  autoPasteIfEmpty = false,
 }) {
+  const smartFilename = getSmartFilename(
+    { exam: "BPSC", docType: title },
+    SIGN_WIDTH,
+    SIGN_HEIGHT,
+    "jpg"
+  );
   const inputRef = useRef(null);
   const prevOutputUrlRef = useRef(null);
 
@@ -131,7 +138,7 @@ function BpscSignatureCard({
             dpi: SIGN_DPI,
             minKB: SIGN_MIN_KB,
             maxKB: SIGN_MAX_KB,
-            filename,
+            filename: smartFilename,
             blob: compressed.blob,
             sizeKB: compressed.sizeKB,
             isValid: compressed.isValid,
@@ -143,7 +150,7 @@ function BpscSignatureCard({
         setIsProcessing(false);
       }
     },
-    [presetKey, title, filename, onProcessedOutput]
+    [presetKey, title, smartFilename, onProcessedOutput]
   );
 
   const handleThresholdChange = (nextPct) => {
@@ -207,8 +214,43 @@ function BpscSignatureCard({
     return () => clearTimeout(timer);
   }, [showCropper, sourceUrl, cropPixels, cleanThreshold, processCrop]);
 
+  const handleCardPaste = useCallback(
+    (e) => {
+      const files = e.clipboardData?.files;
+      let pastedImage =
+        files && files.length > 0
+          ? Array.from(files).find((f) => f.type.startsWith("image/"))
+          : null;
+      if (!pastedImage && e.clipboardData?.items) {
+        for (const item of e.clipboardData.items) {
+          if (item.kind === "file" && item.type.startsWith("image/")) {
+            pastedImage = item.getAsFile();
+            if (pastedImage) break;
+          }
+        }
+      }
+      if (pastedImage) {
+        e.preventDefault();
+        e.stopPropagation();
+        handleFile(pastedImage);
+      }
+    },
+    [handleFile]
+  );
+
+  // Allow Ctrl+V image paste into the first empty signature card on the BPSC screen
+  useEffect(() => {
+    if (!autoPasteIfEmpty || sourceUrl) return undefined;
+    const onWindowPaste = (e) => handleCardPaste(e);
+    window.addEventListener("paste", onWindowPaste);
+    return () => window.removeEventListener("paste", onWindowPaste);
+  }, [autoPasteIfEmpty, sourceUrl, handleCardPaste]);
+
   return (
-    <article className="flex flex-col justify-between py-5 first:pt-0 last:pb-0 lg:px-5 lg:py-0 lg:first:pl-0 lg:last:pr-0">
+    <article
+      onPaste={handleCardPaste}
+      className="flex flex-col justify-between py-5 first:pt-0 last:pb-0 lg:px-5 lg:py-0 lg:first:pl-0 lg:last:pr-0"
+    >
       <div>
         <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#F3E4E7] pb-3.5">
           <div>
@@ -233,7 +275,7 @@ function BpscSignatureCard({
               </button>
             )}
             <code className="shrink-0 rounded border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-1 font-mono text-[11px] font-semibold text-zinc-800">
-              {filename}
+              {smartFilename}
             </code>
           </div>
         </div>
@@ -258,7 +300,7 @@ function BpscSignatureCard({
               compact
               accent="rose"
               ctaText="Choose File"
-              dropHint="or drop signature image here"
+              dropHint="Drop signature image here — or paste (Ctrl+V) directly"
               supportText="Supports JPG, PNG • 300×180 px (5–20 KB)"
               onClick={() => inputRef.current?.click()}
               onFiles={(f) => handleFile(f)}
@@ -349,11 +391,19 @@ function BpscSignatureCard({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span
                 role="status"
-                className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono tabular-nums text-[11px] font-bold text-emerald-800"
+                className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 font-mono tabular-nums text-[11px] font-bold ${
+                  output.sizeKB < SIGN_MIN_KB || output.sizeKB > SIGN_MAX_KB
+                    ? "border-amber-300 bg-amber-50 text-amber-900"
+                    : "border-emerald-200 bg-emerald-50 text-emerald-800"
+                }`}
               >
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>
-                  Valid: {output.sizeKB} KB (5–20 KB)
+                  {output.sizeKB < SIGN_MIN_KB
+                    ? `Too small — ${output.sizeKB} KB (portal requires at least ${SIGN_MIN_KB} KB)`
+                    : output.sizeKB > SIGN_MAX_KB
+                      ? `Too large — ${output.sizeKB} KB (must be under ${SIGN_MAX_KB} KB)`
+                      : `Ready to upload — ${output.sizeKB} KB (fits BPSC's ${SIGN_MIN_KB}–${SIGN_MAX_KB} KB limit)`}
                 </span>
               </span>
               <span className="font-mono tabular-nums text-[11px] text-zinc-600">
@@ -439,11 +489,11 @@ function BpscSignatureCard({
 
           <a
             href={output.url}
-            download={filename}
+            download={smartFilename}
             className="flex w-full items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-rose-700"
           >
             <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-            <span>Download {filename}</span>
+            <span>Download {smartFilename}</span>
           </a>
         </div>
       )}
@@ -530,8 +580,43 @@ function BpscPdfCompressCard({ onProcessedOutput = null }) {
     runCompress(file, grayscaleEnhance);
   };
 
+  const handleCardPaste = useCallback(
+    (e) => {
+      const files = e.clipboardData?.files;
+      let pastedImage =
+        files && files.length > 0
+          ? Array.from(files).find((f) => f.type.startsWith("image/"))
+          : null;
+      if (!pastedImage && e.clipboardData?.items) {
+        for (const item of e.clipboardData.items) {
+          if (item.kind === "file" && item.type.startsWith("image/")) {
+            pastedImage = item.getAsFile();
+            if (pastedImage) break;
+          }
+        }
+      }
+      if (pastedImage) {
+        e.preventDefault();
+        e.stopPropagation();
+        handleFile(pastedImage);
+      }
+    },
+    [handleFile]
+  );
+
+  // Allow Ctrl+V image paste into the first empty signature card on the BPSC screen
+  useEffect(() => {
+    if (!autoPasteIfEmpty || sourceUrl) return undefined;
+    const onWindowPaste = (e) => handleCardPaste(e);
+    window.addEventListener("paste", onWindowPaste);
+    return () => window.removeEventListener("paste", onWindowPaste);
+  }, [autoPasteIfEmpty, sourceUrl, handleCardPaste]);
+
   return (
-    <article className="flex flex-col justify-between py-5 first:pt-0 last:pb-0 lg:px-5 lg:py-0 lg:first:pl-0 lg:last:pr-0">
+    <article
+      onPaste={handleCardPaste}
+      className="flex flex-col justify-between py-5 first:pt-0 last:pb-0 lg:px-5 lg:py-0 lg:first:pl-0 lg:last:pr-0"
+    >
       <div>
         <div className="flex items-start justify-between gap-2 border-b border-[#F3E4E7] pb-3.5">
           <div>
@@ -588,7 +673,7 @@ function BpscPdfCompressCard({ onProcessedOutput = null }) {
               compact
               accent="emerald"
               ctaText="Choose File"
-              dropHint="or drop certificate PDF here"
+              dropHint="Drop certificate PDF here"
               supportText="Supports PDF up to 25 MB • Strictly < 100 KB"
               onClick={() => inputRef.current?.click()}
               onFiles={(f) => handleFile(f)}
@@ -611,8 +696,8 @@ function BpscPdfCompressCard({ onProcessedOutput = null }) {
               isValid={result.hitTarget}
               resultLabel={
                 result.hitTarget
-                  ? `${result.compressedKB} KB (100% Portal Compliant)`
-                  : `Best achieved: ${result.compressedKB} KB (Max 100 KB)`
+                  ? `Ready to upload — ${result.compressedKB} KB (fits BPSC's 1–100 KB limit)`
+                  : `Too large — ${result.compressedKB} KB (must be under 100 KB)`
               }
               metaLine={`${result.originalKB} KB → ${result.compressedKB} KB • ${result.pageCount} page(s)`}
             />
@@ -641,11 +726,13 @@ function BpscPdfCompressCard({ onProcessedOutput = null }) {
           </button>
           <a
             href={result.url}
-            download={`${selectedFile.name.replace(/\.pdf$/i, "")}-100kb.pdf`}
+            download={getSmartFilename({ exam: "BPSC", docType: "Certificate" }, null, null, "pdf")}
             className="flex w-full items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-rose-700"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
-            <span>Download 100KB PDF</span>
+            <span>
+              Download {getSmartFilename({ exam: "BPSC", docType: "Certificate" }, null, null, "pdf")}
+            </span>
           </a>
         </div>
       )}
@@ -724,7 +811,7 @@ export default function BpscKitTab({
           badgeLabel="Card 1 • English"
           title="English Signature"
           subtitle="300×180 px • 5–20 KB (target ~14 KB)"
-          filename="bpsc-eng-sign.jpg"
+          autoPasteIfEmpty
           onProcessedOutput={onProcessedOutput}
         />
         <BpscSignatureCard
@@ -732,7 +819,6 @@ export default function BpscKitTab({
           badgeLabel="Card 2 • Hindi"
           title="Hindi Signature"
           subtitle="300×180 px • 5–20 KB (target ~14 KB)"
-          filename="bpsc-hin-sign.jpg"
           onOpenHindiHelper={onOpenHindiHelper}
           onProcessedOutput={onProcessedOutput}
         />

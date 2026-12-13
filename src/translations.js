@@ -6,21 +6,22 @@ export const translations = {
     pdfSolver: "PDF Problem Solver",
     checklist: "Exam Checklist",
     customResizer: "Custom Resizer",
-    heroTag:
-      "Verified for 2026/2027 Official Exam Guidelines • 100% Client-Side Privacy",
-    heroTitle: "Official Govt Exam Format, Zero Rejections.",
+    heroTag: "Updated for 2026/2027 Official Exam Guidelines",
+    heroTitle: "Resize your exam photo & signature so the portal actually accepts it.",
     heroSubtitle:
-      "Resize photos, whiten signature backgrounds, and compress documents to exact official limits in seconds.",
+      "Exact pixel dimensions, clean white backgrounds, and strict KB limits for BPSC, SSC, UPSC, DSSSB, and 80+ Indian exam portals.",
     searchPlaceholder:
       "Search 80+ exam presets (e.g., BPSC SDM, SSC CGL, UPSC, DSSSB)...",
     chooseFile: "Choose File",
-    dropText: "or drop your photo / signature here",
+    dropText: "Drop your photo or signature here — or paste (Ctrl+V) directly",
+    privacyNote:
+      "Your photos stay on your device—everything runs right inside your browser.",
     cleanWhiteBg: "Clean White Background (Remove Paper Shadows)",
     cleanWhiteBgSub:
       "Removes yellow lighting, shadows & notebook lines into pure white with crisp dark ink.",
     addNameDate: "Add Name & Date on Photo",
     target: "Target",
-    compliant: "100% Portal Compliant",
+    compliant: "Ready to upload",
     downloadBtn: "Download File",
     faqsTitle: "Frequently Asked Questions",
     takePhotoGuide: "Take Photo with Guide",

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CheckCircle2,
   Download,
@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { compressCanvasToSpec, loadImage } from "../utils/imageProcessor";
 import { cleanSignatureBackground } from "../utils/signatureCleaner";
+import { getSmartFilename } from "../utils/filenameHelper";
 import {
   QUICK_HINDI_CHARS,
   getTransliterationVariants,
@@ -52,17 +53,20 @@ export default function UpssscSignatureHelper({ activeSpec }) {
     };
   }, []);
 
-  const handleFile = (file) => {
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      setUploadError("Please select a valid image file (JPG, PNG, or WebP).");
-      return;
-    }
-    setUploadError(null);
-    if (sourceUrl) URL.revokeObjectURL(sourceUrl);
-    setSourceUrl(URL.createObjectURL(file));
-    setSourceName(file.name);
-  };
+  const handleFile = useCallback(
+    (file) => {
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        setUploadError("Please select a valid image file (JPG, PNG, or WebP).");
+        return;
+      }
+      setUploadError(null);
+      if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+      setSourceUrl(URL.createObjectURL(file));
+      setSourceName(file.name);
+    },
+    [sourceUrl]
+  );
 
   const convertAllRomanWords = (textValue) => {
     if (!textValue || !/[a-zA-Z.]/.test(textValue)) return textValue;
@@ -302,8 +306,38 @@ export default function UpssscSignatureHelper({ activeSpec }) {
     activeSpec.targetKB,
   ]);
 
-  const outputFilename = activeSpec.autoFilename || "upsssc-pet-sign.jpg";
+  const outputFilename = getSmartFilename(
+    activeSpec,
+    TARGET_WIDTH,
+    TARGET_HEIGHT,
+    "jpg"
+  );
   const hasUnconvertedRoman = /[a-zA-Z]/.test(hindiName);
+
+  // Allow Ctrl+V image paste directly into the UPSSSC signature builder
+  useEffect(() => {
+    const handlePaste = (e) => {
+      const files = e.clipboardData?.files;
+      let pastedImage =
+        files && files.length > 0
+          ? Array.from(files).find((f) => f.type.startsWith("image/"))
+          : null;
+      if (!pastedImage && e.clipboardData?.items) {
+        for (const item of e.clipboardData.items) {
+          if (item.kind === "file" && item.type.startsWith("image/")) {
+            pastedImage = item.getAsFile();
+            if (pastedImage) break;
+          }
+        }
+      }
+      if (pastedImage) {
+        e.preventDefault();
+        handleFile(pastedImage);
+      }
+    };
+    window.addEventListener("paste", handlePaste);
+    return () => window.removeEventListener("paste", handlePaste);
+  }, [handleFile]);
 
   return (
     <div className="rounded-xl border border-[#F3E4E7] bg-white p-5 sm:p-6">
@@ -401,13 +435,16 @@ export default function UpssscSignatureHelper({ activeSpec }) {
               />
               <p className="mt-2 text-xs font-bold text-slate-900">
                 {sourceName
-                  ? `Loaded: ${sourceName} (click or drop to replace)`
-                  : "Click to upload or drag & drop signature image"}
+                  ? `Loaded: ${sourceName} (click or paste Ctrl+V to replace)`
+                  : "Drop your signature image here — or paste (Ctrl+V) directly"}
               </p>
               <p className="mt-0.5 text-[11px] text-slate-500">
-                Supports JPG, PNG, WebP — processed locally in your browser
+                Supports JPG, PNG, WebP
               </p>
             </div>
+            <p className="mt-2 text-center text-xs text-zinc-600">
+              Your photos stay on your device—everything runs right inside your browser.
+            </p>
           </div>
 
           {/* Input B: Full Name in Hindi + Live Space/Enter Transliteration */}
@@ -639,15 +676,22 @@ export default function UpssscSignatureHelper({ activeSpec }) {
               ) : output ? (
                 <div
                   role="status"
-                  className="inline-flex flex-wrap items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 font-mono tabular-nums text-xs font-bold text-emerald-800"
+                  className={`inline-flex flex-wrap items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono tabular-nums text-xs font-bold ${
+                    output.status === "too_low" || output.status === "too_large"
+                      ? "border-amber-300 bg-amber-50 text-amber-900"
+                      : "border-emerald-200 bg-emerald-50 text-emerald-800"
+                  }`}
                 >
                   <CheckCircle2
                     className="h-4 w-4 shrink-0 text-emerald-700"
                     aria-hidden="true"
                   />
                   <span>
-                    Size: {output.sizeKB} KB (Allowed: 20–50 KB) — Ready for
-                    upsssc.gov.in
+                    {output.status === "too_low"
+                      ? `Too small — ${output.sizeKB} KB (portal requires at least ${activeSpec.minKB || 20} KB)`
+                      : output.status === "too_large"
+                        ? `Too large — ${output.sizeKB} KB (must be under ${activeSpec.maxKB || 50} KB)`
+                        : `Ready to upload — ${output.sizeKB} KB (fits UPSSSC PET's ${activeSpec.minKB || 20}–${activeSpec.maxKB || 50} KB limit)`}
                   </span>
                 </div>
               ) : null}
@@ -679,7 +723,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
                 className="flex w-full items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-rose-700"
               >
                 <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                <span>Download JPG</span>
+                <span>Download {outputFilename}</span>
               </a>
             ) : (
               <button
@@ -688,7 +732,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
                 className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-zinc-200 px-4 py-2.5 text-sm font-bold text-zinc-500"
               >
                 <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                <span>Download JPG</span>
+                <span>Download {outputFilename}</span>
               </button>
             )}
           </div>

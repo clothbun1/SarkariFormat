@@ -135,7 +135,7 @@ export function PdfResultBadge({ hitTarget, sizeKB, limitText }) {
       <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono tabular-nums text-xs font-bold text-emerald-800">
         <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" strokeWidth={1.5} aria-hidden="true" />
         <span>
-          Valid: {sizeKB} KB ({limitText})
+          Ready to upload — {sizeKB} KB ({limitText})
         </span>
       </span>
     );
@@ -144,7 +144,7 @@ export function PdfResultBadge({ hitTarget, sizeKB, limitText }) {
     <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1 font-mono tabular-nums text-xs font-bold text-amber-900">
       <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
       <span>
-        Best achieved: {sizeKB} KB ({limitText})
+        Too large — {sizeKB} KB ({limitText})
       </span>
     </span>
   );

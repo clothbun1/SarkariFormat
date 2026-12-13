@@ -31,6 +31,8 @@ export function SmallpdfDropzone({
   accent = "rose",
   compact = false,
   multiple = false,
+  sampleActionLabel = null,
+  onSampleClick = null,
   children,
 }) {
   const [isDragging, setIsDragging] = useState(false);
@@ -91,6 +93,18 @@ export function SmallpdfDropzone({
         </div>
 
         <p className="mt-3 text-sm font-medium text-slate-700">{dropHint}</p>
+        {sampleActionLabel && onSampleClick && (
+          <p className="mt-1.5">
+            <button
+              type="button"
+              disabled={disabled}
+              onClick={onSampleClick}
+              className="cursor-pointer text-xs font-medium text-rose-700 underline decoration-rose-300 underline-offset-2 transition-colors hover:text-rose-800 disabled:opacity-50"
+            >
+              {sampleActionLabel}
+            </button>
+          </p>
+        )}
         <p className="mt-1 font-mono tabular-nums text-xs text-slate-600">{supportText}</p>
       </div>
       {privacyNote && (

@@ -11,7 +11,8 @@ import {
 } from "lucide-react";
 import { compressCanvasToSpec, loadImage } from "../utils/imageProcessor";
 import { cleanSignatureBackground } from "../utils/signatureCleaner";
-import { getSmartFilename } from "../utils/filenameHelper";
+import { getSmartFilename, formatExportFilename } from "../utils/filenameHelper";
+import { createSampleFile } from "../utils/sampleGenerator";
 import {
   QUICK_HINDI_CHARS,
   getTransliterationVariants,
@@ -306,12 +307,15 @@ export default function UpssscSignatureHelper({ activeSpec }) {
     activeSpec.targetKB,
   ]);
 
-  const outputFilename = getSmartFilename(
-    activeSpec,
-    TARGET_WIDTH,
-    TARGET_HEIGHT,
-    "jpg"
-  );
+  const outputFilename = output
+    ? formatExportFilename(
+        activeSpec,
+        output.sizeKB,
+        TARGET_WIDTH,
+        TARGET_HEIGHT,
+        "jpg"
+      )
+    : getSmartFilename(activeSpec, TARGET_WIDTH, TARGET_HEIGHT, "jpg");
   const hasUnconvertedRoman = /[a-zA-Z]/.test(hindiName);
 
   // Allow Ctrl+V image paste directly into the UPSSSC signature builder
@@ -438,6 +442,18 @@ export default function UpssscSignatureHelper({ activeSpec }) {
                   ? `Loaded: ${sourceName} (click or paste Ctrl+V to replace)`
                   : "Drop your signature image here — or paste (Ctrl+V) directly"}
               </p>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  createSampleFile("signature")
+                    .then((f) => handleFile(f))
+                    .catch((err) => setUploadError(err?.message));
+                }}
+                className="mt-1 cursor-pointer text-xs font-medium text-rose-700 underline decoration-rose-300 underline-offset-2 hover:text-rose-800"
+              >
+                No signature handy? Try with a sample signature
+              </button>
               <p className="mt-0.5 text-[11px] text-slate-500">
                 Supports JPG, PNG, WebP
               </p>
@@ -720,19 +736,19 @@ export default function UpssscSignatureHelper({ activeSpec }) {
               <a
                 href={output.url}
                 download={outputFilename}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-rose-700"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 font-mono tabular-nums text-xs font-bold text-white transition-colors hover:bg-rose-700 sm:text-sm"
               >
                 <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                <span>Download {outputFilename}</span>
+                <span className="truncate">Download {outputFilename}</span>
               </a>
             ) : (
               <button
                 type="button"
                 disabled
-                className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-zinc-200 px-4 py-2.5 text-sm font-bold text-zinc-500"
+                className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-zinc-200 px-4 py-2.5 font-mono tabular-nums text-xs font-bold text-zinc-500 sm:text-sm"
               >
                 <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                <span>Download {outputFilename}</span>
+                <span className="truncate">Download {outputFilename}</span>
               </button>
             )}
           </div>

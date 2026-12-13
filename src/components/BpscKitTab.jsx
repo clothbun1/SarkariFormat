@@ -19,9 +19,11 @@ import {
   renderTargetCanvas,
 } from "../utils/imageProcessor";
 import { estimateOptimalThreshold } from "../utils/signatureCleaner";
-import { getSmartFilename } from "../utils/filenameHelper";
+import { getSmartFilename, formatExportFilename } from "../utils/filenameHelper";
+import { createSampleFile } from "../utils/sampleGenerator";
 import { compressPdfFile } from "../utils/pdfTools";
 import { PdfProgressBar } from "./pdf/PdfUiShared";
+import BeforeAfterSplitPreview from "./BeforeAfterSplitPreview";
 import { FormAcceptanceCard, SmallpdfDropzone } from "./SmallpdfDropzone";
 
 const SIGN_WIDTH = 300;
@@ -118,6 +120,26 @@ function BpscSignatureCard({
           targetKB: SIGN_TARGET_KB,
         });
 
+        let originalPreviewUrl = null;
+        if (cleanOpts?.enabled) {
+          const rawCanvas = renderTargetCanvas({
+            image: img,
+            cropPixels: effectivePixels,
+            widthPx: SIGN_WIDTH,
+            heightPx: SIGN_HEIGHT,
+            cleanSignature: null,
+          });
+          originalPreviewUrl = rawCanvas.toDataURL("image/png");
+        }
+
+        const actualFilename = formatExportFilename(
+          { exam: "BPSC", docType: title },
+          compressed.sizeKB,
+          SIGN_WIDTH,
+          SIGN_HEIGHT,
+          "jpg"
+        );
+
         const nextUrl = URL.createObjectURL(compressed.blob);
         if (prevOutputUrlRef.current)
           URL.revokeObjectURL(prevOutputUrlRef.current);
@@ -125,6 +147,8 @@ function BpscSignatureCard({
 
         setOutput({
           url: nextUrl,
+          originalPreviewUrl,
+          exportFilename: actualFilename,
           ...compressed,
         });
 
@@ -138,7 +162,7 @@ function BpscSignatureCard({
             dpi: SIGN_DPI,
             minKB: SIGN_MIN_KB,
             maxKB: SIGN_MAX_KB,
-            filename: smartFilename,
+            filename: actualFilename,
             blob: compressed.blob,
             sizeKB: compressed.sizeKB,
             isValid: compressed.isValid,
@@ -275,7 +299,7 @@ function BpscSignatureCard({
               </button>
             )}
             <code className="shrink-0 rounded border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-1 font-mono text-[11px] font-semibold text-zinc-800">
-              {smartFilename}
+              {output?.exportFilename || smartFilename}
             </code>
           </div>
         </div>
@@ -301,6 +325,12 @@ function BpscSignatureCard({
               accent="rose"
               ctaText="Choose File"
               dropHint="Drop signature image here — or paste (Ctrl+V) directly"
+              sampleActionLabel="No signature handy? Try with a sample signature"
+              onSampleClick={() =>
+                createSampleFile("signature")
+                  .then((f) => handleFile(f))
+                  .catch((err) => setError(err?.message))
+              }
               supportText="Supports JPG, PNG • 300×180 px (5–20 KB)"
               onClick={() => inputRef.current?.click()}
               onFiles={(f) => handleFile(f)}
@@ -355,37 +385,13 @@ function BpscSignatureCard({
                 </div>
               </div>
             ) : (
-              <div
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  setIsDragging(true);
-                }}
-                onDragLeave={() => setIsDragging(false)}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  setIsDragging(false);
-                  const f = e.dataTransfer?.files?.[0];
-                  if (f) handleFile(f);
-                }}
-                className={`flex h-36 flex-col items-center justify-center rounded-lg border bg-[#FAF8F8] p-3 ${
-                  isDragging ? "border-rose-500 bg-rose-50/40" : "border-[#F3E4E7]"
-                }`}
-              >
-                <img
-                  src={showOriginal && sourceUrl ? sourceUrl : output.url}
-                  alt={
-                    showOriginal
-                      ? `Original upload for ${title}`
-                      : `Processed ${title}`
-                  }
-                  className="max-h-28 max-w-full rounded border border-[#F3E4E7] bg-white object-contain"
-                />
-                {showOriginal && (
-                  <p className="mt-1 text-[10px] font-semibold text-rose-700">
-                    Viewing original — whitened #FFFFFF version ready
-                  </p>
-                )}
-              </div>
+              <BeforeAfterSplitPreview
+                whitenedUrl={output.url}
+                originalUrl={output.originalPreviewUrl || sourceUrl}
+                alt={title}
+                heightClass="h-40"
+                onFullOriginalChange={(full) => setShowOriginal(full)}
+              />
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -435,15 +441,9 @@ function BpscSignatureCard({
                 <SlidersHorizontal className="h-3.5 w-3.5 shrink-0 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
                 <span>Auto-Whitened #FFFFFF</span>
               </span>
-              <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-zinc-700 select-none">
-                <input
-                  type="checkbox"
-                  checked={showOriginal}
-                  onChange={(e) => setShowOriginal(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded border-rose-300 text-rose-600"
-                />
-                <span>Show Original</span>
-              </label>
+              <span className="text-[11px] font-medium text-zinc-600">
+                Drag divider to compare
+              </span>
             </div>
             <div className="flex items-center gap-2">
               <label
@@ -489,11 +489,11 @@ function BpscSignatureCard({
 
           <a
             href={output.url}
-            download={smartFilename}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-rose-700"
+            download={output.exportFilename || smartFilename}
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 font-mono tabular-nums text-xs font-bold text-white transition-colors hover:bg-rose-700"
           >
             <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-            <span>Download {smartFilename}</span>
+            <span className="truncate">Download {output.exportFilename || smartFilename}</span>
           </a>
         </div>
       )}
@@ -726,12 +726,12 @@ function BpscPdfCompressCard({ onProcessedOutput = null }) {
           </button>
           <a
             href={result.url}
-            download={getSmartFilename({ exam: "BPSC", docType: "Certificate" }, null, null, "pdf")}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-rose-700"
+            download={formatExportFilename({ exam: "BPSC", docType: "Certificate", format: "pdf" }, result.compressedKB)}
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 font-mono tabular-nums text-xs font-bold text-white transition-colors hover:bg-rose-700"
           >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            <span>
-              Download {getSmartFilename({ exam: "BPSC", docType: "Certificate" }, null, null, "pdf")}
+            <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="truncate">
+              Download {formatExportFilename({ exam: "BPSC", docType: "Certificate", format: "pdf" }, result.compressedKB)}
             </span>
           </a>
         </div>

@@ -6,14 +6,9 @@ import {
   SlidersHorizontal,
   ArrowRight,
   CheckCircle2,
-  FileText,
-  Image as ImageIcon,
-  PenTool,
-  Minimize2,
-  LockOpen,
   ClipboardCheck,
-  Award,
 } from "lucide-react";
+import DocumentProportionThumb from "./DocumentProportionThumb";
 import {
   EXAM_PRESETS,
   CUSTOM_PRESET_ID,
@@ -43,8 +38,6 @@ const FEATURED_PDF_BENTO_CARDS = [
     title: "100 KB PDF Sizer",
     summary: "Grayscale clean & shrink BPSC / State PCS certificates under 100 KB.",
     badges: ["Max 100 KB", "A4 PDF", "Grayscale"],
-    icon: Minimize2,
-    tileClass: "border border-[#F3E4E7] bg-[#FAF8F8] text-rose-600",
     badgeClass: "border-[#F3E4E7] bg-[#FAF8F8] text-zinc-700",
   },
   {
@@ -52,45 +45,12 @@ const FEATURED_PDF_BENTO_CARDS = [
     title: "e-Aadhaar PDF Unlocker",
     summary: "Remove password protection from e-Aadhaar & e-PAN locally.",
     badges: ["Zero Upload", "A4 PDF", "Instant"],
-    icon: LockOpen,
-    tileClass: "border border-[#F3E4E7] bg-[#FAF8F8] text-rose-600",
     badgeClass: "border-[#F3E4E7] bg-[#FAF8F8] text-zinc-700",
   },
 ];
 
-function getPresetTheme(preset) {
-  const isSignature =
-    preset.docType.toLowerCase().includes("signature") ||
-    preset.docType.toLowerCase().includes("declaration");
-  const isBihar =
-    preset.exam.startsWith("BPSC") || preset.exam.startsWith("Bihar");
-  const isUpscOrCentral =
-    preset.exam.startsWith("UPSC") || preset.category === "Central";
-
-  if (isBihar) {
-    return {
-      icon: isSignature ? PenTool : FileText,
-      tileClass: "bg-rose-600 text-white shadow-rose-200/60",
-      badgeClass: "border-rose-200 bg-rose-50 text-rose-700",
-    };
-  }
-  if (isSignature) {
-    return {
-      icon: PenTool,
-      tileClass: "bg-pink-600 text-white shadow-pink-200/60",
-      badgeClass: "border-rose-200 bg-rose-50 text-rose-700",
-    };
-  }
-  if (isUpscOrCentral) {
-    return {
-      icon: Award,
-      tileClass: "border border-[#F3E4E7] bg-[#FAF8F8] text-rose-600",
-      badgeClass: "border-[#F3E4E7] bg-[#FAF8F8] text-zinc-700",
-    };
-  }
+function getPresetTheme() {
   return {
-    icon: ImageIcon,
-    tileClass: "border border-[#F3E4E7] bg-[#FAF8F8] text-rose-600",
     badgeClass: "border-[#F3E4E7] bg-[#FAF8F8] text-zinc-700",
   };
 }
@@ -353,9 +313,7 @@ export default function ExamSelector({
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#F3E4E7] bg-[#FAF8F8] text-rose-600">
-                      <PenTool className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-                    </div>
+                    <DocumentProportionThumb kind="signature" widthPx={300} heightPx={180} />
                     <ArrowRight
                       className="h-4 w-4 text-zinc-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-rose-600"
                       aria-hidden="true"
@@ -382,7 +340,6 @@ export default function ExamSelector({
               </Link>
 
               {FEATURED_PDF_BENTO_CARDS.map((card) => {
-                const Icon = card.icon;
                 return (
                   <Link
                     key={card.slug}
@@ -392,11 +349,7 @@ export default function ExamSelector({
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3">
-                        <div
-                          className={`flex h-10 w-10 items-center justify-center rounded-lg ${card.tileClass}`}
-                        >
-                          <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-                        </div>
+                        <DocumentProportionThumb kind="document" widthPx={210} heightPx={297} />
                         <ArrowRight
                           className="h-4 w-4 text-zinc-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-rose-600"
                           aria-hidden="true"
@@ -430,7 +383,6 @@ export default function ExamSelector({
             {visiblePresets.map((preset) => {
               const selected = !isCustom && selectedPresetId === preset.id;
               const theme = getPresetTheme(preset);
-              const Icon = theme.icon;
               const isSig = preset.docType.toLowerCase().includes("signature");
 
               return (
@@ -446,11 +398,7 @@ export default function ExamSelector({
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <div
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${theme.tileClass}`}
-                      >
-                        <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-                      </div>
+                      <DocumentProportionThumb preset={preset} />
                       {selected ? (
                         <CheckCircle2
                           className="h-5 w-5 shrink-0 text-rose-600"
@@ -531,9 +479,7 @@ export default function ExamSelector({
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#F3E4E7] bg-[#FAF8F8] text-rose-600">
-                      <SlidersHorizontal className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-                    </div>
+                    <DocumentProportionThumb kind="photo" widthPx={350} heightPx={450} />
                     <ArrowRight
                       className="h-4 w-4 text-zinc-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-rose-600"
                       aria-hidden="true"

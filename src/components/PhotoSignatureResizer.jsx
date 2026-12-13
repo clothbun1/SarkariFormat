@@ -26,7 +26,9 @@ import {
   renderTargetCanvas,
 } from "../utils/imageProcessor";
 import { estimateOptimalThreshold } from "../utils/signatureCleaner";
-import { getSmartFilename } from "../utils/filenameHelper";
+import { getSmartFilename, formatExportFilename } from "../utils/filenameHelper";
+import { createSampleFile } from "../utils/sampleGenerator";
+import BeforeAfterSplitPreview from "./BeforeAfterSplitPreview";
 import UpssscSignatureHelper from "./UpssscSignatureHelper";
 import CameraCaptureModal from "./CameraCaptureModal";
 import { FormAcceptanceCard, SmallpdfDropzone } from "./SmallpdfDropzone";
@@ -435,6 +437,34 @@ export default function PhotoSignatureResizer({
           strictMinFloor: Boolean(activeSpec.strictMinFloor || activeSpec.minKB >= 20),
         });
 
+        let originalPreviewUrl = null;
+        if (isAutoWhitenPreset && canShowCleanBg && isWhitened) {
+          const rawCanvas = renderTargetCanvas({
+            image: img,
+            cropPixels: croppedAreaPixels,
+            rotation,
+            widthPx: activeSpec.widthPx,
+            heightPx: activeSpec.heightPx,
+            tripleSignStack: isTripleStack,
+            nameDate: canShowNameDate && nameDateEnabled
+              ? {
+                  enabled: true,
+                  candidateName,
+                  photoDate,
+                }
+              : null,
+            chalkSlate: isChalkSlatePreset && chalkSlateEnabled
+              ? {
+                  enabled: true,
+                  candidateName,
+                  photoDate,
+                }
+              : null,
+            cleanSignature: null,
+          });
+          originalPreviewUrl = rawCanvas.toDataURL("image/png");
+        }
+
         if (cancelled) return;
 
         const previewUrl = URL.createObjectURL(compressed.blob);
@@ -445,9 +475,18 @@ export default function PhotoSignatureResizer({
 
         const resultObj = {
           url: previewUrl,
+          originalPreviewUrl,
           ...compressed,
         };
         setOutputResult(resultObj);
+
+        const actualFilename = formatExportFilename(
+          activeSpec,
+          compressed.sizeKB,
+          activeSpec.widthPx,
+          activeSpec.heightPx,
+          activeSpec.format || "jpg"
+        );
 
         if (onProcessedOutput) {
           onProcessedOutput({
@@ -460,7 +499,7 @@ export default function PhotoSignatureResizer({
             dpi: activeSpec.dpi,
             minKB: activeSpec.minKB,
             maxKB: activeSpec.maxKB,
-            filename: smartFilename,
+            filename: actualFilename,
             blob: compressed.blob,
             sizeKB: compressed.sizeKB,
             isValid: compressed.isValid,
@@ -840,17 +879,9 @@ export default function PhotoSignatureResizer({
                 </div>
               </div>
 
-              <label className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-[#F3E4E7] bg-white px-3 py-1.5 select-none">
-                <input
-                  type="checkbox"
-                  checked={showOriginal}
-                  onChange={(e) => setShowOriginal(e.target.checked)}
-                  className="h-4 w-4 rounded border-rose-300 text-rose-600 focus:ring-rose-500"
-                />
-                <span className="text-xs font-semibold text-zinc-800">
-                  Show Original
-                </span>
-              </label>
+              <span className="text-[11px] font-medium text-zinc-600">
+                Drag slider below preview to compare Whitened vs Original
+              </span>
             </div>
 
             <div className="mt-3 pt-2">
@@ -1175,6 +1206,22 @@ export default function PhotoSignatureResizer({
                   ? "Drop your thumb or finger impression here — or paste (Ctrl+V) directly"
                   : t.dropText
               }
+              sampleActionLabel={
+                isAutoWhitenPreset
+                  ? "No signature handy? Try with a sample signature"
+                  : "No photo handy? Try with a sample photo"
+              }
+              onSampleClick={() => {
+                const sampleKind =
+                  isThumbOrFinger && !isSignaturePreset
+                    ? "thumb"
+                    : isAutoWhitenPreset
+                      ? "signature"
+                      : "photo";
+                createSampleFile(sampleKind)
+                  .then((f) => handleFile(f))
+                  .catch((err) => setUploadError(err.message));
+              }}
               supportText={`Supports JPG, PNG, WebP up to 25 MB • Fits ${activeSpec.widthPx}×${activeSpec.heightPx} px (${activeSpec.minKB}–${activeSpec.maxKB} KB)`}
               onClick={() => fileInputRef.current?.click()}
               onFiles={(file) => handleFile(file)}
@@ -1340,30 +1387,31 @@ export default function PhotoSignatureResizer({
                 </div>
 
                 {/* Output Image Stage */}
-                <div className="mt-3 flex min-h-56 flex-col items-center justify-center rounded-lg border border-[#F3E4E7] bg-[#FAF8F8] p-4">
-                  {isAutoWhitenPreset && showOriginal && sourceUrl ? (
-                    <>
-                      <img
-                        src={sourceUrl}
-                        alt={`Raw original upload for ${activeSpec.exam} ${activeSpec.docType}`}
-                        className="max-h-56 max-w-full rounded border border-[#F3E4E7] object-contain"
-                      />
-                      <p className="mt-2 text-center text-[11px] font-medium text-rose-700">
-                        Showing raw original — whitened #FFFFFF version is ready for download.
-                      </p>
-                    </>
-                  ) : outputResult ? (
-                    <img
-                      src={outputResult.url}
-                      alt={`Processed ${activeSpec.exam} ${activeSpec.docType}`}
-                      className="max-h-60 max-w-full rounded border border-[#F3E4E7] object-contain"
+                {isAutoWhitenPreset && outputResult ? (
+                  <div className="mt-3">
+                    <BeforeAfterSplitPreview
+                      whitenedUrl={outputResult.url}
+                      originalUrl={outputResult.originalPreviewUrl || sourceUrl}
+                      alt={`${activeSpec.exam} ${activeSpec.docType}`}
+                      heightClass="h-56"
+                      onFullOriginalChange={(full) => setShowOriginal(full)}
                     />
-                  ) : (
-                    <span className="text-xs text-zinc-600">
-                      Rendering preview...
-                    </span>
-                  )}
-                </div>
+                  </div>
+                ) : (
+                  <div className="mt-3 flex min-h-56 flex-col items-center justify-center rounded-lg border border-[#F3E4E7] bg-[#FAF8F8] p-4">
+                    {outputResult ? (
+                      <img
+                        src={outputResult.url}
+                        alt={`Processed ${activeSpec.exam} ${activeSpec.docType}`}
+                        className="max-h-60 max-w-full rounded border border-[#F3E4E7] object-contain"
+                      />
+                    ) : (
+                      <span className="text-xs text-zinc-600">
+                        Rendering preview...
+                      </span>
+                    )}
+                  </div>
+                )}
 
                 {/* Validation Badge */}
                 <div className="mt-3">
@@ -1418,7 +1466,15 @@ export default function PhotoSignatureResizer({
                     </button>
                   </span>
                   <code className="rounded border border-[#F3E4E7] bg-[#FAF8F8] px-2 py-0.5 font-mono font-bold text-zinc-900">
-                    {smartFilename}
+                    {outputResult
+                      ? formatExportFilename(
+                          activeSpec,
+                          outputResult.sizeKB,
+                          activeSpec.widthPx,
+                          activeSpec.heightPx,
+                          activeSpec.format || "jpg"
+                        )
+                      : smartFilename}
                   </code>
 
                   {showFilenameTip && (
@@ -1437,27 +1493,36 @@ export default function PhotoSignatureResizer({
                   )}
                 </div>
 
-                {outputResult ? (
-                  <a
-                    href={outputResult.url}
-                    download={smartFilename}
-                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-rose-600 px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-rose-700"
-                  >
-                    <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                    <span>
-                      {lang === "hi"
-                        ? `${t.downloadBtn} (${smartFilename})`
-                        : `Download ${smartFilename}`}
-                    </span>
-                  </a>
-                ) : (
+                {outputResult ? (() => {
+                  const exportFilename = formatExportFilename(
+                    activeSpec,
+                    outputResult.sizeKB,
+                    activeSpec.widthPx,
+                    activeSpec.heightPx,
+                    activeSpec.format || "jpg"
+                  );
+                  return (
+                    <a
+                      href={outputResult.url}
+                      download={exportFilename}
+                      className="flex w-full items-center justify-center gap-2 rounded-lg bg-rose-600 px-5 py-3.5 font-mono tabular-nums text-xs font-bold text-white transition-colors hover:bg-rose-700 sm:text-sm"
+                    >
+                      <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                      <span className="truncate">
+                        {lang === "hi"
+                          ? `${t.downloadBtn} (${exportFilename})`
+                          : `Download ${exportFilename}`}
+                      </span>
+                    </a>
+                  );
+                })() : (
                   <button
                     type="button"
                     disabled
-                    className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-zinc-200 px-5 py-3.5 text-sm font-bold text-zinc-500"
+                    className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-zinc-200 px-5 py-3.5 font-mono tabular-nums text-xs font-bold text-zinc-500 sm:text-sm"
                   >
                     <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                    <span>
+                    <span className="truncate">
                       {lang === "hi"
                         ? `${t.downloadBtn} (${smartFilename})`
                         : `Download ${smartFilename}`}

@@ -1,4 +1,4 @@
-import { Loader2, CheckCircle2, AlertTriangle } from "lucide-react";
+import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 
 /**
  * Shared clickable "Select Exam Preset" strip used across all 5 PDF Problem sub-tools.
@@ -133,7 +133,7 @@ export function PdfResultBadge({ hitTarget, sizeKB, limitText }) {
   if (hitTarget) {
     return (
       <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
-        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" strokeWidth={1.5} aria-hidden="true" />
         <span>
           Valid: {sizeKB} KB ({limitText})
         </span>
@@ -142,7 +142,7 @@ export function PdfResultBadge({ hitTarget, sizeKB, limitText }) {
   }
   return (
     <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900">
-      <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
       <span>
         Best achieved: {sizeKB} KB ({limitText})
       </span>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AlertTriangle, Check, Download, UploadCloud } from "lucide-react";
+import { AlertCircle, CheckCircle2, Download, Upload } from "lucide-react";
 
 const ROSE_DROPZONE_THEME = {
   borderHover:
@@ -61,7 +61,11 @@ export function SmallpdfDropzone({
           compact ? "h-12 w-12" : "h-14 w-14"
         }`}
       >
-        <UploadCloud className={compact ? "h-6 w-6" : "h-7 w-7"} aria-hidden="true" />
+        <Upload
+          className={compact ? "h-5 w-5 shrink-0" : "h-6 w-6 shrink-0"}
+          strokeWidth={1.5}
+          aria-hidden="true"
+        />
       </div>
 
       {selectedTitle && (
@@ -150,9 +154,9 @@ export function FormAcceptanceCard({
             className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white shadow-xs ${iconTheme}`}
           >
             {status === "safe" ? (
-              <Check className="h-4.5 w-4.5 stroke-[3]" aria-hidden="true" />
+              <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
             ) : (
-              <AlertTriangle className="h-4.5 w-4.5" aria-hidden="true" />
+              <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
             )}
           </div>
           <div className="min-w-0 flex-1 space-y-0.5">
@@ -170,7 +174,7 @@ export function FormAcceptanceCard({
             download={downloadFilename || undefined}
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-rose-600 px-5 py-3 text-sm font-bold text-white shadow-md shadow-rose-200/50 transition-all hover:bg-rose-700"
           >
-            <Download className="h-4 w-4" aria-hidden="true" />
+            <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
             <span>{downloadText}</span>
           </a>
         )}

@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Cropper from "react-easy-crop";
 import {
-  AlertTriangle,
-  Calendar,
+  AlertCircle,
   Camera,
   Download,
   Eye,
@@ -12,7 +11,8 @@ import {
   RotateCw,
   SlidersHorizontal,
   Sparkles,
-  UploadCloud,
+  Type,
+  Upload,
   ZoomIn,
   ZoomOut,
   Languages,
@@ -480,7 +480,7 @@ export default function PhotoSignatureResizer({
           className="flex items-start gap-3 rounded-xl border-2 border-amber-300 bg-amber-50 p-4 text-amber-950 shadow-sm"
         >
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-200/80 text-amber-900">
-            <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+            <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
           </div>
           <div className="min-w-0">
             <p className="text-xs font-bold tracking-wide text-amber-900 uppercase">
@@ -553,7 +553,7 @@ export default function PhotoSignatureResizer({
                 onClick={() => fileInputRef.current?.click()}
                 className="inline-flex w-fit items-center gap-1.5 rounded-2xl border border-rose-200 bg-rose-50/60 px-3.5 py-2 text-xs font-semibold text-rose-800 hover:bg-rose-100"
               >
-                <UploadCloud className="h-3.5 w-3.5" aria-hidden="true" />
+                <Upload className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                 <span>Change Image</span>
               </button>
             )}
@@ -774,13 +774,14 @@ export default function PhotoSignatureResizer({
           <div className="mt-4 rounded-2xl border border-rose-200/80 bg-rose-50/45 p-3.5 sm:p-4">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-2">
-                <Sparkles
+                <SlidersHorizontal
                   className="mt-0.5 h-4 w-4 shrink-0 text-rose-600"
+                  strokeWidth={1.5}
                   aria-hidden="true"
                 />
                 <div>
                   <span className="text-xs font-bold text-slate-900">
-                    ✨ Auto Paper Whitening{" "}
+                    Auto Paper Whitening{" "}
                     <span className="ml-1 inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-700">
                       Auto-Applied on Upload
                     </span>
@@ -861,13 +862,14 @@ export default function PhotoSignatureResizer({
             <div className="mt-4 rounded-2xl border border-rose-200/80 bg-rose-50/45 p-3.5 sm:p-4">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-2">
-                  <Sparkles
+                  <SlidersHorizontal
                     className="mt-0.5 h-4 w-4 shrink-0 text-rose-600"
+                    strokeWidth={1.5}
                     aria-hidden="true"
                   />
                   <div>
                     <span className="text-xs font-bold text-slate-900">
-                      ✨ {t.cleanWhiteBg}
+                      {t.cleanWhiteBg}
                     </span>
                     <p className="text-[11px] text-slate-600">
                       {t.cleanWhiteBgSub}
@@ -923,8 +925,9 @@ export default function PhotoSignatureResizer({
           <div className="mt-4 rounded-2xl border border-rose-100 bg-rose-50/35 p-3.5 sm:p-4">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2">
-                <Calendar
+                <Type
                   className="h-4 w-4 shrink-0 text-rose-600"
+                  strokeWidth={1.5}
                   aria-hidden="true"
                 />
                 <div>
@@ -1136,8 +1139,8 @@ export default function PhotoSignatureResizer({
                     onClick={() => setCameraOpen(true)}
                     className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-rose-200 bg-white px-6 py-4 text-sm font-bold text-rose-700 transition-colors hover:bg-rose-50"
                   >
-                    <Camera className="h-4.5 w-4.5 shrink-0 text-rose-600" aria-hidden="true" />
-                    <span>📸 {t.takePhotoGuide}</span>
+                    <Camera className="h-4 w-4 shrink-0 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
+                    <span>{t.takePhotoGuide}</span>
                   </button>
                 )}
             </SmallpdfDropzone>
@@ -1333,10 +1336,10 @@ export default function PhotoSignatureResizer({
                       }}
                       resultLabel={
                         outputResult.status === "safe"
-                          ? `✓ ${outputResult.sizeKB} KB (${t.compliant} • ${activeSpec.minKB}–${activeSpec.maxKB} KB)`
+                          ? `${outputResult.sizeKB} KB (${t.compliant} • ${activeSpec.minKB}–${activeSpec.maxKB} KB)`
                           : outputResult.status === "too_low"
-                            ? `⚠️ ${outputResult.sizeKB} KB is too small (Min: ${activeSpec.minKB} KB) — Auto-adjusting quality to pass portal checks`
-                            : `⚠️ ${outputResult.sizeKB} KB exceeds max ${activeSpec.maxKB} KB limit`
+                            ? `${outputResult.sizeKB} KB is too small (Min: ${activeSpec.minKB} KB) — Auto-adjusting quality to pass portal checks`
+                            : `${outputResult.sizeKB} KB exceeds max ${activeSpec.maxKB} KB limit`
                       }
                       metaLine={`${activeSpec.dpi} DPI JFIF • JPEG Quality ${Math.round(outputResult.quality * 100)}%${
                         outputResult.wasPadded
@@ -1391,7 +1394,7 @@ export default function PhotoSignatureResizer({
                     download={activeSpec.autoFilename}
                     className="flex w-full items-center justify-center gap-2 rounded-2xl bg-rose-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-rose-200/50 transition-all hover:bg-rose-700"
                   >
-                    <Download className="h-4 w-4" aria-hidden="true" />
+                    <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                     <span>
                       {lang === "hi"
                         ? `${t.downloadBtn} (${activeSpec.autoFilename})`
@@ -1404,7 +1407,7 @@ export default function PhotoSignatureResizer({
                     disabled
                     className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-2xl bg-slate-200 px-5 py-3.5 text-sm font-bold text-slate-500"
                   >
-                    <Download className="h-4 w-4" aria-hidden="true" />
+                    <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                     <span>
                       {lang === "hi"
                         ? `${t.downloadBtn} (${activeSpec.autoFilename})`

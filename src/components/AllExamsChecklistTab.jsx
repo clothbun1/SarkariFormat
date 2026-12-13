@@ -5,7 +5,7 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Layers,
-  Lock,
+  ShieldCheck,
   Printer,
   RotateCcw,
   Search,
@@ -204,7 +204,7 @@ export default function AllExamsChecklistTab({
             role="status"
             className="inline-flex w-fit items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-medium text-rose-700 print:hidden"
           >
-            <Lock className="h-3.5 w-3.5 shrink-0 text-rose-600" aria-hidden="true" />
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
             <span>Saved locally in your browser</span>
           </div>
         </div>
@@ -274,6 +274,7 @@ export default function AllExamsChecklistTab({
             <div className="relative sm:col-span-5">
               <Search
                 className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+                strokeWidth={1.5}
                 aria-hidden="true"
               />
               <input

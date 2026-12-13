@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Lock, Sparkles } from "lucide-react";
+import { ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { compressPdfFile } from "../../utils/pdfTools";
 import { ExamPresetStrip, PdfProgressBar } from "./PdfUiShared";
 import { FormAcceptanceCard, SmallpdfDropzone } from "../SmallpdfDropzone";
@@ -204,7 +204,7 @@ export default function CompressPdfTool({
       {lockedPreset ? (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-rose-200 bg-rose-50/60 px-4 py-3">
           <div className="flex items-center gap-2 text-xs font-bold text-rose-900">
-            <Lock className="h-3.5 w-3.5 shrink-0 text-rose-600" aria-hidden="true" />
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
             <span>{lockedPreset.bannerLabel || lockedPreset.label}</span>
           </div>
           <span className="rounded-full border border-rose-200 bg-white px-3 py-1 font-mono text-[11px] font-bold text-rose-700">
@@ -224,7 +224,7 @@ export default function CompressPdfTool({
       {/* Grayscale Document Enhance Toggle */}
       <div className="flex flex-col gap-2 rounded-xl border border-rose-100 bg-white p-3.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-2">
-          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" aria-hidden="true" />
+          <SlidersHorizontal className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
           <div>
             <p className="text-xs font-bold text-slate-900">
               Grayscale / Document Enhance
@@ -301,7 +301,7 @@ export default function CompressPdfTool({
           isValid={result.hitTarget}
           resultLabel={
             result.hitTarget
-              ? `✓ ${result.compressedKB} KB (100% Portal Compliant)`
+              ? `${result.compressedKB} KB (100% Portal Compliant)`
               : `Best achieved: ${result.compressedKB} KB (${limitText})`
           }
           metaLine={`Original: ${result.originalKB} KB • Compressed: ${result.compressedKB} KB • ${result.pageCount} page(s)`}

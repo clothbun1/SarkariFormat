@@ -91,8 +91,9 @@ function HeroSection({ searchQuery, onSearchChange }) {
           role="status"
           className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-3.5 py-1.5 text-xs font-semibold text-rose-700 shadow-xs"
         >
-          <span
-            className="h-2 w-2 rounded-full bg-rose-500 animate-pulse"
+          <ShieldCheck
+            className="h-3.5 w-3.5 shrink-0 text-rose-600"
+            strokeWidth={1.5}
             aria-hidden="true"
           />
           <span>{t.heroTag}</span>
@@ -113,7 +114,8 @@ function HeroSection({ searchQuery, onSearchChange }) {
         <div className="mx-auto mt-6 max-w-2xl">
           <div className="relative">
             <Search
-              className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-rose-400"
+              className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-rose-400"
+              strokeWidth={1.5}
               aria-hidden="true"
             />
             <input
@@ -402,7 +404,7 @@ function BpscRouteView({ onOpenHindiHelper }) {
   return (
     <>
       <div className="space-y-4">
-        <div className="rounded-3xl border border-slate-200/70 bg-white p-5 shadow-xs sm:p-6">
+        <div className="rounded-3xl border border-rose-100 bg-white p-5 shadow-xs sm:p-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -410,7 +412,7 @@ function BpscRouteView({ onOpenHindiHelper }) {
                   State PCS • Official BPSC Workspace
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                   <span>Verified 2026/2027 Rules</span>
                 </span>
               </div>

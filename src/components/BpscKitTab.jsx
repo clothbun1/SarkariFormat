@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Cropper from "react-easy-crop";
 import {
-  AlertTriangle,
+  AlertCircle,
   CheckCircle2,
   Crop,
   Download,
   FileUp,
   ImagePlus,
   Loader2,
-  Lock,
+  ShieldCheck,
   RefreshCw,
-  Sparkles,
+  SlidersHorizontal,
   Languages,
 } from "lucide-react";
 import {
@@ -382,7 +382,7 @@ function BpscSignatureCard({
           <div className="space-y-2 rounded-xl border border-rose-200/80 bg-rose-50/45 p-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-800">
-                <Sparkles className="h-3.5 w-3.5 text-rose-600" aria-hidden="true" />
+                <SlidersHorizontal className="h-3.5 w-3.5 shrink-0 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
                 <span>Auto-Whitened #FFFFFF</span>
               </span>
               <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-slate-700 select-none">
@@ -442,7 +442,7 @@ function BpscSignatureCard({
             download={filename}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-rose-200/50 transition-colors hover:bg-rose-700"
           >
-            <Download className="h-4 w-4" aria-hidden="true" />
+            <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
             <span>Download {filename}</span>
           </a>
         </div>
@@ -553,7 +553,7 @@ function BpscPdfCompressCard({ onProcessedOutput = null }) {
         {/* Grayscale Document Enhance Toggle */}
         <label className="mt-3 flex cursor-pointer items-center justify-between rounded-2xl border border-rose-200 bg-rose-50/40 px-3.5 py-2.5 text-xs">
           <span className="inline-flex items-center gap-1.5 font-semibold text-slate-700">
-            <Sparkles className="h-3.5 w-3.5 text-rose-600" aria-hidden="true" />
+            <SlidersHorizontal className="h-4 w-4 shrink-0 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
             <span>Grayscale Text Enhance</span>
           </span>
           <input
@@ -611,7 +611,7 @@ function BpscPdfCompressCard({ onProcessedOutput = null }) {
               isValid={result.hitTarget}
               resultLabel={
                 result.hitTarget
-                  ? `✓ ${result.compressedKB} KB (100% Portal Compliant)`
+                  ? `${result.compressedKB} KB (100% Portal Compliant)`
                   : `Best achieved: ${result.compressedKB} KB (Max 100 KB)`
               }
               metaLine={`${result.originalKB} KB → ${result.compressedKB} KB • ${result.pageCount} page(s)`}
@@ -677,7 +677,7 @@ export default function BpscKitTab({
             role="status"
             className="inline-flex w-fit items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3.5 py-1.5 text-xs font-semibold text-rose-700"
           >
-            <Lock className="h-3.5 w-3.5 shrink-0 text-rose-600" aria-hidden="true" />
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
             <span>100% Private — Processed locally in your browser</span>
           </div>
         </div>
@@ -686,8 +686,9 @@ export default function BpscKitTab({
           role="note"
           className="mt-4 flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-950"
         >
-          <AlertTriangle
+          <AlertCircle
             className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+            strokeWidth={1.5}
             aria-hidden="true"
           />
           <p className="leading-relaxed font-medium">

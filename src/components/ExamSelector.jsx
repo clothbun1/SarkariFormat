@@ -214,6 +214,7 @@ export default function ExamSelector({
           <div className="relative flex-1">
             <Search
               className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-rose-400"
+              strokeWidth={1.5}
               aria-hidden="true"
             />
             <input
@@ -484,8 +485,9 @@ export default function ExamSelector({
                       {preset.widthPx}×{preset.heightPx}
                     </span>
                     {preset.verifiedYear && (
-                      <span className="rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
-                        ✓ {preset.verifiedYear}
+                      <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                        <CheckCircle2 className="h-3 w-3 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                        <span>{preset.verifiedYear}</span>
                       </span>
                     )}
                     {isSig && (

@@ -1,11 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
-  LayoutGrid,
-  FileCheck2,
-  Minimize2,
-  ClipboardCheck,
-  SlidersHorizontal,
   Sparkles,
   Languages,
   Download,
@@ -17,8 +12,6 @@ export const NAV_TABS = [
     id: "all-exams",
     to: "/",
     labelKey: "allTools",
-    icon: LayoutGrid,
-    iconColor: "text-rose-600",
     matchPaths: (pathname) =>
       pathname === "/" || pathname.startsWith("/category/"),
   },
@@ -26,8 +19,6 @@ export const NAV_TABS = [
     id: "bpsc-tools",
     to: "/bpsc",
     labelKey: "bpscTools",
-    icon: FileCheck2,
-    iconColor: "text-rose-500",
     matchPaths: (pathname) =>
       pathname === "/bpsc" ||
       pathname === "/bpsc-kit" ||
@@ -38,8 +29,6 @@ export const NAV_TABS = [
     id: "pdf-problem-solver",
     to: "/pdf",
     labelKey: "pdfSolver",
-    icon: Minimize2,
-    iconColor: "text-pink-600",
     matchPaths: (pathname) =>
       pathname === "/pdf" ||
       pathname.startsWith("/pdf-tools") ||
@@ -51,8 +40,6 @@ export const NAV_TABS = [
     id: "exam-checklist",
     to: "/checklist",
     labelKey: "checklist",
-    icon: ClipboardCheck,
-    iconColor: "text-rose-600",
     matchPaths: (pathname) => pathname.startsWith("/checklist"),
   },
 ];
@@ -67,7 +54,7 @@ function InstallAppButton({ onClick, compact = false }) {
         compact ? "px-2.5 py-1.5 text-xs" : "px-3 py-2 text-xs"
       }`}
     >
-      <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
       <span className="whitespace-nowrap">Install App</span>
     </button>
   );
@@ -116,7 +103,7 @@ export default function Navbar() {
         <div className="flex shrink-0 items-center justify-between gap-2.5">
           <Link to="/" className="group flex shrink-0 items-center gap-2.5">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 via-rose-600 to-pink-600 text-white shadow-md shadow-rose-200/60 transition-transform group-hover:scale-105">
-              <Sparkles className="h-4.5 w-4.5" aria-hidden="true" />
+              <Sparkles className="h-4.5 w-4.5" strokeWidth={1.5} aria-hidden="true" />
             </div>
             <div className="flex items-center gap-2 whitespace-nowrap">
               <span className="font-display text-lg font-extrabold tracking-tight text-slate-900 xl:text-xl">
@@ -140,20 +127,19 @@ export default function Navbar() {
               }
               className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-rose-700 transition-colors hover:bg-rose-100"
             >
-              <Languages className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <Languages className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
               <span>{t.langToggle}</span>
             </button>
 
             <NavLink
               to="/custom-resizer"
               aria-current={isCustomActive ? "page" : undefined}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs transition-colors ${
+              className={`inline-flex shrink-0 items-center rounded-xl border px-3 py-1.5 text-xs transition-colors ${
                 isCustomActive
                   ? "border-rose-200 bg-rose-100/80 font-semibold text-rose-800 shadow-2xs"
                   : "border-rose-200/80 bg-rose-50/40 font-medium text-slate-700 hover:border-rose-300 hover:bg-rose-100/60 hover:text-rose-800"
               }`}
             >
-              <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{t.customResizer}</span>
             </NavLink>
           </div>
@@ -166,7 +152,6 @@ export default function Navbar() {
             className="flex flex-1 items-center gap-1 overflow-x-auto pb-0.5 lg:overflow-visible lg:pb-0"
           >
             {NAV_TABS.map((tab) => {
-              const Icon = tab.icon;
               const isMatched = tab.matchPaths(pathname);
               return (
                 <NavLink
@@ -176,17 +161,13 @@ export default function Navbar() {
                   aria-current={isMatched ? "page" : undefined}
                   className={({ isActive }) => {
                     const active = isActive || isMatched;
-                    return `inline-flex shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs transition-all xl:px-3 xl:text-[13px] ${
+                    return `inline-flex shrink-0 items-center rounded-xl px-3 py-2 text-xs transition-all xl:px-3.5 xl:text-[13px] ${
                       active
                         ? "border border-rose-200 bg-rose-100/80 font-semibold text-rose-800 shadow-2xs"
                         : "border border-transparent font-medium text-slate-600 hover:bg-rose-50/70 hover:text-rose-800"
                     }`;
                   }}
                 >
-                  <Icon
-                    className={`h-4 w-4 shrink-0 ${tab.iconColor}`}
-                    aria-hidden="true"
-                  />
                   <span className="whitespace-nowrap">{t[tab.labelKey]}</span>
                 </NavLink>
               );
@@ -200,13 +181,12 @@ export default function Navbar() {
             <NavLink
               to="/custom-resizer"
               aria-current={isCustomActive ? "page" : undefined}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs transition-colors ${
+              className={`inline-flex shrink-0 items-center rounded-xl border px-3 py-2 text-xs transition-colors ${
                 isCustomActive
                   ? "border-rose-200 bg-rose-100/80 font-semibold text-rose-800 shadow-2xs"
                   : "border-rose-200/80 bg-rose-50/40 font-semibold text-slate-700 hover:border-rose-300 hover:bg-rose-100/60 hover:text-rose-800"
               }`}
             >
-              <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span className="whitespace-nowrap">{t.customResizer}</span>
             </NavLink>
 
@@ -218,7 +198,7 @@ export default function Navbar() {
               }
               className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700 transition-colors hover:bg-rose-100"
             >
-              <Languages className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <Languages className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
               <span>{t.langToggle}</span>
             </button>
           </div>

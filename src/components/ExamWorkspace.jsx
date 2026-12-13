@@ -1,15 +1,14 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  AlertTriangle,
+  AlertCircle,
   Camera,
   CheckCircle2,
-  FileCheck2,
   FileText,
-  Hand,
+  Fingerprint,
   Layers,
-  Lock,
   PenTool,
+  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import {
@@ -35,28 +34,24 @@ function getTabMeta(docType = "") {
   const lower = docType.toLowerCase();
   if (lower.includes("thumb") || lower.includes("finger")) {
     return {
-      icon: Hand,
-      emoji: "🖐️",
+      icon: Fingerprint,
       accent: "text-amber-600",
     };
   }
   if (lower.includes("signature")) {
     return {
       icon: PenTool,
-      emoji: "✍️",
       accent: "text-rose-600",
     };
   }
   if (lower.includes("declaration")) {
     return {
       icon: FileText,
-      emoji: "📝",
       accent: "text-rose-600",
     };
   }
   return {
     icon: Camera,
-    emoji: "📷",
     accent: "text-pink-600",
   };
 }
@@ -156,11 +151,11 @@ export default function ExamWorkspace({
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-bold text-rose-700">
-                <Sparkles className="h-3 w-3" aria-hidden="true" />
+                <Sparkles className="h-3 w-3 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                 <span>{exam} Document Suite</span>
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" strokeWidth={1.5} aria-hidden="true" />
                 <span>Verified {verifiedYear}</span>
               </span>
               {mode === "preset" && currentPreset && (
@@ -207,8 +202,8 @@ export default function ExamWorkspace({
                   <span>← Change Exam</span>
                 </Link>
               ))}
-            <span className="inline-flex w-fit items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-[11px] font-semibold text-rose-700">
-              <Lock className="h-3 w-3" aria-hidden="true" />
+            <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-[11px] font-semibold text-rose-700">
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
               <span>100% Client-Side</span>
             </span>
           </div>
@@ -221,13 +216,14 @@ export default function ExamWorkspace({
             aria-label={`${exam} live webcam photo requirement`}
             className="mt-3.5 flex items-start gap-3 rounded-2xl border-2 border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-950 shadow-2xs sm:text-sm"
           >
-            <AlertTriangle
-              className="mt-0.5 h-5 w-5 shrink-0 text-amber-700"
+            <AlertCircle
+              className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+              strokeWidth={1.5}
               aria-hidden="true"
             />
             <div className="space-y-0.5">
               <p className="font-bold text-amber-950">
-                ⚠️ Live Webcam Photo Required: This portal captures your photo live during registration. Do not upload a photo file—proceed directly to your Signature or Document requirements below.
+                Live Webcam Photo Required: This portal captures your photo live during registration. Do not upload a photo file—proceed directly to your Signature or Document requirements below.
               </p>
             </div>
           </div>
@@ -238,8 +234,9 @@ export default function ExamWorkspace({
               aria-label={`${exam} portal notification guideline`}
               className="mt-3.5 flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/85 px-3.5 py-2.5 text-xs text-amber-950"
             >
-              <AlertTriangle
+              <AlertCircle
                 className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+                strokeWidth={1.5}
                 aria-hidden="true"
               />
               <p className="leading-relaxed font-medium">{portalNotice}</p>
@@ -265,7 +262,7 @@ export default function ExamWorkspace({
                   : "border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100"
               }`}
             >
-              <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <Layers className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
               <span>Dual Sign + 100 KB Kit</span>
             </button>
           )}
@@ -285,11 +282,11 @@ export default function ExamWorkspace({
 
             const content = (
               <>
-                <span aria-hidden="true">{meta.emoji}</span>
                 <Icon
-                  className={`hidden h-3.5 w-3.5 shrink-0 sm:inline-block ${
+                  className={`h-4 w-4 shrink-0 ${
                     active ? "text-white" : meta.accent
                   }`}
+                  strokeWidth={1.5}
                   aria-hidden="true"
                 />
                 <span>{preset.docType}</span>
@@ -304,9 +301,10 @@ export default function ExamWorkspace({
                 </span>
                 {isReady && (
                   <CheckCircle2
-                    className={`h-3.5 w-3.5 shrink-0 ${
+                    className={`h-4 w-4 shrink-0 ${
                       active ? "text-emerald-300" : "text-emerald-600"
                     }`}
+                    strokeWidth={1.5}
                     aria-label="Formatted"
                   />
                 )}
@@ -353,14 +351,14 @@ export default function ExamWorkspace({
                 : "border-rose-200/70 bg-rose-50/50 text-rose-800 hover:bg-rose-100"
             }`}
           >
-            <span aria-hidden="true">📄</span>
-            <FileCheck2 className="hidden h-3.5 w-3.5 shrink-0 sm:inline-block" aria-hidden="true" />
+            <FileText className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
             <span>{pdfConfig.tabLabel}</span>
             {formattedDocs.pdf && (
               <CheckCircle2
-                className={`h-3.5 w-3.5 shrink-0 ${
+                className={`h-4 w-4 shrink-0 ${
                   mode === "pdf" ? "text-emerald-200" : "text-emerald-600"
                 }`}
+                strokeWidth={1.5}
                 aria-label="Formatted"
               />
             )}

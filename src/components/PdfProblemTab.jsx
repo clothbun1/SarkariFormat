@@ -2,11 +2,11 @@ import { NavLink, useParams } from "react-router-dom";
 import {
   Combine,
   Crop,
-  FileImage,
+  FileText,
   Files,
   Image as ImageIcon,
   LayoutGrid,
-  Lock,
+  ShieldCheck,
   LockOpen,
   Minimize2,
   RotateCw,
@@ -30,7 +30,7 @@ export const PDF_TOOL_GROUPS = [
       { id: "compress", label: "Compress PDF", icon: Minimize2 },
       { id: "jpg-to-pdf", label: "JPG to PDF", icon: Files },
       { id: "merge", label: "Merge PDF", icon: Combine },
-      { id: "pdf-to-jpg", label: "PDF to JPG", icon: FileImage },
+      { id: "pdf-to-jpg", label: "PDF to JPG", icon: FileText },
       {
         id: "unlock",
         label: "Unlock PDF (e-Aadhaar / e-PAN)",
@@ -84,7 +84,7 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
             role="status"
             className="inline-flex w-fit items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3.5 py-1.5 text-xs font-semibold text-rose-700"
           >
-            <Lock className="h-3.5 w-3.5 shrink-0 text-rose-600" aria-hidden="true" />
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
             <span>100% Private — Processed locally in your browser.</span>
           </div>
         </div>
@@ -117,7 +117,7 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
                           : "border-rose-200/70 bg-rose-50/40 text-slate-700 hover:border-rose-400 hover:bg-rose-100/60 hover:text-rose-800"
                       }`}
                     >
-                      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <Icon className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                       {tool.shortLabel ? (
                         <>
                           <span className="sm:hidden">{tool.shortLabel}</span>

@@ -5,10 +5,9 @@ import {
   Keyboard,
   Languages,
   RefreshCw,
-  Sliders,
-  Sparkles,
+  SlidersHorizontal,
   Undo2,
-  UploadCloud,
+  Upload,
 } from "lucide-react";
 import { compressCanvasToSpec, loadImage } from "../utils/imageProcessor";
 import { cleanSignatureBackground } from "../utils/signatureCleaner";
@@ -395,8 +394,9 @@ export default function UpssscSignatureHelper({ activeSpec }) {
                   : "border-rose-300 bg-rose-50/40 hover:border-rose-500 hover:bg-rose-50/80"
               }`}
             >
-              <UploadCloud
-                className="h-6 w-6 text-rose-600"
+              <Upload
+                className="h-6 w-6 shrink-0 text-rose-600"
+                strokeWidth={1.5}
                 aria-hidden="true"
               />
               <p className="mt-2 text-xs font-bold text-slate-900">
@@ -428,7 +428,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
                   className="h-3.5 w-3.5 rounded border-rose-400 text-rose-600"
                 />
                 <span>
-                  🔤 Type in English (Auto-converts to Hindi on Space/Enter)
+                  Type in English (Auto-converts to Hindi on Space/Enter)
                 </span>
               </label>
             </div>
@@ -554,8 +554,9 @@ export default function UpssscSignatureHelper({ activeSpec }) {
                   onChange={(e) => setCleanBackground(e.target.checked)}
                   className="h-4 w-4 rounded border-rose-300 text-rose-600"
                 />
-                <Sparkles
-                  className="h-3.5 w-3.5 text-rose-600"
+                <SlidersHorizontal
+                  className="h-4 w-4 shrink-0 text-rose-600"
+                  strokeWidth={1.5}
                   aria-hidden="true"
                 />
                 <span>Clean Background (pure black-on-white scan)</span>
@@ -566,7 +567,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
               <div>
                 <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
                   <span className="inline-flex items-center gap-1">
-                    <Sliders className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                    <SlidersHorizontal className="h-4 w-4 shrink-0 text-slate-400" strokeWidth={1.5} aria-hidden="true" />
                     <span>Signature Size</span>
                   </span>
                   <span className="font-mono">{signatureScale}%</span>
@@ -677,7 +678,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
                 download={outputFilename}
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-rose-200/50 transition-colors hover:bg-rose-700"
               >
-                <Download className="h-4 w-4" aria-hidden="true" />
+                <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                 <span>Download JPG</span>
               </a>
             ) : (
@@ -686,7 +687,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
                 disabled
                 className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-200 px-4 py-2.5 text-sm font-bold text-slate-500"
               >
-                <Download className="h-4 w-4" aria-hidden="true" />
+                <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                 <span>Download JPG</span>
               </button>
             )}

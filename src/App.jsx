@@ -155,18 +155,25 @@ function ResizerRouteView({
 }) {
   const { t } = useLanguage();
   const { categorySlug } = useParams();
-  const [selectedPreset, setSelectedPreset] = useState(null);
+  const { pathname } = useLocation();
+  const [selectedPresetState, setSelectedPresetState] = useState(null);
   const [heroSearchQuery, setHeroSearchQuery] = useState("");
   const workspaceRef = useRef(null);
   const categoryId = categorySlug ? categorySlugToId(categorySlug) : null;
   const isInvalidCategory = Boolean(categorySlug && !categoryId);
 
-  // Clear any in-page selection when browsing root or category directories cleanly
+  const selectedPreset = useMemo(() => {
+    if (isCustomRoute) {
+      return { id: CUSTOM_PRESET_ID };
+    }
+    if (selectedPresetState?.pathname === pathname) {
+      return selectedPresetState.preset;
+    }
+    return null;
+  }, [isCustomRoute, selectedPresetState, pathname]);
+
   useEffect(() => {
-    if (!isCustomRoute) {
-      setSelectedPreset(null);
-    } else {
-      setSelectedPreset({ id: CUSTOM_PRESET_ID });
+    if (isCustomRoute) {
       requestAnimationFrame(() => {
         workspaceRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
@@ -330,7 +337,7 @@ function ResizerRouteView({
             onOpenHindiHelper={onOpenHindiHelper}
             customConfig={customConfig}
             onCustomConfigChange={onCustomConfigChange}
-            onChangeExam={() => setSelectedPreset(null)}
+            onChangeExam={() => setSelectedPresetState(null)}
           />
         ) : (
           <section

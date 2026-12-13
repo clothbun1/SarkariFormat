@@ -35,13 +35,14 @@ function isChunkLoadError(error) {
 export default class ErrorBoundary extends Component {
   constructor(props) {
     super(props);
-    this.state = { hasError: false, isOfflineChunkError: false };
+    this.state = { hasError: false, isOfflineChunkError: false, error: null };
   }
 
   static getDerivedStateFromError(error) {
     return {
       hasError: true,
       isOfflineChunkError: isChunkLoadError(error),
+      error,
     };
   }
 
@@ -53,6 +54,7 @@ export default class ErrorBoundary extends Component {
 
   render() {
     if (this.state.hasError) {
+      const errorMessage = this.state.error?.message;
       return (
         <div className="flex min-h-screen items-center justify-center bg-[#FAF8F8] px-4 text-zinc-900">
           <div className="w-full max-w-md rounded-xl border border-[#F3E4E7] bg-white p-6 text-center">
@@ -66,6 +68,11 @@ export default class ErrorBoundary extends Component {
                 ? "A newer version of SarkariFormat was deployed or your connection dropped before this tool finished loading."
                 : "An unexpected error occurred while rendering this page."}
             </p>
+            {errorMessage && (
+              <pre className="mt-3 max-h-32 overflow-auto rounded-lg border border-[#F3E4E7] bg-[#FAF8F8] px-3 py-2 text-left font-mono text-xs break-words whitespace-pre-wrap text-rose-700">
+                {errorMessage}
+              </pre>
+            )}
             <button
               type="button"
               onClick={() => window.location.reload()}

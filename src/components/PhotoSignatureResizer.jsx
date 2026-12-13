@@ -75,7 +75,7 @@ function getFilenameTooltip(spec) {
 }
 
 export default function PhotoSignatureResizer({
-  activeSpec,
+  activeSpec: rawActiveSpec,
   onOpenHindiHelper,
   customConfig = null,
   onCustomConfigChange = null,
@@ -83,6 +83,34 @@ export default function PhotoSignatureResizer({
   onChangeExam = null,
   embedded = false,
 }) {
+  const activeSpec = useMemo(
+    () => ({
+      id: CUSTOM_PRESET_ID,
+      category: "Custom",
+      exam: "Custom Size",
+      docType: "Document",
+      widthPx: 350,
+      heightPx: 450,
+      dpi: 200,
+      minKB: 10,
+      maxKB: 50,
+      targetKB: 35,
+      autoFilename: "resized-document.jpg",
+      ...(rawActiveSpec || {}),
+      exam: rawActiveSpec?.exam || "Custom Size",
+      docType: rawActiveSpec?.docType || "Document",
+      widthPx: Number(rawActiveSpec?.widthPx) || 350,
+      heightPx: Number(rawActiveSpec?.heightPx) || 450,
+      dpi: Number(rawActiveSpec?.dpi) || 200,
+      minKB:
+        rawActiveSpec?.minKB != null && Number.isFinite(Number(rawActiveSpec.minKB))
+          ? Number(rawActiveSpec.minKB)
+          : 10,
+      maxKB: Number(rawActiveSpec?.maxKB) || 50,
+      autoFilename: rawActiveSpec?.autoFilename || "resized-document.jpg",
+    }),
+    [rawActiveSpec]
+  );
   const fileInputRef = useRef(null);
   const cropContainerRef = useRef(null);
   const previousOutputUrlRef = useRef(null);

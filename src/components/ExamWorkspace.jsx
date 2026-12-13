@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   AlertCircle,
@@ -66,57 +66,62 @@ export default function ExamWorkspace({
   onChangeExam = null,
   onOpenHindiHelper,
 }) {
-  const presets = useMemo(() => getExamGroupPresets(exam), [exam]);
+  const safeExam = exam || "Exam";
+  const presets = useMemo(() => getExamGroupPresets(safeExam) || [], [safeExam]);
   const livePhotoPreset = useMemo(
-    () => presets.find((p) => p.livePhotoOnly) || null,
+    () => presets.find((p) => p?.livePhotoOnly) || null,
     [presets]
   );
   const isLivePhotoExam = Boolean(livePhotoPreset);
   const visiblePresets = useMemo(
-    () => presets.filter((p) => !p.livePhotoOnly),
+    () => presets.filter((p) => p && !p.livePhotoOnly),
     [presets]
   );
   const pdfConfig = useMemo(
-    () => getExamPdfConfig(exam, category),
-    [exam, category]
+    () => getExamPdfConfig(safeExam, category) || {},
+    [safeExam, category]
   );
-  const isBpsc = exam.startsWith("BPSC");
+  const isBpsc = safeExam.startsWith("BPSC");
   const portalUrl = useMemo(
-    () => getPortalUrl(exam, category),
-    [exam, category]
+    () => getPortalUrl(safeExam, category) || "",
+    [safeExam, category]
   );
   const portalNotice = useMemo(
     () =>
       presets.find((p) => !p.livePhotoOnly && p.portalNotice)?.portalNotice ||
-      getPortalNotice(exam),
-    [presets, exam]
+      getPortalNotice(safeExam),
+    [presets, safeExam]
   );
   const verifiedYear = presets[0]?.verifiedYear || "2026/2027";
 
-  const [mode, setMode] = useState(initialMode);
-  const [localPresetId, setLocalPresetId] = useState(() => {
+  const contextKey = `${safeExam}|${activePresetId || ""}|${initialMode}`;
+  const [modeState, setModeState] = useState({
+    contextKey,
+    value: initialMode,
+  });
+  const mode =
+    modeState.contextKey === contextKey ? modeState.value : initialMode;
+
+  const defaultPresetId = useMemo(() => {
     const valid = visiblePresets.find((p) => p.id === activePresetId);
     return valid?.id || visiblePresets[0]?.id || null;
-  });
-  const [formattedDocs, setFormattedDocs] = useState({});
-
-  // Reset tracked formatted indicators when switching to a different exam
-  useEffect(() => {
-    setFormattedDocs({});
-  }, [exam]);
-
-  useEffect(() => {
-    setMode(initialMode);
-  }, [initialMode, exam, activePresetId]);
-
-  useEffect(() => {
-    const valid = visiblePresets.find((p) => p.id === activePresetId);
-    if (valid) {
-      setLocalPresetId(valid.id);
-    } else if (visiblePresets[0]?.id) {
-      setLocalPresetId(visiblePresets[0].id);
-    }
   }, [activePresetId, visiblePresets]);
+
+  const [localPresetState, setLocalPresetState] = useState({
+    contextKey,
+    value: defaultPresetId,
+  });
+  const localPresetId =
+    localPresetState.contextKey === contextKey
+      ? localPresetState.value
+      : defaultPresetId;
+
+  const [formattedDocsState, setFormattedDocsState] = useState({
+    exam: safeExam,
+    docs: {},
+  });
+  const formattedDocs =
+    formattedDocsState.exam === safeExam ? formattedDocsState.docs : {};
 
   const currentPreset = useMemo(() => {
     const targetId = inPlace ? localPresetId : activePresetId || localPresetId;
@@ -128,17 +133,24 @@ export default function ExamWorkspace({
   }, [inPlace, localPresetId, activePresetId, visiblePresets]);
 
   const handleSelectPresetTab = (preset) => {
-    setLocalPresetId(preset.id);
-    setMode("preset");
+    if (!preset?.id) return;
+    setLocalPresetState({ contextKey, value: preset.id });
+    setModeState({ contextKey, value: "preset" });
   };
 
-  const handleTrackOutput = useCallback((doc) => {
-    if (!doc?.key || !doc?.blob) return;
-    setFormattedDocs((prev) => ({
-      ...prev,
-      [doc.key]: doc,
-    }));
-  }, []);
+  const handleTrackOutput = useCallback(
+    (doc) => {
+      if (!doc?.key || !doc?.blob) return;
+      setFormattedDocsState((prev) => ({
+        exam: safeExam,
+        docs: {
+          ...(prev.exam === safeExam ? prev.docs : {}),
+          [doc.key]: doc,
+        },
+      }));
+    },
+    [safeExam]
+  );
 
   return (
     <section
@@ -255,7 +267,7 @@ export default function ExamWorkspace({
               type="button"
               role="tab"
               aria-selected={mode === "bpsc-kit"}
-              onClick={() => setMode("bpsc-kit")}
+              onClick={() => setModeState({ contextKey, value: "bpsc-kit" })}
               className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 mode === "bpsc-kit"
                   ? "border-rose-200 bg-rose-50 text-rose-700"
@@ -344,7 +356,7 @@ export default function ExamWorkspace({
             type="button"
             role="tab"
             aria-selected={mode === "pdf"}
-            onClick={() => setMode("pdf")}
+            onClick={() => setModeState({ contextKey, value: "pdf" })}
             className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
               mode === "pdf"
                 ? "border-rose-200 bg-rose-50 text-rose-700"

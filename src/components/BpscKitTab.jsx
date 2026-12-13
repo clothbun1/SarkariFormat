@@ -580,43 +580,8 @@ function BpscPdfCompressCard({ onProcessedOutput = null }) {
     runCompress(file, grayscaleEnhance);
   };
 
-  const handleCardPaste = useCallback(
-    (e) => {
-      const files = e.clipboardData?.files;
-      let pastedImage =
-        files && files.length > 0
-          ? Array.from(files).find((f) => f.type.startsWith("image/"))
-          : null;
-      if (!pastedImage && e.clipboardData?.items) {
-        for (const item of e.clipboardData.items) {
-          if (item.kind === "file" && item.type.startsWith("image/")) {
-            pastedImage = item.getAsFile();
-            if (pastedImage) break;
-          }
-        }
-      }
-      if (pastedImage) {
-        e.preventDefault();
-        e.stopPropagation();
-        handleFile(pastedImage);
-      }
-    },
-    [handleFile]
-  );
-
-  // Allow Ctrl+V image paste into the first empty signature card on the BPSC screen
-  useEffect(() => {
-    if (!autoPasteIfEmpty || sourceUrl) return undefined;
-    const onWindowPaste = (e) => handleCardPaste(e);
-    window.addEventListener("paste", onWindowPaste);
-    return () => window.removeEventListener("paste", onWindowPaste);
-  }, [autoPasteIfEmpty, sourceUrl, handleCardPaste]);
-
   return (
-    <article
-      onPaste={handleCardPaste}
-      className="flex flex-col justify-between py-5 first:pt-0 last:pb-0 lg:px-5 lg:py-0 lg:first:pl-0 lg:last:pr-0"
-    >
+    <article className="flex flex-col justify-between py-5 first:pt-0 last:pb-0 lg:px-5 lg:py-0 lg:first:pl-0 lg:last:pr-0">
       <div>
         <div className="flex items-start justify-between gap-2 border-b border-[#F3E4E7] pb-3.5">
           <div>

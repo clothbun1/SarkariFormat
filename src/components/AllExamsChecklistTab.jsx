@@ -58,17 +58,19 @@ export default function AllExamsChecklistTab({
   const navigate = useNavigate();
   const effectiveSelectedExamId = paramExamId || selectedExamId;
   const [checkedMap, setCheckedMap] = useState(loadSavedChecklistState);
-  const [viewMode, setViewMode] = useState(() =>
-    paramExamId ? "single" : "all"
-  ); // "single" | "all"
+  const defaultViewMode = paramExamId ? "single" : "all";
+  const [viewModeState, setViewModeState] = useState({
+    paramKey: paramExamId || "",
+    mode: defaultViewMode,
+  });
+  const viewMode =
+    viewModeState.paramKey === (paramExamId || "")
+      ? viewModeState.mode
+      : defaultViewMode;
+  const setViewMode = (mode) =>
+    setViewModeState({ paramKey: paramExamId || "", mode });
   const [categoryFilter, setCategoryFilter] = useState("ALL");
   const [searchQuery, setSearchQuery] = useState("");
-
-  useEffect(() => {
-    if (paramExamId) {
-      setViewMode("single");
-    }
-  }, [paramExamId]);
 
   useEffect(() => {
     try {
@@ -141,7 +143,7 @@ export default function AllExamsChecklistTab({
     let total = 0;
     let completed = 0;
     for (const grp of visibleChecklists) {
-      for (const item of grp.items) {
+      for (const item of grp?.items || []) {
         total += 1;
         if (checkedMap[item.id]) completed += 1;
       }
@@ -166,7 +168,7 @@ export default function AllExamsChecklistTab({
     setCheckedMap((prev) => {
       const next = { ...prev };
       for (const grp of visibleChecklists) {
-        for (const item of grp.items) {
+        for (const item of grp?.items || []) {
           delete next[item.id];
         }
       }

@@ -56,20 +56,22 @@ function getPresetTheme() {
 }
 
 function getFriendlySummary(preset) {
-  const isSignature = preset.docType.toLowerCase().includes("signature");
-  if (preset.specialFeature === "upsssc-hindi-sign") {
-    return `Dual English + Hindi signature strip (${preset.widthPx}×${preset.heightPx} px).`;
+  const isSignature = (preset?.docType || "").toLowerCase().includes("signature");
+  const w = preset?.widthPx || 350;
+  const h = preset?.heightPx || 450;
+  if (preset?.specialFeature === "upsssc-hindi-sign") {
+    return `Dual English + Hindi signature strip (${w}×${h} px).`;
   }
-  if (preset.specialFeature === "upsc-triple-sign") {
-    return `Stack 3 vertical signatures cleanly (${preset.widthPx}×${preset.heightPx} px).`;
+  if (preset?.specialFeature === "upsc-triple-sign") {
+    return `Stack 3 vertical signatures cleanly (${w}×${h} px).`;
   }
   if (isSignature) {
-    return `Whiten paper & fit ${preset.widthPx}×${preset.heightPx} px cleanly.`;
+    return `Whiten paper & fit ${w}×${h} px cleanly.`;
   }
-  if (preset.autoEnableNameDate) {
-    return `Add Name & Date strip + crop ${preset.widthPx}×${preset.heightPx} px.`;
+  if (preset?.autoEnableNameDate) {
+    return `Add Name & Date strip + crop ${w}×${h} px.`;
   }
-  return `Auto-crop & compress to ${preset.widthPx}×${preset.heightPx} px portrait.`;
+  return `Auto-crop & compress to ${w}×${h} px portrait.`;
 }
 
 export default function ExamSelector({

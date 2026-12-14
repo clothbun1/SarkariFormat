@@ -1,7 +1,9 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import {
+  ChevronDown,
   FileCheck2,
+  HelpCircle,
   Search,
   ShieldCheck,
   SlidersHorizontal,
@@ -9,6 +11,8 @@ import {
   X,
 } from "lucide-react";
 import Navbar from "./components/Navbar";
+import BackToTop from "./components/BackToTop";
+import CopyButton from "./components/CopyButton";
 import SponsorBanner from "./components/SponsorBanner";
 import ExamSelector from "./components/ExamSelector";
 import ExamWorkspace from "./components/ExamWorkspace";
@@ -28,6 +32,7 @@ import {
   convertToPx,
 } from "./data/examPresets";
 import { applyHomepageSeo, applySectionSeo } from "./utils/seoHelper";
+import { buildExamFaqs } from "./utils/examSeoContent";
 
 const PdfProblemTab = lazy(() => import("./components/PdfProblemTab"));
 const AllExamsChecklistTab = lazy(() =>
@@ -280,13 +285,22 @@ function ResizerRouteView({
                 <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
                   Custom Photo &amp; Signature Resizer (px, cm, mm)
                 </h1>
+                <p className="mt-1 text-xs font-medium text-stone-500">
+                  Verified for 2026–27 Guidelines • Updated Dec 2026
+                </p>
               </div>
-              <Link
-                to="/"
-                className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
-              >
-                <span>← Change Exam</span>
-              </Link>
+              <div className="flex flex-wrap items-center gap-2">
+                <CopyButton
+                  label="Copy Link"
+                  text="https://sarkariformat.com/custom-resizer"
+                />
+                <Link
+                  to="/"
+                  className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
+                >
+                  <span>← Change Exam</span>
+                </Link>
+              </div>
             </div>
           </div>
 
@@ -385,8 +399,20 @@ function ResizerRouteView({
   );
 }
 
+const BPSC_ROUTE_FAQS = buildExamFaqs({
+  exam: "BPSC (Bihar)",
+  docType: "Photograph & Dual Signatures",
+  widthPx: 300,
+  heightPx: 180,
+  dpi: 200,
+  minKB: 5,
+  maxKB: 20,
+  targetKB: 14,
+});
+
 function BpscRouteView({ onOpenHindiHelper }) {
   const { pathname } = useLocation();
+  const { t } = useLanguage();
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -396,7 +422,7 @@ function BpscRouteView({ onOpenHindiHelper }) {
         "Resize BPSC Photograph (250x250 px), English and Hindi signatures (300x180 px, 5-20 KB), and compress certificates under 100 KB A4 PDF for bpsconline.bihar.gov.in.",
       pathname: pathname || "/bpsc",
       imagePath: "/og/bpsc-dual-signature.png",
-      faqs: HOMEPAGE_FAQS,
+      faqs: BPSC_ROUTE_FAQS,
     });
   }, [pathname]);
 
@@ -420,6 +446,9 @@ function BpscRouteView({ onOpenHindiHelper }) {
               </h1>
               <p className="mt-1 text-xs text-stone-600 sm:text-sm">
                 Format your BPSC English &amp; Hindi Signatures and under-100 KB certificate PDFs cleanly inside one browser workspace.
+              </p>
+              <p className="mt-1 text-xs font-medium text-stone-500">
+                Verified for 2026–27 Guidelines • Updated Dec 2026
               </p>
             </div>
             <Link
@@ -445,7 +474,37 @@ function BpscRouteView({ onOpenHindiHelper }) {
         <AdSlot slotId="below-workspace" />
         <EmailSignupBar />
         <MockTestPromoSection />
-        <FaqSection />
+        <section
+          aria-labelledby="bpsc-faq-heading"
+          className="border-t border-stone-200 pt-8 print:hidden"
+        >
+          <div className="flex items-center gap-2 pb-4">
+            <HelpCircle className="h-4 w-4 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
+            <h2
+              id="bpsc-faq-heading"
+              className="text-base font-bold text-stone-900 sm:text-lg"
+            >
+              BPSC (Bihar) — {t.faqsTitle}
+            </h2>
+          </div>
+
+          <div className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
+            {BPSC_ROUTE_FAQS.map((item) => (
+              <details key={item.q} className="group p-4 sm:p-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold text-stone-900 sm:text-sm">
+                  <span>{item.q}</span>
+                  <ChevronDown
+                    className="h-4 w-4 shrink-0 text-stone-400 transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="mt-2 text-xs leading-relaxed text-stone-600">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
       </div>
     </>
   );
@@ -561,12 +620,22 @@ export default function App() {
   return (
     <LanguageProvider>
       <div className="min-h-screen bg-[#FAF8F5] text-stone-900">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-rose-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-md"
+      >
+        Skip to main content
+      </a>
       <Navbar />
       <div className="print:hidden">
         <SponsorBanner />
       </div>
 
-      <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto max-w-7xl space-y-6 px-4 py-6 focus:outline-none sm:px-6 sm:py-8"
+      >
         <Routes>
           <Route
             path="/"
@@ -728,6 +797,7 @@ export default function App() {
           />
         </Suspense>
       )}
+      <BackToTop />
       </div>
     </LanguageProvider>
   );

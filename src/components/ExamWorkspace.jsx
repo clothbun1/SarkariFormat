@@ -1,5 +1,6 @@
 import { Suspense, lazy, useCallback, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import CopyButton from "./CopyButton";
 import {
   AlertCircle,
   Camera,
@@ -66,6 +67,7 @@ export default function ExamWorkspace({
   onChangeExam = null,
   onOpenHindiHelper,
 }) {
+  const { pathname } = useLocation();
   const safeExam = exam || "Exam";
   const presets = useMemo(() => getExamGroupPresets(safeExam) || [], [safeExam]);
   const livePhotoPreset = useMemo(
@@ -171,16 +173,30 @@ export default function ExamWorkspace({
                 <span>Verified {verifiedYear}</span>
               </span>
               {mode === "preset" && currentPreset && (
-                <span className="inline-flex items-center rounded-full border border-stone-200 bg-[#FAF8F5] px-3 py-0.5 font-mono tabular-nums text-[11px] font-semibold text-stone-700">
-                  {currentPreset.widthPx} × {currentPreset.heightPx} px •{" "}
-                  {currentPreset.dpi} DPI • {currentPreset.minKB}–
-                  {currentPreset.maxKB} KB • JPG
-                </span>
+                <>
+                  <span className="inline-flex items-center rounded-full border border-stone-200 bg-[#FAF8F5] px-3 py-0.5 font-mono tabular-nums text-[11px] font-semibold text-stone-700">
+                    {currentPreset.widthPx} × {currentPreset.heightPx} px •{" "}
+                    {currentPreset.dpi} DPI • {currentPreset.minKB}–
+                    {currentPreset.maxKB} KB • JPG
+                  </span>
+                  <CopyButton
+                    label="Copy Specs"
+                    ariaLabel={`Copy ${safeExam} ${currentPreset.docType} specifications`}
+                    text={`${safeExam} ${currentPreset.docType}: ${currentPreset.widthPx}x${currentPreset.heightPx} px, ${currentPreset.dpi} DPI, ${currentPreset.minKB}-${currentPreset.maxKB} KB (JPG)`}
+                  />
+                </>
               )}
               {mode === "pdf" && (
-                <span className="inline-flex items-center rounded-full border border-stone-200 bg-[#FAF8F5] px-3 py-0.5 font-mono tabular-nums text-[11px] font-semibold text-stone-700">
-                  {pdfConfig.badge} • PDF
-                </span>
+                <>
+                  <span className="inline-flex items-center rounded-full border border-stone-200 bg-[#FAF8F5] px-3 py-0.5 font-mono tabular-nums text-[11px] font-semibold text-stone-700">
+                    {pdfConfig.badge} • PDF
+                  </span>
+                  <CopyButton
+                    label="Copy Specs"
+                    ariaLabel={`Copy ${safeExam} PDF specifications`}
+                    text={`${safeExam} PDF: ${pdfConfig.badge || "Under 100 KB"} (PDF)`}
+                  />
+                </>
               )}
             </div>
             <p className="mt-1 text-xs text-stone-600">
@@ -194,9 +210,23 @@ export default function ExamWorkspace({
                 {portalUrl.replace(/^https?:\/\//, "")}
               </a>
             </p>
+            <p className="mt-1 text-xs font-medium text-stone-500">
+              Verified for 2026–27 Guidelines • Updated Dec 2026
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <CopyButton
+              label="Copy Link"
+              ariaLabel={`Copy canonical link for ${safeExam}`}
+              text={
+                pathname && pathname !== "/"
+                  ? `https://sarkariformat.com${pathname.replace(/\/+$/, "")}`
+                  : currentPreset?.slug
+                    ? `https://sarkariformat.com/${currentPreset.slug}`
+                    : "https://sarkariformat.com"
+              }
+            />
             {showChangeExam &&
               (onChangeExam ? (
                 <button

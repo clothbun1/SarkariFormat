@@ -31,6 +31,7 @@ import { createSampleFile } from "../utils/sampleGenerator";
 import BeforeAfterSplitPreview from "./BeforeAfterSplitPreview";
 import UpssscSignatureHelper from "./UpssscSignatureHelper";
 import CameraCaptureModal from "./CameraCaptureModal";
+import CopyButton from "./CopyButton";
 import { FormAcceptanceCard, SmallpdfDropzone } from "./SmallpdfDropzone";
 
 function getTodayFormatted() {
@@ -627,6 +628,11 @@ export default function PhotoSignatureResizer({
             <p className="mt-1 text-xs font-semibold text-rose-700 sm:text-sm">
               {activeSpec.exam} — {activeSpec.docType}
             </p>
+            {!embedded && (
+              <p className="mt-1 text-xs font-medium text-stone-500">
+                Verified for 2026–27 Guidelines • Updated Dec 2026
+              </p>
+            )}
             {hasStrictMinFloor && (
               <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
                 <span>
@@ -679,9 +685,15 @@ export default function PhotoSignatureResizer({
               <span className="text-xs font-bold tracking-wide text-stone-700 uppercase">
                 Custom Dimensions, KB Bounds &amp; Output Filename
               </span>
-              <span className="inline-flex items-center rounded-full border border-stone-200 bg-[#FAF8F5] px-3 py-1 font-mono tabular-nums text-[11px] font-semibold text-stone-700">
-                {activeSpec.widthPx} × {activeSpec.heightPx} px • {activeSpec.dpi} DPI • {activeSpec.minKB}–{activeSpec.maxKB} KB • JPG
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center rounded-full border border-stone-200 bg-[#FAF8F5] px-3 py-1 font-mono tabular-nums text-[11px] font-semibold text-stone-700">
+                  {activeSpec.widthPx} × {activeSpec.heightPx} px • {activeSpec.dpi} DPI • {activeSpec.minKB}–{activeSpec.maxKB} KB • JPG
+                </span>
+                <CopyButton
+                  label="Copy Specs"
+                  text={`Custom Size: ${activeSpec.widthPx}x${activeSpec.heightPx} px, ${activeSpec.dpi} DPI, ${activeSpec.minKB}-${activeSpec.maxKB} KB (JPG)`}
+                />
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
@@ -1198,7 +1210,7 @@ export default function PhotoSignatureResizer({
 
         {/* Single-Line Compact Spec Pill Bar (official presets only) */}
         {!isCustomSpec && (
-          <div className="mt-5 flex justify-center">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
             <div className="inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-stone-200 bg-[#FAF8F5] px-4 py-1.5 font-mono text-xs font-medium text-stone-700 tabular-nums sm:text-sm">
               <span>
                 {activeSpec.widthPx} × {activeSpec.heightPx} px
@@ -1220,6 +1232,15 @@ export default function PhotoSignatureResizer({
               </span>
               <span className="uppercase">{activeSpec.format || "JPG"}</span>
             </div>
+            <CopyButton
+              label="Copy Specs"
+              ariaLabel={`Copy ${cleanExamLabel} ${activeSpec.docType} specifications`}
+              text={`${cleanExamLabel} ${activeSpec.docType}: ${activeSpec.widthPx}x${activeSpec.heightPx} px, ${activeSpec.dpi} DPI, ${
+                activeSpec.minKB > 0
+                  ? `${activeSpec.minKB}-${activeSpec.maxKB} KB`
+                  : `Under ${activeSpec.maxKB} KB`
+              } (${(activeSpec.format || "JPG").toUpperCase()})`}
+            />
           </div>
         )}
 

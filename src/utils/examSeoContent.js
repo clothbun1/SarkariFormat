@@ -13,6 +13,54 @@ export function getOgImagePath(slug) {
   return `/og/${slug}.png`;
 }
 
+export function buildExamFaqs(preset, options = {}) {
+  const examName = preset?.exam || "Government Exam";
+  const docType = preset?.docType || "Photograph & Signature";
+  const widthPx = preset?.widthPx || 350;
+  const heightPx = preset?.heightPx || 450;
+  const dpi = preset?.dpi || 200;
+  const minKB = preset?.minKB ?? 10;
+  const maxKB = preset?.maxKB ?? 50;
+  const targetKB = preset?.targetKB ?? Math.round((minKB + maxKB) / 2);
+  const cmLabel = formatCmDimensions(widthPx, heightPx, dpi);
+  const upperExam = examName.toUpperCase();
+
+  let specialRuleNote = "";
+  if (upperExam.includes("DSSSB")) {
+    specialRuleNote =
+      " Note that DSSSB also requires a 5×7 inch postcard photograph (480×672 px, 50–300 KB) showing the upper half of the body and separate Left/Right thumb impressions (110×140 px, 10–40 KB).";
+  } else if (upperExam.includes("BPSC")) {
+    specialRuleNote =
+      " BPSC Online also requires separate English and Hindi signatures (300×180 px, 5–20 KB each) and certificate PDFs compressed strictly under 100 KB.";
+  } else if (upperExam.includes("IBPS") || upperExam.includes("SBI")) {
+    specialRuleNote =
+      " IBPS and SBI portals also require a handwritten declaration (800×400 px, 50–100 KB) and left thumb impression (240×240 px, 20–50 KB).";
+  } else if (preset?.livePhotoWarning) {
+    specialRuleNote = ` ${preset.livePhotoWarning}`;
+  }
+
+  return [
+    {
+      q: `What are the official photo and signature dimensions for ${examName}?`,
+      a:
+        options.dimensionsAnswer ||
+        `For ${examName} (${docType}), the required canvas size is ${widthPx} × ${heightPx} px (${cmLabel} at ${dpi} DPI) in JPG format with a file size between ${minKB} KB and ${maxKB} KB (target ~${targetKB} KB).${specialRuleNote}`,
+    },
+    {
+      q: `Why does the ${examName} portal reject files smaller than ${minKB} KB or larger than ${maxKB} KB?`,
+      a: `Official ${examName} upload servers validate both a strict ${minKB} KB minimum floor and a ${maxKB} KB maximum ceiling. Files under ${minKB} KB fail low-detail validation while files over ${maxKB} KB fail upload limits; SarkariFormat automatically targets ~${targetKB} KB inside the safe window.`,
+    },
+    {
+      q: `How do I make my ${examName} signature or thumb background pure white?`,
+      a: "Upload a phone scan of your dark-ink signature or thumb impression on plain white paper. SarkariFormat automatically lifts yellow lighting, paper shadows, and ruled lines into pure white (#FFFFFF) while keeping ink strokes and biometric ridges sharp.",
+    },
+    {
+      q: "Are my photos and signatures uploaded to any server?",
+      a: "No. All cropping, background whitening, DPI tagging, and KB compression runs 100% locally inside your browser using HTML5 Canvas. Your documents never leave your device.",
+    },
+  ];
+}
+
 export function buildLandingSeoContent(slug) {
   const match = findSeoLandingBySlug(slug);
   if (!match) return null;
@@ -89,34 +137,7 @@ export function buildLandingSeoContent(slug) {
   const title = `${preset.exam} ${preset.docType} Resizer Online — Exact KB & Pixels | SarkariFormat`;
   const description = `Free online ${preset.exam} ${preset.docType} resizer. Crop and compress to exact official dimensions (${preset.widthPx}x${preset.heightPx} px, ${preset.minKB}-${preset.maxKB} KB) for official portal upload. 100% private in-browser.`;
 
-  const faqs = [
-    {
-      q: `What is the official ${preset.docType} size for ${preset.exam}?`,
-      a: `For ${preset.exam}, the ${preset.docType} must be ${preset.widthPx} × ${preset.heightPx} px (${cmLabel} at ${preset.dpi} DPI) in JPG format, strictly between ${preset.minKB} KB and ${preset.maxKB} KB (ideal target ~${preset.targetKB} KB).`,
-    },
-    {
-      q: `Why does ${preset.exam} reject files under ${preset.minKB} KB or over ${preset.maxKB} KB?`,
-      a:
-        preset.minKB >= 20
-          ? `${preset.exam} enforces both a strict ${preset.minKB} KB minimum floor and a ${preset.maxKB} KB ceiling. Files that are too small fail server validation just like oversized files—SarkariFormat targets ~${preset.targetKB} KB automatically.`
-          : `${preset.exam} rejects uploads outside ${preset.minKB}–${preset.maxKB} KB or with wrong aspect ratios. SarkariFormat automatically locks the crop ratio and targets ~${preset.targetKB} KB.`,
-    },
-    {
-      q: `What filename should I upload to ${portalUrl.replace(/^https?:\/\//, "")}?`,
-      a: `SarkariFormat automatically names your download "${preset.autoFilename}" to match ${preset.exam} portal naming rules cleanly without spaces or special characters.`,
-    },
-    {
-      q: "Does this tool upload my photo or signature to a server?",
-      a: "No. SarkariFormat processes all files 100% locally in your browser. Zero server uploads.",
-    },
-  ];
-
-  if (preset.livePhotoWarning) {
-    faqs.push({
-      q: `Are there any special ${preset.exam} portal rules to follow?`,
-      a: preset.livePhotoWarning,
-    });
-  }
+  const faqs = buildExamFaqs(preset);
 
   const sameExamSiblings = EXAM_PRESETS.filter(
     (p) => p.exam === preset.exam && p.slug !== preset.slug

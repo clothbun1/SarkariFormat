@@ -140,8 +140,9 @@ export function applyHomepageSeo(faqs = []) {
     })
   );
 
+  upsertJsonLd("sarkariformat-schema-faq", null);
   if (faqs.length > 0) {
-    upsertJsonLd("sarkariformat-schema-faq", {
+    upsertJsonLd("faq-schema", {
       "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: faqs.map((item) => ({
@@ -154,7 +155,7 @@ export function applyHomepageSeo(faqs = []) {
       })),
     });
   } else {
-    upsertJsonLd("sarkariformat-schema-faq", null);
+    upsertJsonLd("faq-schema", null);
   }
 }
 
@@ -195,8 +196,9 @@ export function applySectionSeo({
     })
   );
 
+  upsertJsonLd("sarkariformat-schema-faq", null);
   if (faqs.length > 0) {
-    upsertJsonLd("sarkariformat-schema-faq", {
+    upsertJsonLd("faq-schema", {
       "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: faqs.map((item) => ({
@@ -209,7 +211,7 @@ export function applySectionSeo({
       })),
     });
   } else {
-    upsertJsonLd("sarkariformat-schema-faq", null);
+    upsertJsonLd("faq-schema", null);
   }
 }
 
@@ -250,8 +252,9 @@ export function applyLandingPageSeo({
     })
   );
 
+  upsertJsonLd("sarkariformat-schema-faq", null);
   if (faqs.length > 0) {
-    upsertJsonLd("sarkariformat-schema-faq", {
+    upsertJsonLd("faq-schema", {
       "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: faqs.map((item) => ({
@@ -264,6 +267,6 @@ export function applyLandingPageSeo({
       })),
     });
   } else {
-    upsertJsonLd("sarkariformat-schema-faq", null);
+    upsertJsonLd("faq-schema", null);
   }
 }

@@ -99,7 +99,7 @@ function buildRouteHeadBlock(seo) {
 
   if (faqSchema) {
     lines.push(
-      `    <script id="sarkariformat-schema-faq" type="application/ld+json">${serializeJsonLd(faqSchema)}</script>`
+      `    <script id="faq-schema" type="application/ld+json">${serializeJsonLd(faqSchema)}</script>`
     );
   }
 

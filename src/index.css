@@ -34,5 +34,29 @@
 @media print {
   body {
     background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  nav,
+  footer,
+  button,
+  input,
+  select,
+  .no-print {
+    display: none !important;
+  }
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+  th,
+  td {
+    border: 1px solid #d6d3d1 !important;
+    padding: 6px 8px !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+  tr {
+    break-inside: avoid;
   }
 }

@@ -266,10 +266,10 @@ export default function AllExamsChecklistTab({
               <button
                 type="button"
                 onClick={handlePrint}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:border-rose-300 hover:text-stone-900"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:border-rose-300 hover:text-stone-900 print:hidden"
               >
                 <Printer className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                <span>Print / Save Summary</span>
+                <span>Print Checklist</span>
               </button>
             </div>
           </div>

@@ -34,7 +34,7 @@ export default function FaqSection() {
   return (
     <section
       aria-labelledby="faq-heading"
-      className="border-t border-stone-200 pt-8"
+      className="border-t border-stone-200 pt-8 print:hidden"
     >
       <div className="flex items-center gap-2 pb-4">
         <HelpCircle className="h-4 w-4 text-rose-600" strokeWidth={1.5} aria-hidden="true" />

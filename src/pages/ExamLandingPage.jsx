@@ -18,6 +18,7 @@ import {
 import { buildLandingSeoContent } from "../utils/examSeoContent";
 import { applyLandingPageSeo } from "../utils/seoHelper";
 import ExamWorkspace from "../components/ExamWorkspace";
+import CopyButton from "../components/CopyButton";
 import { useLanguage } from "../context/LanguageContext";
 
 const UnlockPdfTool = lazy(() => import("../components/pdf/UnlockPdfTool"));
@@ -149,13 +150,24 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
               <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
                 {pageContent.h1}
               </h1>
+              <p className="mt-1 text-xs font-medium text-stone-500">
+                Verified for 2026–27 Guidelines • Updated Dec 2026
+              </p>
             </div>
-            <Link
-              to="/"
-              className="inline-flex w-fit shrink-0 items-center gap-1 rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
-            >
-              <span>← Change Exam</span>
-            </Link>
+            <div className="flex flex-wrap items-center gap-2">
+              {pageContent.kind === "pdf-unlock" && (
+                <CopyButton
+                  label="Copy Link"
+                  text={`https://sarkariformat.com/${canonicalSlug}`}
+                />
+              )}
+              <Link
+                to="/"
+                className="inline-flex w-fit shrink-0 items-center gap-1 rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
+              >
+                <span>← Change Exam</span>
+              </Link>
+            </div>
           </div>
         </div>
 
@@ -381,7 +393,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
       {/* Collapsible Exam-Specific FAQ Section */}
       <section
         aria-labelledby="landing-faq-heading"
-        className="border-t border-stone-200 pt-8"
+        className="border-t border-stone-200 pt-8 print:hidden"
       >
         <div className="flex items-center gap-2 pb-4">
           <HelpCircle className="h-4 w-4 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
@@ -395,7 +407,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
 
         <div className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
           {pageContent.faqs.map((item) => (
-            <details key={item.q} className="group p-4 sm:p-5" open>
+            <details key={item.q} className="group p-4 sm:p-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold text-stone-900 sm:text-sm">
                 <span>{item.q}</span>
                 <ChevronDown

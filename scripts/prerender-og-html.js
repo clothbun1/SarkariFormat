@@ -41,7 +41,7 @@ function serializeJsonLd(payload) {
 
 function buildRouteHeadBlock(seo) {
   const cleanSlug = String(seo.slug || "").trim().replace(/^\/+|\/+$/g, "");
-  const pageUrl = cleanSlug ? `${SITE_URL}/${cleanSlug}` : SITE_URL;
+  const pageUrl = cleanSlug ? `${SITE_URL}/${cleanSlug}/` : `${SITE_URL}/`;
   const imagePath = seo.ogImagePath.startsWith("/")
     ? seo.ogImagePath
     : `/${seo.ogImagePath}`;

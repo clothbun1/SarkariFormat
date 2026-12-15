@@ -23,13 +23,13 @@ function resolveToolActionPath(action) {
   if (!action) return "/";
   if (action.tab === "resizer" && action.presetId) {
     const preset = EXAM_PRESETS.find((p) => p.id === action.presetId);
-    if (preset?.slug) return `/${preset.slug}`;
+    if (preset?.slug) return `/${preset.slug}/`;
   }
   if (action.tab === "pdf-problem") {
-    return `/pdf-tools/${action.pdfSubTool || "compress"}`;
+    return `/pdf-tools/${action.pdfSubTool || "compress"}/`;
   }
   if (action.tab === "bpsc-kit") {
-    return "/bpsc";
+    return "/bpsc/";
   }
   return "/";
 }
@@ -131,7 +131,7 @@ export default function AllExamsChecklistTab({
 
   const handleSelectExamChange = (nextId) => {
     if (onSelectExamId) onSelectExamId(nextId);
-    navigate(`/checklist/${nextId}`);
+    navigate(`/checklist/${nextId}/`);
   };
 
   const visibleChecklists = useMemo(() => {

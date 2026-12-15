@@ -151,14 +151,14 @@ export default function ExamSelector({
 
           <div className="flex flex-wrap items-center gap-2">
             <Link
-              to="/checklist"
+              to="/checklist/"
               className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
             >
               <ClipboardCheck className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
               <span>Exam Checklist →</span>
             </Link>
             <NavLink
-              to="/custom-resizer"
+              to="/custom-resizer/"
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 isCustom
                   ? "border-rose-200 bg-rose-50 text-rose-700"
@@ -208,52 +208,52 @@ export default function ExamSelector({
               {
                 id: "Central",
                 label: "Central",
-                to: `/category/${categoryIdToSlug("Central")}`,
+                to: `/category/${categoryIdToSlug("Central")}/`,
               },
               {
                 id: "Banking",
                 label: "Banking",
-                to: `/category/${categoryIdToSlug("Banking")}`,
+                to: `/category/${categoryIdToSlug("Banking")}/`,
               },
               {
                 id: "State PCS",
                 label: "State PCS / Delhi",
-                to: `/category/${categoryIdToSlug("State PCS")}`,
+                to: `/category/${categoryIdToSlug("State PCS")}/`,
               },
               {
                 id: "Defence & Police",
                 label: "Defence & Police",
-                to: `/category/${categoryIdToSlug("Defence & Police")}`,
+                to: `/category/${categoryIdToSlug("Defence & Police")}/`,
               },
               {
                 id: "Police",
                 label: "Police",
-                to: `/category/${categoryIdToSlug("Police")}`,
+                to: `/category/${categoryIdToSlug("Police")}/`,
               },
               {
                 id: "Teaching",
                 label: "Teaching",
-                to: `/category/${categoryIdToSlug("Teaching")}`,
+                to: `/category/${categoryIdToSlug("Teaching")}/`,
               },
               {
                 id: "Defence",
                 label: "Defence",
-                to: `/category/${categoryIdToSlug("Defence")}`,
+                to: `/category/${categoryIdToSlug("Defence")}/`,
               },
               {
                 id: "Entrance / NTA",
                 label: "Entrance / NTA",
-                to: `/category/${categoryIdToSlug("Entrance / NTA")}`,
+                to: `/category/${categoryIdToSlug("Entrance / NTA")}/`,
               },
               {
                 id: "Law & Judiciary",
                 label: "Law & Judiciary",
-                to: `/category/${categoryIdToSlug("Law & Judiciary")}`,
+                to: `/category/${categoryIdToSlug("Law & Judiciary")}/`,
               },
               {
                 id: "CET & Forest",
                 label: "CET & Forest",
-                to: `/category/${categoryIdToSlug("CET & Forest")}`,
+                to: `/category/${categoryIdToSlug("CET & Forest")}/`,
               },
             ].map((pill) => {
               const active = activeCategoryFilter === pill.id;
@@ -296,7 +296,7 @@ export default function ExamSelector({
               Reset filters
             </Link>
             <Link
-              to="/custom-resizer"
+              to="/custom-resizer/"
               className="rounded-lg bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700"
             >
               Use Custom Size
@@ -309,7 +309,7 @@ export default function ExamSelector({
           {activeCategoryFilter === "ALL" && !normalizedQuery && (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <Link
-                to="/bpsc"
+                to="/bpsc/"
                 aria-label="Open BPSC Signature Canvas Kit tool"
                 className="group flex flex-col justify-between rounded-lg border border-stone-200 bg-white p-4 transition-colors hover:border-rose-300 hover:bg-white"
               >
@@ -345,7 +345,7 @@ export default function ExamSelector({
                 return (
                   <Link
                     key={card.slug}
-                    to={`/${card.slug}`}
+                    to={`/${card.slug}/`}
                     aria-label={`Open ${card.title} tool`}
                     className="group flex flex-col justify-between rounded-lg border border-stone-200 bg-white p-4 transition-colors hover:border-rose-300 hover:bg-white"
                   >
@@ -393,7 +393,7 @@ export default function ExamSelector({
               return (
                 <Link
                   key={preset.id}
-                  to={`/${preset.slug}`}
+                  to={`/${preset.slug}/`}
                   aria-label={`Open ${preset.exam} ${preset.docType} tool (${preset.widthPx}×${preset.heightPx} px, ${preset.minKB}–${preset.maxKB} KB)`}
                   className={`group flex flex-col justify-between rounded-lg border bg-white p-4 transition-colors hover:border-rose-300 hover:bg-white ${
                     selected
@@ -474,7 +474,7 @@ export default function ExamSelector({
             {/* Custom Size Bento Card (shown in expanded/filtered views) */}
             {(!isDefaultUnfiltered || showAllPresets) && (
               <Link
-                to="/custom-resizer"
+                to="/custom-resizer/"
                 aria-label="Open Custom Size Resizer tool"
                 className={`group flex flex-col justify-between rounded-lg border border-dashed bg-white p-4 transition-colors hover:border-rose-300 hover:bg-white ${
                   isCustom

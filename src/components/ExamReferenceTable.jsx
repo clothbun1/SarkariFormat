@@ -81,7 +81,7 @@ export default function ExamReferenceTable({ selectedPresetId }) {
           {EXAM_CATEGORIES.map((cat) => (
             <NavLink
               key={cat.id}
-              to={`/category/${categoryIdToSlug(cat.id)}`}
+              to={`/category/${categoryIdToSlug(cat.id)}/`}
               aria-current={categoryFilter === cat.id ? "page" : undefined}
               className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors ${
                 categoryFilter === cat.id
@@ -178,7 +178,7 @@ export default function ExamReferenceTable({ selectedPresetId }) {
                   </td>
                   <td className="px-4 py-2.5 text-right whitespace-nowrap">
                     <Link
-                      to={`/${preset.slug}`}
+                      to={`/${preset.slug}/`}
                       aria-label={`Open ${preset.exam} ${preset.docType} tool`}
                       title={`Open ${preset.exam} ${preset.docType} tool`}
                       className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors ${

@@ -17,7 +17,7 @@ export const NAV_TABS = [
   },
   {
     id: "bpsc-tools",
-    to: "/bpsc",
+    to: "/bpsc/",
     labelKey: "bpscTools",
     matchPaths: (pathname) =>
       pathname === "/bpsc" ||
@@ -27,7 +27,7 @@ export const NAV_TABS = [
   },
   {
     id: "pdf-problem-solver",
-    to: "/pdf",
+    to: "/pdf/",
     labelKey: "pdfSolver",
     matchPaths: (pathname) =>
       pathname === "/pdf" ||
@@ -38,7 +38,7 @@ export const NAV_TABS = [
   },
   {
     id: "exam-checklist",
-    to: "/checklist",
+    to: "/checklist/",
     labelKey: "checklist",
     matchPaths: (pathname) => pathname.startsWith("/checklist"),
   },
@@ -62,8 +62,10 @@ function InstallAppButton({ onClick, compact = false }) {
 
 export default function Navbar() {
   const { pathname } = useLocation();
+  const cleanPathname =
+    pathname === "/" ? "/" : pathname.replace(/\/+$/, "") || "/";
   const { lang, toggleLang, t } = useLanguage();
-  const isCustomActive = pathname === "/custom-resizer";
+  const isCustomActive = cleanPathname === "/custom-resizer";
   const [deferredPrompt, setDeferredPrompt] = useState(null);
 
   useEffect(() => {
@@ -132,7 +134,7 @@ export default function Navbar() {
             </button>
 
             <NavLink
-              to="/custom-resizer"
+              to="/custom-resizer/"
               aria-current={isCustomActive ? "page" : undefined}
               className={`inline-flex shrink-0 items-center rounded-xl border px-3 py-1.5 text-xs transition-colors ${
                 isCustomActive
@@ -152,7 +154,7 @@ export default function Navbar() {
             className="flex flex-1 items-center gap-1 overflow-x-auto pb-0.5 lg:overflow-visible lg:pb-0"
           >
             {NAV_TABS.map((tab) => {
-              const isMatched = tab.matchPaths(pathname);
+              const isMatched = tab.matchPaths(cleanPathname);
               return (
                 <NavLink
                   key={tab.id}
@@ -179,7 +181,7 @@ export default function Navbar() {
               <InstallAppButton onClick={handleInstallClick} />
             )}
             <NavLink
-              to="/custom-resizer"
+              to="/custom-resizer/"
               aria-current={isCustomActive ? "page" : undefined}
               className={`inline-flex shrink-0 items-center rounded-xl border px-3 py-2 text-xs transition-colors ${
                 isCustomActive

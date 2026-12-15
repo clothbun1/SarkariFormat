@@ -115,7 +115,7 @@ export function applyHomepageSeo(faqs = []) {
     "SarkariFormat — Online Photo, Signature & 100KB PDF Formatter for Govt Exams";
   const description =
     "Resize photos, signatures, and compress PDFs to exact official exam specifications for SSC, UPSC, BPSC, RRB, and State PCS. 100% private in-browser tool.";
-  const canonicalUrl = CANONICAL_ORIGIN;
+  const canonicalUrl = `${CANONICAL_ORIGIN}/`;
   const imageUrl = resolveImageUrl("/og-image.png");
   const imageAlt =
     "SarkariFormat — 100% client-side official exam document formatter for SSC, UPSC, BPSC, RRB, IBPS & NTA portals.";
@@ -167,10 +167,12 @@ export function applySectionSeo({
   imageAlt,
   faqs = [],
 }) {
-  const cleanPath = String(pathname || "/").trim().replace(/\/+$/, "");
-  const canonicalUrl = !cleanPath
-    ? CANONICAL_ORIGIN
-    : `${CANONICAL_ORIGIN}${cleanPath.startsWith("/") ? cleanPath : `/${cleanPath}`}`;
+  const cleanPath = String(pathname || "/")
+    .trim()
+    .replace(/^\/+|\/+$/g, "");
+  const canonicalUrl = cleanPath
+    ? `${CANONICAL_ORIGIN}/${cleanPath}/`
+    : `${CANONICAL_ORIGIN}/`;
   const imageUrl = resolveImageUrl(imagePath);
   const resolvedAlt =
     imageAlt ||
@@ -225,8 +227,8 @@ export function applyLandingPageSeo({
 }) {
   const cleanSlug = String(slug || "").trim().replace(/^\/+|\/+$/g, "");
   const canonicalUrl = cleanSlug
-    ? `${CANONICAL_ORIGIN}/${cleanSlug}`
-    : CANONICAL_ORIGIN;
+    ? `${CANONICAL_ORIGIN}/${cleanSlug}/`
+    : `${CANONICAL_ORIGIN}/`;
   const imageUrl = resolveImageUrl(imagePath);
   const resolvedAlt =
     imageAlt ||

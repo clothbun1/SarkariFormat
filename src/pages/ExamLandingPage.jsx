@@ -101,7 +101,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
           {POPULAR_LINKS.map((item) => (
             <Link
               key={item.slug}
-              to={`/${item.slug}`}
+              to={`/${item.slug}/`}
               className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs font-semibold text-stone-700 hover:border-rose-300 hover:text-stone-900"
             >
               {item.label}
@@ -158,7 +158,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
               {pageContent.kind === "pdf-unlock" && (
                 <CopyButton
                   label="Copy Link"
-                  text={`https://sarkariformat.com/${canonicalSlug}`}
+                  text={`https://sarkariformat.com/${canonicalSlug}/`}
                 />
               )}
               <Link
@@ -448,7 +448,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
             {pageContent.relatedItems.map((rel) => (
               <Link
                 key={rel.slug}
-                to={`/${rel.slug}`}
+                to={`/${rel.slug}/`}
                 className="flex items-center justify-between gap-2 rounded-lg border border-stone-200 bg-white p-3.5 transition-colors hover:border-rose-300 hover:bg-white"
               >
                 <div className="min-w-0">

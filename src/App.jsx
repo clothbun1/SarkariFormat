@@ -66,12 +66,12 @@ const PDF_TOOL_LABELS = {
 
 const HERO_QUICK_TAGS = [
   { label: "All Exams", to: "/" },
-  { label: "BPSC Special", to: "/bpsc" },
-  { label: "DSSSB Delhi", to: "/dsssb" },
-  { label: "SSC", to: "/ssc" },
-  { label: "UPSC", to: "/upsc" },
-  { label: "Defence & Police", to: "/category/defence-police" },
-  { label: "All Exams Checklist", to: "/checklist" },
+  { label: "BPSC Special", to: "/bpsc/" },
+  { label: "DSSSB Delhi", to: "/dsssb/" },
+  { label: "SSC", to: "/ssc/" },
+  { label: "UPSC", to: "/upsc/" },
+  { label: "Defence & Police", to: "/category/defence-police/" },
+  { label: "All Exams Checklist", to: "/checklist/" },
 ];
 
 function HeroSection({ searchQuery, onSearchChange }) {
@@ -292,7 +292,7 @@ function ResizerRouteView({
               <div className="flex flex-wrap items-center gap-2">
                 <CopyButton
                   label="Copy Link"
-                  text="https://sarkariformat.com/custom-resizer"
+                  text="https://sarkariformat.com/custom-resizer/"
                 />
                 <Link
                   to="/"
@@ -369,14 +369,14 @@ function ResizerRouteView({
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2.5">
               <Link
-                to="/custom-resizer"
+                to="/custom-resizer/"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                 <span>Use Custom Size</span>
               </Link>
               <Link
-                to="/bpsc"
+                to="/bpsc/"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-rose-700"
               >
                 <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -704,7 +704,7 @@ export default function App() {
           />
           <Route
             path="/neet-postcard-photo-resizer"
-            element={<Navigate to="/nta-neet-postcard-photo-resizer" replace />}
+            element={<Navigate to="/nta-neet-postcard-photo-resizer/" replace />}
           />
           <Route
             path="/tools/:slug"
@@ -763,19 +763,19 @@ export default function App() {
                 All Exams
               </Link>
               <Link
-                to="/bpsc"
+                to="/bpsc/"
                 className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
               >
                 BPSC Tools
               </Link>
               <Link
-                to="/pdf"
+                to="/pdf/"
                 className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
               >
                 PDF Problem Solver
               </Link>
               <Link
-                to="/checklist"
+                to="/checklist/"
                 className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
               >
                 Exam Checklist

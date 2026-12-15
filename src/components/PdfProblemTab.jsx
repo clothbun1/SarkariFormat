@@ -112,7 +112,7 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
                   return (
                     <NavLink
                       key={tool.id}
-                      to={`/pdf-tools/${tool.id}`}
+                      to={`/pdf-tools/${tool.id}/`}
                       aria-current={active ? "page" : undefined}
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                         active

@@ -221,10 +221,10 @@ export default function ExamWorkspace({
               ariaLabel={`Copy canonical link for ${safeExam}`}
               text={
                 pathname && pathname !== "/"
-                  ? `https://sarkariformat.com${pathname.replace(/\/+$/, "")}`
+                  ? `https://sarkariformat.com/${pathname.replace(/^\/+|\/+$/g, "")}/`
                   : currentPreset?.slug
-                    ? `https://sarkariformat.com/${currentPreset.slug}`
-                    : "https://sarkariformat.com"
+                    ? `https://sarkariformat.com/${currentPreset.slug}/`
+                    : "https://sarkariformat.com/"
               }
             />
             {showChangeExam &&
@@ -371,7 +371,7 @@ export default function ExamWorkspace({
             return (
               <Link
                 key={preset.id}
-                to={`/${preset.slug}`}
+                to={`/${preset.slug}/`}
                 role="tab"
                 aria-selected={active}
                 onClick={() => handleSelectPresetTab(preset)}

@@ -1,0 +1,48 @@
+name: CI Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit and configuration tests
+        run: npm test
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Verify prerendered canonicals, _headers, and sitemap
+        run: |
+          node -e '
+            const fs = require("fs");
+            const html = fs.readFileSync("dist/bpsc-100kb-pdf-compressor/index.html", "utf8");
+            if (!html.includes("<link rel=\"canonical\" href=\"https://sarkariformat.com/bpsc-100kb-pdf-compressor/\" />")) {
+              throw new Error("Missing trailing-slash canonical in prerendered HTML");
+            }
+            if (!fs.existsSync("dist/_headers")) {
+              throw new Error("Missing dist/_headers");
+            }
+            const xml = fs.readFileSync("dist/sitemap.xml", "utf8");
+            const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+            if (locs.some((u) => !u.endsWith("/"))) {
+              throw new Error("Sitemap contains URL without trailing slash");
+            }
+            console.log("Verified", locs.length, "sitemap routes and security headers.");
+          '

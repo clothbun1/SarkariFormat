@@ -13,6 +13,7 @@ import { compressCanvasToSpec, loadImage } from "../utils/imageProcessor";
 import { cleanSignatureBackground } from "../utils/signatureCleaner";
 import { getSmartFilename, formatExportFilename } from "../utils/filenameHelper";
 import { createSampleFile } from "../utils/sampleGenerator";
+import { validateImageFile } from "../utils/fileValidation";
 import {
   QUICK_HINDI_CHARS,
   getTransliterationVariants,
@@ -57,8 +58,9 @@ export default function UpssscSignatureHelper({ activeSpec }) {
   const handleFile = useCallback(
     (file) => {
       if (!file) return;
-      if (!file.type.startsWith("image/")) {
-        setUploadError("Please select a valid image file (JPG, PNG, or WebP).");
+      const check = validateImageFile(file);
+      if (!check.valid) {
+        setUploadError(check.error);
         return;
       }
       setUploadError(null);
@@ -377,7 +379,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/*"
+        accept="image/jpeg,image/png,image/webp,image/bmp,image/heic,image/heif"
         aria-label="Upload signature image for UPSSSC builder"
         className="hidden"
         onChange={(e) => {

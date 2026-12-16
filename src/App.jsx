@@ -42,6 +42,8 @@ const QuickHindiTransliteratorModal = lazy(() =>
   import("./components/QuickHindiTransliteratorModal")
 );
 const ExamLandingPage = lazy(() => import("./pages/ExamLandingPage"));
+const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicyPage"));
+const TermsPage = lazy(() => import("./pages/TermsPage"));
 
 function TabLoadingFallback({ label = "Loading tool..." }) {
   return (
@@ -685,6 +687,22 @@ export default function App() {
           <Route path="/pdf-tools/:subTool" element={<PdfToolsRouteView />} />
           <Route path="/pdf-problem" element={<PdfToolsRouteView />} />
           <Route
+            path="/privacy"
+            element={
+              <Suspense fallback={<TabLoadingFallback label="Loading privacy policy..." />}>
+                <PrivacyPolicyPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/terms"
+            element={
+              <Suspense fallback={<TabLoadingFallback label="Loading terms of service..." />}>
+                <TermsPage />
+              </Suspense>
+            }
+          />
+          <Route
             path="/checklist"
             element={
               <ChecklistRouteView
@@ -779,6 +797,18 @@ export default function App() {
                 className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
               >
                 Exam Checklist
+              </Link>
+              <Link
+                to="/privacy/"
+                className="font-medium text-stone-700 transition-colors hover:text-rose-700 hover:underline"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                to="/terms/"
+                className="font-medium text-stone-700 transition-colors hover:text-rose-700 hover:underline"
+              >
+                Terms
               </Link>
             </nav>
 

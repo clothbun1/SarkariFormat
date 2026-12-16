@@ -9,6 +9,7 @@ import {
   renderPdfThumbnails,
   rotatePdfDocument,
 } from "../../utils/pdfTools";
+import { validatePdfFile } from "../../utils/fileValidation";
 import { PdfProgressBar, PdfResultBadge } from "./PdfUiShared";
 
 export default function RotatePdfTool() {
@@ -32,8 +33,9 @@ export default function RotatePdfTool() {
 
   const handleFilePick = async (file) => {
     if (!file) return;
-    if (!file.name.toLowerCase().endsWith(".pdf") && file.type !== "application/pdf") {
-      setError("Please select a valid .pdf file.");
+    const check = validatePdfFile(file);
+    if (!check.valid) {
+      setError(check.error);
       return;
     }
 

@@ -7,9 +7,9 @@ export const MONETIZATION_CONFIG = {
   SITE_URL: "https://sarkariformat.com",
   EMAIL_WEBHOOK_URL:
     "https://script.google.com/macros/s/AKfycbxDma6i4OY-lVdfiqptiGykVEu0Lo3acnVjoG6IJHQODhpQ0YPktPII-JyRsu47lJZD/exec",
-  ENABLE_ADSENSE: true,
-  ADSENSE_CLIENT_ID: "ca-pub-XXXXXXXXXXXXXXXX",
-  ENABLE_SPONSOR_BANNER: true,
+  ENABLE_ADSENSE: false,
+  ADSENSE_CLIENT_ID: "",
+  ENABLE_SPONSOR_BANNER: false,
   SPONSOR: {
     badge: "Partner",
     text: "Free Mock Tests & PYQ PDFs for SSC, UPSC & BPSC",
@@ -28,7 +28,7 @@ export const {
 } = MONETIZATION_CONFIG;
 
 export const MOCK_TEST_CONFIG = {
-  enabled: true,
+  enabled: false,
   badge: "Free Practice",
   title: "Free Mock Tests & PYQ Question Banks",
   description:

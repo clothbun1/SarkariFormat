@@ -22,6 +22,7 @@ import { estimateOptimalThreshold } from "../utils/signatureCleaner";
 import { getSmartFilename, formatExportFilename } from "../utils/filenameHelper";
 import { createSampleFile } from "../utils/sampleGenerator";
 import { compressPdfFile } from "../utils/pdfTools";
+import { validateImageFile, validatePdfFile } from "../utils/fileValidation";
 import { PdfProgressBar } from "./pdf/PdfUiShared";
 import BeforeAfterSplitPreview from "./BeforeAfterSplitPreview";
 import { FormAcceptanceCard, SmallpdfDropzone } from "./SmallpdfDropzone";
@@ -190,8 +191,9 @@ function BpscSignatureCard({
 
   const handleFile = async (file) => {
     if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      setError("Please upload a valid image file (JPG, PNG, or WebP).");
+    const check = validateImageFile(file);
+    if (!check.valid) {
+      setError(check.error);
       return;
     }
     if (sourceUrl) URL.revokeObjectURL(sourceUrl);
@@ -307,7 +309,7 @@ function BpscSignatureCard({
         <input
           ref={inputRef}
           type="file"
-          accept="image/*"
+          accept="image/jpeg,image/png,image/webp,image/bmp,image/heic,image/heif"
           aria-label={`Upload ${title}`}
           className="hidden"
           onChange={(e) => {
@@ -569,11 +571,9 @@ function BpscPdfCompressCard({ onProcessedOutput = null }) {
 
   const handleFile = (file) => {
     if (!file) return;
-    if (
-      !file.name.toLowerCase().endsWith(".pdf") &&
-      file.type !== "application/pdf"
-    ) {
-      setError("Please upload a valid .pdf document.");
+    const check = validatePdfFile(file);
+    if (!check.valid) {
+      setError(check.error);
       return;
     }
     setSelectedFile(file);

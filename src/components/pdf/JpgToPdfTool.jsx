@@ -7,6 +7,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { imagesToCompressedPdf } from "../../utils/pdfTools";
+import { validateImageFile } from "../../utils/fileValidation";
 import {
   ExamPresetStrip,
   PdfProgressBar,
@@ -76,14 +77,19 @@ export default function JpgToPdfTool() {
     selectedPresetId === "custom" ? Math.max(15, customKB) : activePreset.maxKB;
 
   const handleAddFiles = (fileList) => {
-    const valid = Array.from(fileList || []).filter((f) =>
-      f.type.startsWith("image/")
-    );
+    const incoming = Array.from(fileList || []);
+    const valid = [];
+    let firstError = null;
+    for (const f of incoming) {
+      const check = validateImageFile(f);
+      if (check.valid) valid.push(f);
+      else if (!firstError) firstError = check.error;
+    }
     if (valid.length === 0) {
-      setError("Please select valid JPG, PNG, or WebP images.");
+      setError(firstError || "Please select valid JPG, PNG, or WebP images.");
       return;
     }
-    setError(null);
+    setError(firstError);
     setResult(null);
     const nextItems = valid.map((file, idx) => ({
       id: `${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 7)}`,

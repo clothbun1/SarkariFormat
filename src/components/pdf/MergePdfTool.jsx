@@ -7,6 +7,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { mergePdfFiles } from "../../utils/pdfTools";
+import { validatePdfFile } from "../../utils/fileValidation";
 import {
   ExamPresetStrip,
   PdfProgressBar,
@@ -74,15 +75,19 @@ export default function MergePdfTool() {
     selectedPresetId === "custom" ? Math.max(15, customKB) : activePreset.maxKB;
 
   const handleAddFiles = (fileList) => {
-    const valid = Array.from(fileList || []).filter(
-      (f) =>
-        f.name.toLowerCase().endsWith(".pdf") || f.type === "application/pdf"
-    );
+    const incoming = Array.from(fileList || []);
+    const valid = [];
+    let firstError = null;
+    for (const f of incoming) {
+      const check = validatePdfFile(f);
+      if (check.valid) valid.push(f);
+      else if (!firstError) firstError = check.error;
+    }
     if (valid.length === 0) {
-      setError("Please select valid .pdf files.");
+      setError(firstError || "Please select valid .pdf files.");
       return;
     }
-    setError(null);
+    setError(firstError);
     setResult(null);
     const items = valid.map((file, idx) => ({
       id: `${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 7)}`,

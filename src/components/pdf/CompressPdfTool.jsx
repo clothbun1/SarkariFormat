@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { compressPdfFile } from "../../utils/pdfTools";
+import { validatePdfFile } from "../../utils/fileValidation";
 import { ExamPresetStrip, PdfProgressBar } from "./PdfUiShared";
 import { FormAcceptanceCard, SmallpdfDropzone } from "../SmallpdfDropzone";
 
@@ -183,8 +184,9 @@ export default function CompressPdfTool({
 
   const handleFilePick = (file) => {
     if (!file) return;
-    if (!file.name.toLowerCase().endsWith(".pdf") && file.type !== "application/pdf") {
-      setError("Please select a valid .pdf file.");
+    const check = validatePdfFile(file);
+    if (!check.valid) {
+      setError(check.error);
       return;
     }
     setSelectedFile(file);

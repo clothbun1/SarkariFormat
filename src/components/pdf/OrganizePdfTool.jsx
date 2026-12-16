@@ -12,6 +12,7 @@ import {
   exportOrganizedPdf,
   renderPdfThumbnails,
 } from "../../utils/pdfTools";
+import { validatePdfFile } from "../../utils/fileValidation";
 import {
   ExamPresetStrip,
   PdfProgressBar,
@@ -74,8 +75,9 @@ export default function OrganizePdfTool() {
 
   const handleFilePick = async (file) => {
     if (!file) return;
-    if (!file.name.toLowerCase().endsWith(".pdf") && file.type !== "application/pdf") {
-      setError("Please select a valid .pdf file.");
+    const check = validatePdfFile(file);
+    if (!check.valid) {
+      setError(check.error);
       return;
     }
 

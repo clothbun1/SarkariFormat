@@ -23,10 +23,11 @@ function escapeXml(value) {
     .replace(/'/g, "&apos;");
 }
 
+const ALIAS_SLUGS = new Set(["neet-postcard-photo-resizer"]);
+
 function buildUrlEntry(locPath, priority, changefreq = "weekly") {
-  const trimmed = String(locPath || "/").trim().replace(/\/+$/, "");
-  const normalizedPath =
-    !trimmed || trimmed === "/" ? "/" : `/${trimmed.replace(/^\/+/, "")}`;
+  const trimmed = String(locPath || "/").trim().replace(/^\/+|\/+$/g, "");
+  const normalizedPath = !trimmed ? "/" : `/${trimmed}/`;
   const loc = `${SITE_URL}${normalizedPath}`;
   return [
     "  <url>",
@@ -74,14 +75,20 @@ function extractSlugsFromPresetsSource(sourceText) {
     }
   }
 
-  return Array.from(slugs).sort((a, b) => a.localeCompare(b));
+  return Array.from(slugs)
+    .filter((s) => !ALIAS_SLUGS.has(s))
+    .sort((a, b) => a.localeCompare(b));
 }
 
 function generateSitemap() {
   const presetsSource = fs.readFileSync(PRESETS_PATH, "utf8");
   const sortedSlugs = extractSlugsFromPresetsSource(presetsSource);
 
-  const entries = [buildUrlEntry("/", "1.0", "daily")];
+  const entries = [
+    buildUrlEntry("/", "1.0", "daily"),
+    buildUrlEntry("/privacy/", "0.3", "monthly"),
+    buildUrlEntry("/terms/", "0.3", "monthly"),
+  ];
   for (const slug of sortedSlugs) {
     entries.push(buildUrlEntry(`/${slug}`, "0.8", "weekly"));
   }

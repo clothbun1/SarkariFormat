@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Download, FileImage, FileUp } from "lucide-react";
 import { convertPdfToJpgs } from "../../utils/pdfTools";
+import { validatePdfFile } from "../../utils/fileValidation";
 import { ExamPresetStrip, PdfProgressBar } from "./PdfUiShared";
 
 const PDF_TO_JPG_PRESETS = [
@@ -110,8 +111,9 @@ export default function PdfToJpgTool() {
 
   const handleFilePick = (file) => {
     if (!file) return;
-    if (!file.name.toLowerCase().endsWith(".pdf") && file.type !== "application/pdf") {
-      setError("Please select a valid .pdf file.");
+    const check = validatePdfFile(file);
+    if (!check.valid) {
+      setError(check.error);
       return;
     }
     setSelectedFile(file);

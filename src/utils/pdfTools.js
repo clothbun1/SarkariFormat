@@ -8,6 +8,11 @@ import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { PDFDocument, degrees } from "pdf-lib";
 import JSZip from "jszip";
 import { compressCanvasToSpec, loadImage } from "./imageProcessor";
+import {
+  MAX_PDF_PAGES,
+  MAX_UPLOAD_BYTES,
+  hasPdfMagicBytes,
+} from "./fileValidation";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
@@ -59,6 +64,12 @@ async function renderPdfPagesToCanvases({
 }) {
   // Always copy bytes so pdf.js worker transfer never detaches caller's buffer
   const dataCopy = new Uint8Array(bytes);
+  if (dataCopy.byteLength > MAX_UPLOAD_BYTES) {
+    throw new Error("PDF exceeds the 25 MB limit.");
+  }
+  if (!hasPdfMagicBytes(dataCopy)) {
+    throw new Error("Selected file does not have a valid PDF header.");
+  }
   const loadingTask = pdfjsLib.getDocument({
     data: dataCopy,
     password: password || undefined,
@@ -84,6 +95,11 @@ async function renderPdfPagesToCanvases({
   const canvases = [];
   try {
     const numPages = pdf.numPages;
+    if (numPages > MAX_PDF_PAGES) {
+      throw new Error(
+        `PDF has ${numPages} pages (max ${MAX_PDF_PAGES} pages supported locally). Split it first.`
+      );
+    }
     for (let pageNum = 1; pageNum <= numPages; pageNum += 1) {
       if (onProgress) {
         onProgress({
@@ -695,6 +711,12 @@ export async function renderPdfThumbnails(
 ) {
   const buf = await file.arrayBuffer();
   const bytes = new Uint8Array(buf);
+  if (bytes.byteLength > MAX_UPLOAD_BYTES) {
+    throw new Error("PDF exceeds the 25 MB limit.");
+  }
+  if (!hasPdfMagicBytes(bytes)) {
+    throw new Error("Selected file does not have a valid PDF header.");
+  }
   const loadingTask = pdfjsLib.getDocument({
     data: new Uint8Array(bytes),
   });
@@ -703,6 +725,11 @@ export async function renderPdfThumbnails(
   try {
     pdf = await loadingTask.promise;
     const numPages = pdf.numPages;
+    if (numPages > MAX_PDF_PAGES) {
+      throw new Error(
+        `PDF has ${numPages} pages (max ${MAX_PDF_PAGES} pages supported locally).`
+      );
+    }
     const thumbnails = [];
 
     for (let pageNum = 1; pageNum <= numPages; pageNum += 1) {

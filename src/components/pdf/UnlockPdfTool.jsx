@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Download, Eye, EyeOff, Info, KeyRound, LockOpen } from "lucide-react";
 import { unlockPdfFile } from "../../utils/pdfTools";
+import { validatePdfFile } from "../../utils/fileValidation";
 import {
   ExamPresetStrip,
   PdfProgressBar,
@@ -130,6 +131,12 @@ export default function UnlockPdfTool() {
         onChange={(e) => {
           const f = e.target.files?.[0];
           if (f) {
+            const check = validatePdfFile(f);
+            if (!check.valid) {
+              setError(check.error);
+              e.target.value = "";
+              return;
+            }
             setSelectedFile(f);
             setError(null);
             setResult(null);

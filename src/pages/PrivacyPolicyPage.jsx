@@ -7,9 +7,9 @@ export default function PrivacyPolicyPage() {
   useEffect(() => {
     window.scrollTo({ top: 0 });
     applySectionSeo({
-      title: "Privacy Policy | SarkariFormat",
+      title: "Privacy Policy — SarkariFormat",
       description:
-        "Learn how SarkariFormat processes exam photos, signatures, and PDFs 100% locally in your browser and handles optional email alert subscriptions.",
+        "Learn how SarkariFormat processes exam photos, signatures, and PDFs 100% locally in your browser with zero server uploads.",
       pathname: "/privacy/",
       faqs: [],
     });

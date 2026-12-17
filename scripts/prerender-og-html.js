@@ -39,6 +39,27 @@ function serializeJsonLd(payload) {
   return JSON.stringify(payload).replace(/</g, "\\u003c");
 }
 
+const STATIC_SEO_ROUTES = [
+  {
+    slug: "privacy",
+    metaTitle: "Privacy Policy — SarkariFormat",
+    metaDescription:
+      "Learn how SarkariFormat processes exam photos, signatures, and PDFs 100% locally in your browser with zero server uploads.",
+    ogImagePath: "/og-image.png",
+    ogImageAlt: "SarkariFormat Privacy Policy — 100% Client-Side Processing",
+    faqs: [],
+  },
+  {
+    slug: "terms",
+    metaTitle: "Terms of Service — SarkariFormat",
+    metaDescription:
+      "Terms of Service and official examination disclaimer for using SarkariFormat browser-based photo, signature, and PDF utilities.",
+    ogImagePath: "/og-image.png",
+    ogImageAlt: "SarkariFormat Terms of Service — Free Exam Document Formatter",
+    faqs: [],
+  },
+];
+
 function buildRouteHeadBlock(seo) {
   const cleanSlug = String(seo.slug || "").trim().replace(/^\/+|\/+$/g, "");
   const pageUrl = cleanSlug ? `${SITE_URL}/${cleanSlug}/` : `${SITE_URL}/`;
@@ -143,6 +164,20 @@ function prerenderOgHtml() {
     }
 
     const routeHeadBlock = buildRouteHeadBlock(seo);
+    const routeHtml = baseHtml.replace(headTagBlockPattern, routeHeadBlock);
+
+    const routeDir = path.join(DIST_DIR, slug);
+    fs.mkdirSync(routeDir, { recursive: true });
+    fs.writeFileSync(path.join(routeDir, "index.html"), routeHtml, "utf8");
+    writtenCount++;
+  }
+
+  for (const staticSeo of STATIC_SEO_ROUTES) {
+    const slug = staticSeo.slug;
+    if (seen.has(slug)) continue;
+    seen.add(slug);
+
+    const routeHeadBlock = buildRouteHeadBlock(staticSeo);
     const routeHtml = baseHtml.replace(headTagBlockPattern, routeHeadBlock);
 
     const routeDir = path.join(DIST_DIR, slug);

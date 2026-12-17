@@ -7,9 +7,9 @@ export default function TermsPage() {
   useEffect(() => {
     window.scrollTo({ top: 0 });
     applySectionSeo({
-      title: "Terms of Service | SarkariFormat",
+      title: "Terms of Service — SarkariFormat",
       description:
-        "Terms of Service and official examination disclaimer for using SarkariFormat browser utilities.",
+        "Terms of Service and official examination disclaimer for using SarkariFormat browser-based photo, signature, and PDF utilities.",
       pathname: "/terms/",
       faqs: [],
     });

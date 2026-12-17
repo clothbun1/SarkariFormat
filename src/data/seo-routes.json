@@ -16,6 +16,18 @@
     }
   },
   {
+    "path": "/all-exams/",
+    "title": "All Exams Photo, Signature & PDF Directory | SarkariFormat",
+    "description": "Browse every Indian government exam formatting tool on SarkariFormat grouped by exam body: UPSC, SSC, BPSC, DSSSB, IBPS, RRB, NTA, GATE, and State PCS.",
+    "ogImage": "/og-image.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "All Exams Photo, Signature & PDF Directory | SarkariFormat",
+      "url": "https://sarkariformat.com/all-exams/"
+    }
+  },
+  {
     "path": "/privacy/",
     "title": "Privacy Policy — SarkariFormat",
     "description": "Learn how SarkariFormat processes exam photos, signatures, and PDFs 100% locally in your browser with zero server uploads or tracking.",

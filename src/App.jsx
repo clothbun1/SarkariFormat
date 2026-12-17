@@ -42,6 +42,7 @@ const QuickHindiTransliteratorModal = lazy(() =>
   import("./components/QuickHindiTransliteratorModal")
 );
 const ExamLandingPage = lazy(() => import("./pages/ExamLandingPage"));
+const AllExamsDirectoryPage = lazy(() => import("./pages/AllExamsDirectoryPage"));
 const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicyPage"));
 const TermsPage = lazy(() => import("./pages/TermsPage"));
 
@@ -687,6 +688,14 @@ export default function App() {
           <Route path="/pdf-tools/:subTool" element={<PdfToolsRouteView />} />
           <Route path="/pdf-problem" element={<PdfToolsRouteView />} />
           <Route
+            path="/all-exams"
+            element={
+              <Suspense fallback={<TabLoadingFallback label="Loading exam directory..." />}>
+                <AllExamsDirectoryPage />
+              </Suspense>
+            }
+          />
+          <Route
             path="/privacy"
             element={
               <Suspense fallback={<TabLoadingFallback label="Loading privacy policy..." />}>
@@ -797,6 +806,12 @@ export default function App() {
                 className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
               >
                 Exam Checklist
+              </Link>
+              <Link
+                to="/all-exams/"
+                className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
+              >
+                All Exams Directory
               </Link>
               <Link
                 to="/privacy/"

@@ -193,6 +193,7 @@ export function applySectionSeo({
   upsertJsonLd("website-schema", null);
   upsertJsonLd("software-schema", null);
   const isLegalPage = cleanPath === "privacy" || cleanPath === "terms";
+  const isDirectoryPage = cleanPath === "all-exams";
   upsertJsonLd(
     "route-schema",
     isLegalPage
@@ -202,6 +203,13 @@ export function applySectionSeo({
           name: title,
           url: canonicalUrl,
         }
+      : isDirectoryPage
+        ? {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: title,
+            url: canonicalUrl,
+          }
       : {
           "@context": "https://schema.org",
           "@type": "WebApplication",

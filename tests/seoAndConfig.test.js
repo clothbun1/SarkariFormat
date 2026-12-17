@@ -39,6 +39,17 @@ describe("Production config, SEO trailing-slash alignment, & security headers", 
     const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     expect(indexHtml).not.toMatch(/\bonload\s*=/i);
     expect(indexHtml).toContain('<link rel="canonical" href="https://sarkariformat.com/" />');
+    expect(indexHtml).toContain("SarkariFormat (Sarkari Format)");
+
+    const websiteMatch = indexHtml.match(
+      /<script type="application\/ld\+json" id="website-schema">([\s\S]*?)<\/script>/
+    );
+    expect(websiteMatch).toBeTruthy();
+    const websiteJson = JSON.parse(websiteMatch[1]);
+    expect(websiteJson["@type"]).toBe("WebSite");
+    expect(websiteJson.name).toBe("SarkariFormat");
+    expect(websiteJson.alternateName).toContain("Sarkari Format");
+    expect(websiteJson.url).toBe("https://sarkariformat.com/");
   });
 
   it("ensures every <loc> in public/sitemap.xml ends with a trailing slash and excludes duplicate NEET alias", () => {

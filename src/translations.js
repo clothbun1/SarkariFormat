@@ -9,7 +9,7 @@ export const translations = {
     heroTag: "Updated for 2026/2027 Official Exam Guidelines",
     heroTitle: "Resize your exam photo & signature so the portal actually accepts it.",
     heroSubtitle:
-      "Exact pixel dimensions, clean white backgrounds, and strict KB limits for BPSC, SSC, UPSC, DSSSB, and 80+ Indian exam portals.",
+      "Sarkari Format (SarkariFormat) gives you exact pixel dimensions, clean white backgrounds, and strict KB limits for BPSC, SSC, UPSC, DSSSB, and 80+ Indian exam portals.",
     searchPlaceholder:
       "Search 80+ exam presets (e.g., BPSC SDM, SSC CGL, UPSC, DSSSB)...",
     chooseFile: "Choose File",

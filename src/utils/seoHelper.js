@@ -112,9 +112,9 @@ function applySocialMeta({ title, description, url, imageUrl, imageAlt }) {
 
 export function applyHomepageSeo(faqs = []) {
   const title =
-    "SarkariFormat — Online Photo, Signature & 100KB PDF Formatter for Govt Exams";
+    "SarkariFormat (Sarkari Format) — Photo, Signature & PDF Resizer for Govt Exams";
   const description =
-    "Resize photos, signatures, and compress PDFs to exact official exam specifications for SSC, UPSC, BPSC, RRB, and State PCS. 100% private in-browser tool.";
+    "SarkariFormat (Sarkari Format) is a free browser tool to resize photos, signatures, and PDFs for Indian govt exams like UPSC, SSC, BPSC, NTA, and GATE.";
   const canonicalUrl = `${CANONICAL_ORIGIN}/`;
   const imageUrl = resolveImageUrl("/og-image.png");
   const imageAlt =

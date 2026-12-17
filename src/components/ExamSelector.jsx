@@ -34,10 +34,31 @@ const FEATURED_POPULAR_PRESET_IDS = [
 
 const FEATURED_PDF_BENTO_CARDS = [
   {
+    slug: "bpsc-dual-signature",
+    title: "BPSC Dual Signature Kit",
+    summary: "Format BPSC English & Hindi signatures (300×180 px, 5–20 KB) together.",
+    badges: ["Dual Lang", "5–20 KB", "White BG"],
+    badgeClass: "border-stone-200 bg-[#FAF8F5] text-stone-700",
+  },
+  {
     slug: "bpsc-100kb-pdf-compressor",
-    title: "100 KB PDF Sizer",
+    title: "BPSC 100 KB PDF Sizer",
     summary: "Grayscale clean & shrink BPSC / State PCS certificates under 100 KB.",
     badges: ["Max 100 KB", "A4 PDF", "Grayscale"],
+    badgeClass: "border-stone-200 bg-[#FAF8F5] text-stone-700",
+  },
+  {
+    slug: "upsc-300kb-pdf-compressor",
+    title: "UPSC & NTA 300 KB PDF",
+    summary: "Compress UPSC, NEET & JEE category/PwBD certificates to 50–300 KB.",
+    badges: ["50–300 KB", "A4 PDF", "Instant"],
+    badgeClass: "border-stone-200 bg-[#FAF8F5] text-stone-700",
+  },
+  {
+    slug: "rrb-400kb-pdf-compressor",
+    title: "RRB 400 KB PDF Compressor",
+    summary: "Shrink RRB SC/ST travel pass & caste certificates cleanly under 400 KB.",
+    badges: ["Max 400 KB", "A4 PDF", "Railways"],
     badgeClass: "border-stone-200 bg-[#FAF8F5] text-stone-700",
   },
   {

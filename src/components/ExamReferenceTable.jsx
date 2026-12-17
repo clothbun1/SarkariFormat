@@ -4,6 +4,7 @@ import { Table2, ArrowUpRight, AlertTriangle } from "lucide-react";
 import {
   EXAM_CATEGORIES,
   EXAM_PRESETS,
+  SEO_TOOL_LANDINGS,
   categoryIdToSlug,
   categorySlugToId,
   matchesCategoryFilter,
@@ -214,6 +215,35 @@ export default function ExamReferenceTable({ selectedPresetId }) {
           </button>
         </div>
       )}
+
+      <details className="border-t border-stone-200 bg-white px-4 py-3 sm:px-5 print:hidden">
+        <summary className="cursor-pointer text-xs font-semibold text-stone-700 hover:text-rose-700">
+          Complete Crawlable A–Z Index ({EXAM_PRESETS.length + SEO_TOOL_LANDINGS.length} Exam &amp; PDF Tool Links)
+        </summary>
+        <nav
+          aria-label="Complete exam and PDF tool links"
+          className="mt-3 grid grid-cols-1 gap-x-4 gap-y-1.5 border-t border-stone-100 pt-3 text-xs sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {SEO_TOOL_LANDINGS.map((tool) => (
+            <Link
+              key={tool.slug}
+              to={`/${tool.slug}/`}
+              className="truncate text-stone-700 hover:text-rose-700 hover:underline"
+            >
+              {tool.exam} — {tool.docType}
+            </Link>
+          ))}
+          {EXAM_PRESETS.map((preset) => (
+            <Link
+              key={preset.id}
+              to={`/${preset.slug}/`}
+              className="truncate text-stone-700 hover:text-rose-700 hover:underline"
+            >
+              {preset.exam} — {preset.docType} ({preset.widthPx}×{preset.heightPx} px)
+            </Link>
+          ))}
+        </nav>
+      </details>
     </section>
   );
 }

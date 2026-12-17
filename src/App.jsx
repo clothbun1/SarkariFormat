@@ -69,9 +69,9 @@ const PDF_TOOL_LABELS = {
 const HERO_QUICK_TAGS = [
   { label: "All Exams", to: "/" },
   { label: "BPSC Special", to: "/bpsc/" },
-  { label: "DSSSB Delhi", to: "/dsssb/" },
-  { label: "SSC", to: "/ssc/" },
-  { label: "UPSC", to: "/upsc/" },
+  { label: "DSSSB Postcard Photo", to: "/dsssb-postcard-photo-resizer/" },
+  { label: "SSC Signature", to: "/ssc-signature-resizer/" },
+  { label: "UPSC Photo", to: "/upsc-photo-resizer/" },
   { label: "Defence & Police", to: "/category/defence-police/" },
   { label: "All Exams Checklist", to: "/checklist/" },
 ];

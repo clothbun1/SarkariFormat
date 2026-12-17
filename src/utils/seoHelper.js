@@ -131,14 +131,15 @@ export function applyHomepageSeo(faqs = []) {
     imageAlt,
   });
 
-  upsertJsonLd(
-    "software-schema",
-    buildSoftwareApplicationSchema({
-      name: title,
-      url: canonicalUrl,
-      description,
-    })
-  );
+  upsertJsonLd("software-schema", null);
+  upsertJsonLd("route-schema", null);
+  upsertJsonLd("website-schema", {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "SarkariFormat",
+    alternateName: ["Sarkari Format", "sarkariformat.com"],
+    url: canonicalUrl,
+  });
 
   upsertJsonLd("sarkariformat-schema-faq", null);
   if (faqs.length > 0) {
@@ -189,13 +190,26 @@ export function applySectionSeo({
     imageAlt: resolvedAlt,
   });
 
+  upsertJsonLd("website-schema", null);
+  upsertJsonLd("software-schema", null);
+  const isLegalPage = cleanPath === "privacy" || cleanPath === "terms";
   upsertJsonLd(
-    "software-schema",
-    buildSoftwareApplicationSchema({
-      name: title.split(" | ")[0],
-      url: canonicalUrl,
-      description,
-    })
+    "route-schema",
+    isLegalPage
+      ? {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: title,
+          url: canonicalUrl,
+        }
+      : {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: title.split(" | ")[0],
+          url: canonicalUrl,
+          applicationCategory: "UtilitiesApplication",
+          operatingSystem: "All",
+        }
   );
 
   upsertJsonLd("sarkariformat-schema-faq", null);
@@ -222,6 +236,7 @@ export function applyLandingPageSeo({
   description,
   slug,
   faqs = [],
+  schema = null,
   imagePath = "/og-image.png",
   imageAlt,
 }) {
@@ -245,13 +260,18 @@ export function applyLandingPageSeo({
     imageAlt: resolvedAlt,
   });
 
+  upsertJsonLd("website-schema", null);
+  upsertJsonLd("software-schema", null);
   upsertJsonLd(
-    "software-schema",
-    buildSoftwareApplicationSchema({
+    "route-schema",
+    schema || {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
       name: title.split(" | ")[0],
       url: canonicalUrl,
-      description,
-    })
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "All",
+    }
   );
 
   upsertJsonLd("sarkariformat-schema-faq", null);

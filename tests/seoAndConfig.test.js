@@ -41,6 +41,9 @@ describe("Production config, SEO trailing-slash alignment, & security headers", 
     expect(indexHtml).toContain('<link rel="canonical" href="https://sarkariformat.com/" />');
     expect(indexHtml).toContain("SarkariFormat (Sarkari Format)");
 
+    expect(indexHtml).toContain("<!-- ROUTE_SCHEMA_START -->");
+    expect(indexHtml).toContain("<!-- ROUTE_SCHEMA_END -->");
+
     const websiteMatch = indexHtml.match(
       /<script type="application\/ld\+json" id="website-schema">([\s\S]*?)<\/script>/
     );
@@ -50,6 +53,36 @@ describe("Production config, SEO trailing-slash alignment, & security headers", 
     expect(websiteJson.name).toBe("SarkariFormat");
     expect(websiteJson.alternateName).toContain("Sarkari Format");
     expect(websiteJson.url).toBe("https://sarkariformat.com/");
+  });
+
+  it("matches src/data/seo-routes.json 1:1 with public/sitemap.xml with unique titles and valid schemas", () => {
+    const xml = fs.readFileSync(path.join(ROOT, "public", "sitemap.xml"), "utf8");
+    const sitemapPaths = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(
+      (m) => new URL(m[1]).pathname
+    );
+    const seoRoutes = JSON.parse(
+      fs.readFileSync(path.join(ROOT, "src", "data", "seo-routes.json"), "utf8")
+    );
+    const pkg = JSON.parse(
+      fs.readFileSync(path.join(ROOT, "package.json"), "utf8")
+    );
+
+    expect(pkg.scripts.build).toContain("node scripts/prerender-meta.mjs");
+    expect(seoRoutes.length).toBe(sitemapPaths.length);
+
+    const routeSet = new Set(seoRoutes.map((r) => r.path));
+    const titleSet = new Set(seoRoutes.map((r) => r.title));
+    expect(routeSet.size).toBe(sitemapPaths.length);
+    expect(titleSet.size).toBe(sitemapPaths.length);
+    for (const p of sitemapPaths) {
+      expect(routeSet.has(p)).toBe(true);
+    }
+
+    const home = seoRoutes.find((r) => r.path === "/");
+    expect(home.schema["@type"]).toBe("WebSite");
+    expect(home.schema.alternateName).toContain("Sarkari Format");
+    expect(seoRoutes.find((r) => r.path === "/privacy/").schema["@type"]).toBe("WebPage");
+    expect(seoRoutes.find((r) => r.path === "/terms/").schema["@type"]).toBe("WebPage");
   });
 
   it("ensures every <loc> in public/sitemap.xml ends with a trailing slash and excludes duplicate NEET alias", () => {

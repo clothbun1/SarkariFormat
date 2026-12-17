@@ -5,6 +5,11 @@ import {
   formatCmDimensions,
   getPortalUrl,
 } from "../data/examPresets.js";
+import seoRoutes from "../data/seo-routes.json" with { type: "json" };
+
+const SEO_ROUTE_BY_PATH = new Map(
+  seoRoutes.map((entry) => [entry.path, entry])
+);
 
 export const DEFAULT_OG_IMAGE_PATH = "/og-image.png";
 
@@ -101,6 +106,7 @@ export function buildLandingSeoContent(slug) {
       })
       .filter(Boolean);
 
+    const seoEntry = SEO_ROUTE_BY_PATH.get(`/${tool.slug}/`);
     return {
       kind: tool.kind,
       tool,
@@ -109,8 +115,9 @@ export function buildLandingSeoContent(slug) {
       exam: tool.exam,
       docType: tool.docType,
       h1: tool.h1,
-      metaTitle: tool.metaTitle,
-      metaDescription: tool.metaDescription,
+      metaTitle: seoEntry?.title || tool.metaTitle,
+      metaDescription: seoEntry?.description || tool.metaDescription,
+      schema: seoEntry?.schema || null,
       dimensionsLabel: tool.dimensionsLabel,
       cmLabel: tool.cmLabel,
       dpi: tool.dpi,
@@ -134,8 +141,13 @@ export function buildLandingSeoContent(slug) {
     preset.heightPx,
     preset.dpi
   );
-  const title = `${preset.exam} ${preset.docType} Resizer Online — Exact KB & Pixels | SarkariFormat`;
-  const description = `Free online ${preset.exam} ${preset.docType} resizer. Crop and compress to exact official dimensions (${preset.widthPx}x${preset.heightPx} px, ${preset.minKB}-${preset.maxKB} KB) for official portal upload. 100% private in-browser.`;
+  const seoEntry = SEO_ROUTE_BY_PATH.get(`/${preset.slug}/`);
+  const title =
+    seoEntry?.title ||
+    `${preset.exam} ${preset.docType} Resizer Online — Exact KB & Pixels | SarkariFormat`;
+  const description =
+    seoEntry?.description ||
+    `Free online ${preset.exam} ${preset.docType} resizer. Crop and compress to exact official dimensions (${preset.widthPx}x${preset.heightPx} px, ${preset.minKB}-${preset.maxKB} KB) for official portal upload. 100% private in-browser.`;
 
   const faqs = buildExamFaqs(preset);
 
@@ -162,6 +174,7 @@ export function buildLandingSeoContent(slug) {
     category: preset.category,
     exam: preset.exam,
     docType: preset.docType,
+    schema: seoEntry?.schema || null,
     h1: `${preset.exam} ${preset.docType} Resizer & Compressor — Exact Official Dimensions`,
     metaTitle: title,
     metaDescription: description,

@@ -70,6 +70,7 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
       description: pageContent.metaDescription,
       slug: canonicalSlug,
       faqs: pageContent.faqs,
+      schema: pageContent.schema,
       imagePath: pageContent.ogImagePath,
       imageAlt: pageContent.ogImageAlt,
     });

@@ -1,0 +1,1288 @@
+[
+  {
+    "path": "/",
+    "title": "SarkariFormat (Sarkari Format) — Photo, Signature & PDF Resizer for Govt Exams",
+    "description": "SarkariFormat (Sarkari Format) is a free browser tool to resize photos, signatures, and PDFs for Indian govt exams like UPSC, SSC, BPSC, NTA, and GATE.",
+    "ogImage": "/og-image.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "SarkariFormat",
+      "alternateName": [
+        "Sarkari Format",
+        "sarkariformat.com"
+      ],
+      "url": "https://sarkariformat.com/"
+    }
+  },
+  {
+    "path": "/privacy/",
+    "title": "Privacy Policy — SarkariFormat",
+    "description": "Learn how SarkariFormat processes exam photos, signatures, and PDFs 100% locally in your browser with zero server uploads or tracking.",
+    "ogImage": "/og-image.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Privacy Policy — SarkariFormat",
+      "url": "https://sarkariformat.com/privacy/"
+    }
+  },
+  {
+    "path": "/terms/",
+    "title": "Terms of Service — SarkariFormat",
+    "description": "Terms of Service and official examination disclaimer for using SarkariFormat browser-based photo, signature, and PDF utilities.",
+    "ogImage": "/og-image.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Terms of Service — SarkariFormat",
+      "url": "https://sarkariformat.com/terms/"
+    }
+  },
+  {
+    "path": "/aadhaar-pdf-unlocker/",
+    "title": "e-Aadhaar / e-PAN Password Removal PDF (10–300 KB) | SarkariFormat",
+    "description": "Remove password protection from e-Aadhaar, e-PAN, and bank passbook PDFs locally in your browser so government exam portals accept your upload.",
+    "ogImage": "/og/aadhaar-pdf-unlocker.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "e-Aadhaar / e-PAN Password Removal PDF",
+      "url": "https://sarkariformat.com/aadhaar-pdf-unlocker/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/afcat-photo-resizer/",
+    "title": "AFCAT Photograph Resizer (200×250 px) | SarkariFormat",
+    "description": "Resize AFCAT Photograph to 200×250 px (200 DPI, 10–50 KB JPG, afcat-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/afcat-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "AFCAT Photograph Resizer",
+      "url": "https://sarkariformat.com/afcat-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/afcat-thumb-resizer/",
+    "title": "AFCAT Thumb Impression Resizer (200×100 px) | SarkariFormat",
+    "description": "Resize AFCAT Thumb Impression to 200×100 px (200 DPI, 10–50 KB JPG, afcat-thumb.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/afcat-thumb-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "AFCAT Thumb Impression Resizer",
+      "url": "https://sarkariformat.com/afcat-thumb-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/agniveer-vayu-photo-resizer/",
+    "title": "Agniveer Vayu Photograph Resizer (200×250 px) | SarkariFormat",
+    "description": "Resize Agniveer Vayu (IAF) Photograph to 200×250 px (200 DPI, 10–50 KB JPG, agniveer-vayu-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/agniveer-vayu-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Agniveer Vayu Photograph Resizer",
+      "url": "https://sarkariformat.com/agniveer-vayu-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/agniveer-vayu-signature-resizer/",
+    "title": "Agniveer Vayu Signature Resizer (200×100 px) | SarkariFormat",
+    "description": "Resize Agniveer Vayu (IAF) Signature to 200×100 px (200 DPI, 10–50 KB JPG, agniveer-vayu-sign.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/agniveer-vayu-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Agniveer Vayu Signature Resizer",
+      "url": "https://sarkariformat.com/agniveer-vayu-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/aibe-photo-resizer/",
+    "title": "AIBE Photograph Resizer (350×450 px) | SarkariFormat",
+    "description": "Resize AIBE (Bar Council of India) Photograph to 350×450 px (200 DPI, 10–50 KB JPG, aibe-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/aibe-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "AIBE Photograph Resizer",
+      "url": "https://sarkariformat.com/aibe-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/aibe-signature-resizer/",
+    "title": "AIBE Signature Resizer (350×150 px) | SarkariFormat",
+    "description": "Resize AIBE (Bar Council of India) Signature to 350×150 px (200 DPI, 10–20 KB JPG, aibe-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/aibe-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "AIBE Signature Resizer",
+      "url": "https://sarkariformat.com/aibe-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/army-agniveer-photo-resizer/",
+    "title": "Agniveer Photograph Resizer (200×250 px) | SarkariFormat",
+    "description": "Resize Agniveer (Indian Army) Photograph to 200×250 px (200 DPI, 5–20 KB JPG, army-agniveer-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/army-agniveer-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Agniveer Photograph Resizer",
+      "url": "https://sarkariformat.com/army-agniveer-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/army-agniveer-signature-resizer/",
+    "title": "Agniveer Signature Resizer (200×80 px) | SarkariFormat",
+    "description": "Resize Agniveer (Indian Army) Signature to 200×80 px (200 DPI, 5–10 KB JPG, army-agniveer-sign.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/army-agniveer-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Agniveer Signature Resizer",
+      "url": "https://sarkariformat.com/army-agniveer-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/bihar-police-english-signature-resizer/",
+    "title": "Bihar Police English Signature Resizer (200×80 px) | SarkariFormat",
+    "description": "Resize Bihar Police (CSBC/BPSSC) English Signature to 200×80 px (200 DPI, 5–25 KB JPG, bihar-police-eng-sign.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/bihar-police-english-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Bihar Police English Signature Resizer",
+      "url": "https://sarkariformat.com/bihar-police-english-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/bihar-police-hindi-signature-resizer/",
+    "title": "Bihar Police Hindi Signature Resizer (200×80 px) | SarkariFormat",
+    "description": "Resize Bihar Police (CSBC/BPSSC) Hindi Signature to 200×80 px (200 DPI, 5–25 KB JPG, bihar-police-hin-sign.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/bihar-police-hindi-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Bihar Police Hindi Signature Resizer",
+      "url": "https://sarkariformat.com/bihar-police-hindi-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/bihar-police-photo-resizer/",
+    "title": "Bihar Police Photograph Resizer (200×250 px) | SarkariFormat",
+    "description": "Resize Bihar Police (CSBC/BPSSC) Photograph to 200×250 px (200 DPI, 10–25 KB JPG, bihar-police-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/bihar-police-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Bihar Police Photograph Resizer",
+      "url": "https://sarkariformat.com/bihar-police-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/bihar-stet-photo-resizer/",
+    "title": "Bihar STET Photograph Resizer (200×230 px) | SarkariFormat",
+    "description": "Resize Bihar STET (BSEB) Photograph to 200×230 px (200 DPI, 20–100 KB JPG, stet-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/bihar-stet-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Bihar STET Photograph Resizer",
+      "url": "https://sarkariformat.com/bihar-stet-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/bihar-stet-signature-resizer/",
+    "title": "Bihar STET Signature Resizer (200×100 px) | SarkariFormat",
+    "description": "Resize Bihar STET (BSEB) Signature to 200×100 px (200 DPI, 10–50 KB JPG, stet-sign.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/bihar-stet-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Bihar STET Signature Resizer",
+      "url": "https://sarkariformat.com/bihar-stet-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/bpsc-100kb-pdf-compressor/",
+    "title": "BPSC 100 KB Certificate PDF (10–100 KB) | SarkariFormat",
+    "description": "Compress BPSC 10th marksheet, domicile, and caste certificate PDFs strictly under 100 KB in A4 format with grayscale text enhancement. 100% private in-browser.",
+    "ogImage": "/og/bpsc-100kb-pdf-compressor.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "BPSC 100 KB Certificate PDF",
+      "url": "https://sarkariformat.com/bpsc-100kb-pdf-compressor/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/bpsc-dual-signature/",
+    "title": "BPSC Dual Signatures (English & Hindi) + 100 KB PDF | SarkariFormat",
+    "description": "Free online BPSC English & Hindi signature resizer (300x180 px, 5-20 KB) and 100 KB certificate PDF compressor for bpsconline.bihar.gov.in. 100% private.",
+    "ogImage": "/og/bpsc-dual-signature.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "BPSC Dual Signatures (English & Hindi) + 100 KB PDF",
+      "url": "https://sarkariformat.com/bpsc-dual-signature/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/bpsc-english-signature-resizer/",
+    "title": "BPSC English Signature Resizer (300×180 px) | SarkariFormat",
+    "description": "Resize BPSC (Bihar) English Signature to 300×180 px (200 DPI, 5–20 KB JPG, bpsc-eng-sign.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/bpsc-english-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "BPSC English Signature Resizer",
+      "url": "https://sarkariformat.com/bpsc-english-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/bpsc-hindi-signature-resizer/",
+    "title": "BPSC Hindi Signature Resizer (300×180 px) | SarkariFormat",
+    "description": "Resize BPSC (Bihar) Hindi Signature to 300×180 px (200 DPI, 5–20 KB JPG, bpsc-hin-sign.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/bpsc-hindi-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "BPSC Hindi Signature Resizer",
+      "url": "https://sarkariformat.com/bpsc-hindi-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/bpsc-photo-resizer/",
+    "title": "BPSC Photograph Resizer (250×300 px) | SarkariFormat",
+    "description": "Resize BPSC (Bihar) Photograph to 250×300 px (200 DPI, 10–50 KB JPG, bpsc-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/bpsc-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "BPSC Photograph Resizer",
+      "url": "https://sarkariformat.com/bpsc-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/clat-photo-resizer/",
+    "title": "CLAT Passport Photograph Resizer (413×531 px) | SarkariFormat",
+    "description": "Resize CLAT (UG/PG) Passport Photograph to 413×531 px (300 DPI, 20–500 KB JPG, clat-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/clat-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "CLAT Passport Photograph Resizer",
+      "url": "https://sarkariformat.com/clat-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/clat-signature-resizer/",
+    "title": "CLAT Signature Resizer (350×150 px) | SarkariFormat",
+    "description": "Resize CLAT (UG/PG) Signature to 350×150 px (200 DPI, 10–100 KB JPG, clat-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/clat-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "CLAT Signature Resizer",
+      "url": "https://sarkariformat.com/clat-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/ctet-photo-resizer/",
+    "title": "CTET Photograph Resizer (200×250 px) | SarkariFormat",
+    "description": "Resize CTET (CBSE) Photograph to 200×250 px (200 DPI, 10–100 KB JPG, ctet-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/ctet-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "CTET Photograph Resizer",
+      "url": "https://sarkariformat.com/ctet-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/ctet-signature-resizer/",
+    "title": "CTET Signature Resizer (200×85 px) | SarkariFormat",
+    "description": "Resize CTET (CBSE) Signature to 200×85 px (200 DPI, 3–30 KB JPG, ctet-sign.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/ctet-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "CTET Signature Resizer",
+      "url": "https://sarkariformat.com/ctet-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/cuet-ug-photo-resizer/",
+    "title": "CUET UG Photograph Resizer (350×450 px) | SarkariFormat",
+    "description": "Resize CUET UG (NTA) Photograph to 350×450 px (200 DPI, 10–200 KB JPG, cuet-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/cuet-ug-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "CUET UG Photograph Resizer",
+      "url": "https://sarkariformat.com/cuet-ug-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/cuet-ug-signature-resizer/",
+    "title": "CUET UG Signature Resizer (350×150 px) | SarkariFormat",
+    "description": "Resize CUET UG (NTA) Signature to 350×150 px (200 DPI, 4–30 KB JPG, cuet-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/cuet-ug-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "CUET UG Signature Resizer",
+      "url": "https://sarkariformat.com/cuet-ug-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/delhi-police-signature-resizer/",
+    "title": "Delhi Police Signature (SSC Rules) Resizer | SarkariFormat",
+    "description": "Resize Delhi Police (via SSC) Signature (SSC Rules) to 709×236 px (300 DPI, 10–20 KB JPG, ssc-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/delhi-police-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Delhi Police Signature (SSC Rules) Resizer",
+      "url": "https://sarkariformat.com/delhi-police-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/djs-photo-resizer/",
+    "title": "Delhi Judicial Service Photograph Resizer | SarkariFormat",
+    "description": "Resize Delhi Judicial Service (DJS) Photograph to 200×240 px (200 DPI, 20–50 KB JPG, djs-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/djs-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Delhi Judicial Service Photograph Resizer",
+      "url": "https://sarkariformat.com/djs-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/djs-signature-resizer/",
+    "title": "Delhi Judicial Service Signature Resizer (140×80 px) | SarkariFormat",
+    "description": "Resize Delhi Judicial Service (DJS) Signature to 140×80 px (200 DPI, 10–20 KB JPG, djs-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/djs-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Delhi Judicial Service Signature Resizer",
+      "url": "https://sarkariformat.com/djs-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/dsssb-left-thumb-resizer/",
+    "title": "DSSSB Left Thumb Impression Resizer (110×140 px) | SarkariFormat",
+    "description": "Resize DSSSB Left Thumb Impression to 110×140 px (96 DPI, 10–40 KB JPG, dsssb-left-thumb.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/dsssb-left-thumb-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "DSSSB Left Thumb Impression Resizer",
+      "url": "https://sarkariformat.com/dsssb-left-thumb-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/dsssb-postcard-photo-resizer/",
+    "title": "DSSSB Postcard Photograph (5×7 in) Resizer | SarkariFormat",
+    "description": "Resize DSSSB Postcard Photograph (5×7 in) to 480×672 px (96 DPI, 50–300 KB JPG, dsssb-postcard-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/dsssb-postcard-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "DSSSB Postcard Photograph (5×7 in) Resizer",
+      "url": "https://sarkariformat.com/dsssb-postcard-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/dsssb-right-thumb-resizer/",
+    "title": "DSSSB Right Thumb Impression Resizer (110×140 px) | SarkariFormat",
+    "description": "Resize DSSSB Right Thumb Impression to 110×140 px (96 DPI, 10–40 KB JPG, dsssb-right-thumb.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/dsssb-right-thumb-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "DSSSB Right Thumb Impression Resizer",
+      "url": "https://sarkariformat.com/dsssb-right-thumb-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/dsssb-signature-resizer/",
+    "title": "DSSSB Signature Resizer (140×110 px) | SarkariFormat",
+    "description": "Resize DSSSB Signature to 140×110 px (96 DPI, 10–40 KB JPG, dsssb-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/dsssb-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "DSSSB Signature Resizer",
+      "url": "https://sarkariformat.com/dsssb-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/gate-photo-resizer/",
+    "title": "GATE Photograph Resizer (480×640 px) | SarkariFormat",
+    "description": "Resize GATE (IIT GOAPS) Photograph to 480×640 px (200 DPI, 5–600 KB JPG, gate-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/gate-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "GATE Photograph Resizer",
+      "url": "https://sarkariformat.com/gate-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/gate-signature-resizer/",
+    "title": "GATE Signature Resizer (560×160 px) | SarkariFormat",
+    "description": "Resize GATE (IIT GOAPS) Signature to 560×160 px (200 DPI, 5–200 KB JPG, gate-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/gate-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "GATE Signature Resizer",
+      "url": "https://sarkariformat.com/gate-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/hssc-cet-photo-resizer/",
+    "title": "HSSC CET Photograph Resizer (138×177 px) | SarkariFormat",
+    "description": "Resize HSSC CET (Haryana Group C & D) Photograph to 138×177 px (200 DPI, 20–40 KB JPG, hssc-cet-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/hssc-cet-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "HSSC CET Photograph Resizer",
+      "url": "https://sarkariformat.com/hssc-cet-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/hssc-cet-signature-resizer/",
+    "title": "HSSC CET Signature Resizer (138×59 px) | SarkariFormat",
+    "description": "Resize HSSC CET (Haryana Group C & D) Signature to 138×59 px (200 DPI, 10–30 KB JPG, hssc-cet-sign.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/hssc-cet-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "HSSC CET Signature Resizer",
+      "url": "https://sarkariformat.com/hssc-cet-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/iaf-agniveervayu-slate-photo-resizer/",
+    "title": "Agniveer Vayu Chalk Slate Photo (350×450) Resizer | SarkariFormat",
+    "description": "Resize Agniveer Vayu (IAF) Chalk Slate Photo (350×450) to 350×450 px (200 DPI, 10–50 KB JPG, iaf-agniveer-slate-photo.jpg) locally in browser.",
+    "ogImage": "/og/iaf-agniveervayu-slate-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Agniveer Vayu Chalk Slate Photo (350×450) Resizer",
+      "url": "https://sarkariformat.com/iaf-agniveervayu-slate-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/ibps-sbi-declaration-resizer/",
+    "title": "IBPS / SBI Handwritten Declaration Resizer | SarkariFormat",
+    "description": "Resize IBPS / SBI Handwritten Declaration to 800×400 px (200 DPI, 50–100 KB JPG, ibps-declaration.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/ibps-sbi-declaration-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "IBPS / SBI Handwritten Declaration Resizer",
+      "url": "https://sarkariformat.com/ibps-sbi-declaration-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/ibps-sbi-left-thumb-resizer/",
+    "title": "IBPS / SBI Left Thumb Resizer (240×240 px) | SarkariFormat",
+    "description": "Resize IBPS / SBI Left Thumb to 240×240 px (200 DPI, 20–50 KB JPG, ibps-left-thumb.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/ibps-sbi-left-thumb-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "IBPS / SBI Left Thumb Resizer",
+      "url": "https://sarkariformat.com/ibps-sbi-left-thumb-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/ibps-sbi-photo-resizer/",
+    "title": "IBPS / SBI Photograph Resizer (200×230 px) | SarkariFormat",
+    "description": "Resize IBPS / SBI Photograph to 200×230 px (200 DPI, 20–50 KB JPG, ibps-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/ibps-sbi-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "IBPS / SBI Photograph Resizer",
+      "url": "https://sarkariformat.com/ibps-sbi-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/ibps-sbi-signature-resizer/",
+    "title": "IBPS / SBI Signature Resizer (140×60 px) | SarkariFormat",
+    "description": "Resize IBPS / SBI Signature to 140×60 px (200 DPI, 10–20 KB JPG, ibps-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/ibps-sbi-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "IBPS / SBI Signature Resizer",
+      "url": "https://sarkariformat.com/ibps-sbi-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/india-post-gds-photo-resizer/",
+    "title": "India Post GDS Photograph Resizer (320×400 px) | SarkariFormat",
+    "description": "Resize India Post GDS Photograph to 320×400 px (200 DPI, 30–100 KB JPG, gds-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/india-post-gds-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "India Post GDS Photograph Resizer",
+      "url": "https://sarkariformat.com/india-post-gds-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/india-post-gds-signature-resizer/",
+    "title": "India Post GDS Signature Resizer (300×120 px) | SarkariFormat",
+    "description": "Resize India Post GDS Signature to 300×120 px (200 DPI, 20–100 KB JPG, gds-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/india-post-gds-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "India Post GDS Signature Resizer",
+      "url": "https://sarkariformat.com/india-post-gds-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/jee-main-photo-resizer/",
+    "title": "JEE Main Photograph Resizer (330×430 px) | SarkariFormat",
+    "description": "Resize JEE Main (NTA) Photograph to 330×430 px (200 DPI, 10–200 KB JPG, Photograph.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/jee-main-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "JEE Main Photograph Resizer",
+      "url": "https://sarkariformat.com/jee-main-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/jee-main-signature-resizer/",
+    "title": "JEE Main Signature Resizer (350×150 px) | SarkariFormat",
+    "description": "Resize JEE Main (NTA) Signature to 350×150 px (200 DPI, 10–100 KB JPG, Signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/jee-main-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "JEE Main Signature Resizer",
+      "url": "https://sarkariformat.com/jee-main-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/mp-sfs-photo-resizer/",
+    "title": "MP State Forest Service Photograph Resizer | SarkariFormat",
+    "description": "Resize MP State Forest Service (MP SFS) Photograph to 275×354 px (200 DPI, 20–100 KB JPG, mp-sfs-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/mp-sfs-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "MP State Forest Service Photograph Resizer",
+      "url": "https://sarkariformat.com/mp-sfs-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/mp-sfs-signature-resizer/",
+    "title": "MP State Forest Service Signature Resizer | SarkariFormat",
+    "description": "Resize MP State Forest Service (MP SFS) Signature to 275×118 px (200 DPI, 10–100 KB JPG, mp-sfs-sign.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/mp-sfs-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "MP State Forest Service Signature Resizer",
+      "url": "https://sarkariformat.com/mp-sfs-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/mpcj-photo-resizer/",
+    "title": "MP Judicial Service Photograph Resizer (200×300 px) | SarkariFormat",
+    "description": "Resize MP Judicial Service (MPCJ) Photograph to 200×300 px (200 DPI, 20–50 KB JPG, mpcj-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/mpcj-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "MP Judicial Service Photograph Resizer",
+      "url": "https://sarkariformat.com/mpcj-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/mpcj-signature-resizer/",
+    "title": "MP Judicial Service Signature Resizer (150×80 px) | SarkariFormat",
+    "description": "Resize MP Judicial Service (MPCJ) Signature to 150×80 px (200 DPI, 10–20 KB JPG, mpcj-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/mpcj-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "MP Judicial Service Signature Resizer",
+      "url": "https://sarkariformat.com/mpcj-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/mppsc-photo-resizer/",
+    "title": "MPPSC Photograph Resizer (275×354 px) | SarkariFormat",
+    "description": "Resize MPPSC (Madhya Pradesh) Photograph to 275×354 px (200 DPI, 20–100 KB JPG, mppsc-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/mppsc-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "MPPSC Photograph Resizer",
+      "url": "https://sarkariformat.com/mppsc-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/mppsc-signature-resizer/",
+    "title": "MPPSC Signature Resizer (275×118 px) | SarkariFormat",
+    "description": "Resize MPPSC (Madhya Pradesh) Signature to 275×118 px (200 DPI, 20–100 KB JPG, mppsc-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/mppsc-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "MPPSC Signature Resizer",
+      "url": "https://sarkariformat.com/mppsc-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/mpsc-photo-resizer/",
+    "title": "MPSC Photograph Resizer (128×160 px) | SarkariFormat",
+    "description": "Resize MPSC (Maharashtra) Photograph to 128×160 px (200 DPI, 10–50 KB JPG, mpsc_p.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/mpsc-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "MPSC Photograph Resizer",
+      "url": "https://sarkariformat.com/mpsc-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/mpsc-signature-resizer/",
+    "title": "MPSC Signature Resizer (128×55 px) | SarkariFormat",
+    "description": "Resize MPSC (Maharashtra) Signature to 128×55 px (200 DPI, 10–50 KB JPG, mpsc_s.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/mpsc-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "MPSC Signature Resizer",
+      "url": "https://sarkariformat.com/mpsc-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/neet-ug-finger-impressions-resizer/",
+    "title": "NEET UG All Fingers & Thumbs Impression Resizer | SarkariFormat",
+    "description": "Resize NEET UG (NTA) All Fingers & Thumbs Impression to 600×300 px (200 DPI, 10–200 KB JPG, neet-finger-impressions.jpg) locally in browser.",
+    "ogImage": "/og/neet-ug-finger-impressions-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "NEET UG All Fingers & Thumbs Impression Resizer",
+      "url": "https://sarkariformat.com/neet-ug-finger-impressions-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/neet-ug-passport-photo-resizer/",
+    "title": "NEET UG Passport Photo Resizer (350×450 px) | SarkariFormat",
+    "description": "Resize NEET UG (NTA) Passport Photo to 350×450 px (200 DPI, 10–200 KB JPG, neet-passport-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/neet-ug-passport-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "NEET UG Passport Photo Resizer",
+      "url": "https://sarkariformat.com/neet-ug-passport-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/neet-ug-signature-resizer/",
+    "title": "NEET UG Signature Resizer (350×150 px) | SarkariFormat",
+    "description": "Resize NEET UG (NTA) Signature to 350×150 px (200 DPI, 4–30 KB JPG, neet-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/neet-ug-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "NEET UG Signature Resizer",
+      "url": "https://sarkariformat.com/neet-ug-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/nta-neet-postcard-photo-resizer/",
+    "title": "NEET UG Postcard Photo (4x6\") Resizer (1200×1800 px) | SarkariFormat",
+    "description": "Resize NEET UG (NTA) Postcard Photo (4x6\") to 1200×1800 px (300 DPI, 10–200 KB JPG, neet-postcard-4x6.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/nta-neet-postcard-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "NEET UG Postcard Photo (4x6\") Resizer",
+      "url": "https://sarkariformat.com/nta-neet-postcard-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/nta-passport-photo-resizer/",
+    "title": "NTA Passport Photo Resizer (276×354 px) | SarkariFormat",
+    "description": "Resize NTA (NEET/JEE/CUET) Passport Photo to 276×354 px (200 DPI, 10–200 KB JPG, nta-passport-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/nta-passport-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "NTA Passport Photo Resizer",
+      "url": "https://sarkariformat.com/nta-passport-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/nta-signature-resizer/",
+    "title": "NTA Signature Resizer (280×100 px) | SarkariFormat",
+    "description": "Resize NTA (NEET/JEE/CUET) Signature to 280×100 px (200 DPI, 10–50 KB JPG, nta-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/nta-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "NTA Signature Resizer",
+      "url": "https://sarkariformat.com/nta-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/rajasthan-cet-photo-resizer/",
+    "title": "Rajasthan CET Photograph Resizer (240×320 px) | SarkariFormat",
+    "description": "Resize Rajasthan CET (RSMSSB) Photograph to 240×320 px (200 DPI, 50–100 KB JPG, rajasthan-cet-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/rajasthan-cet-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Rajasthan CET Photograph Resizer",
+      "url": "https://sarkariformat.com/rajasthan-cet-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/rajasthan-cet-signature-resizer/",
+    "title": "Rajasthan CET Signature Resizer (280×80 px) | SarkariFormat",
+    "description": "Resize Rajasthan CET (RSMSSB) Signature to 280×80 px (200 DPI, 20–50 KB JPG, rajasthan-cet-sign.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/rajasthan-cet-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Rajasthan CET Signature Resizer",
+      "url": "https://sarkariformat.com/rajasthan-cet-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/rjs-photo-resizer/",
+    "title": "Rajasthan Judicial Service Photograph Resizer | SarkariFormat",
+    "description": "Resize Rajasthan Judicial Service (RJS) Photograph to 240×320 px (200 DPI, 20–50 KB JPG, rjs-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/rjs-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Rajasthan Judicial Service Photograph Resizer",
+      "url": "https://sarkariformat.com/rjs-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/rjs-signature-resizer/",
+    "title": "Rajasthan Judicial Service Signature Resizer | SarkariFormat",
+    "description": "Resize Rajasthan Judicial Service (RJS) Signature to 280×80 px (200 DPI, 10–20 KB JPG, rjs-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/rjs-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Rajasthan Judicial Service Signature Resizer",
+      "url": "https://sarkariformat.com/rjs-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/rpsc-photo-resizer/",
+    "title": "RPSC / RAS Photograph Resizer (350×450 px) | SarkariFormat",
+    "description": "Resize RPSC / RAS (Rajasthan) Photograph to 350×450 px (200 DPI, 50–100 KB JPG, rpsc-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/rpsc-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "RPSC / RAS Photograph Resizer",
+      "url": "https://sarkariformat.com/rpsc-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/rpsc-signature-resizer/",
+    "title": "RPSC / RAS Signature Resizer (280×80 px) | SarkariFormat",
+    "description": "Resize RPSC / RAS (Rajasthan) Signature to 280×80 px (200 DPI, 20–50 KB JPG, rpsc-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/rpsc-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "RPSC / RAS Signature Resizer",
+      "url": "https://sarkariformat.com/rpsc-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/rrb-400kb-pdf-compressor/",
+    "title": "RRB 400 KB SC/ST PDF (20–400 KB) | SarkariFormat",
+    "description": "Compress RRB SC/ST free travel pass and caste certificates under 400 KB in A4 PDF format for rrbapply.gov.in. 100% private client-side tool.",
+    "ogImage": "/og/rrb-400kb-pdf-compressor.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "RRB 400 KB SC/ST PDF",
+      "url": "https://sarkariformat.com/rrb-400kb-pdf-compressor/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/rrb-photo-resizer/",
+    "title": "RRB Photograph Resizer (240×320 px) | SarkariFormat",
+    "description": "Resize RRB (Railways) Photograph to 240×320 px (200 DPI, 30–70 KB JPG, rrb-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/rrb-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "RRB Photograph Resizer",
+      "url": "https://sarkariformat.com/rrb-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/rrb-signature-resizer/",
+    "title": "RRB Signature Resizer (280×120 px) | SarkariFormat",
+    "description": "Resize RRB (Railways) Signature to 280×120 px (200 DPI, 30–70 KB JPG, rrb-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/rrb-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "RRB Signature Resizer",
+      "url": "https://sarkariformat.com/rrb-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/ssc-photo-resizer/",
+    "title": "SSC Photograph Resizer (276×354 px) | SarkariFormat",
+    "description": "Resize SSC (CGL/CHSL/MTS/GD) Photograph to 276×354 px (200 DPI, 20–50 KB JPG, ssc-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/ssc-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "SSC Photograph Resizer",
+      "url": "https://sarkariformat.com/ssc-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/ssc-signature-resizer/",
+    "title": "SSC Signature Resizer (709×236 px) | SarkariFormat",
+    "description": "Resize SSC (CGL/CHSL/MTS/GD) Signature to 709×236 px (300 DPI, 10–20 KB JPG, ssc-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/ssc-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "SSC Signature Resizer",
+      "url": "https://sarkariformat.com/ssc-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/tnpsc-photo-resizer/",
+    "title": "TNPSC Photograph Resizer (276×354 px) | SarkariFormat",
+    "description": "Resize TNPSC (Tamil Nadu) Photograph to 276×354 px (200 DPI, 20–50 KB JPG, tnpsc-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/tnpsc-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "TNPSC Photograph Resizer",
+      "url": "https://sarkariformat.com/tnpsc-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/tnpsc-signature-resizer/",
+    "title": "TNPSC Signature Resizer (230×75 px) | SarkariFormat",
+    "description": "Resize TNPSC (Tamil Nadu) Signature to 230×75 px (200 DPI, 10–20 KB JPG, tnpsc-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/tnpsc-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "TNPSC Signature Resizer",
+      "url": "https://sarkariformat.com/tnpsc-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/ukpsc-forest-photo-resizer/",
+    "title": "UKPSC Forest Guard / ACF Photograph Resizer | SarkariFormat",
+    "description": "Resize UKPSC Forest Guard / ACF Photograph to 150×200 px (200 DPI, 30–50 KB JPG, ukpsc-forest-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/ukpsc-forest-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "UKPSC Forest Guard / ACF Photograph Resizer",
+      "url": "https://sarkariformat.com/ukpsc-forest-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/ukpsc-forest-signature-resizer/",
+    "title": "UKPSC Forest Guard / ACF Signature Resizer | SarkariFormat",
+    "description": "Resize UKPSC Forest Guard / ACF Signature to 150×100 px (200 DPI, 20–30 KB JPG, ukpsc-forest-sign.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/ukpsc-forest-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "UKPSC Forest Guard / ACF Signature Resizer",
+      "url": "https://sarkariformat.com/ukpsc-forest-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/up-pcsj-photo-resizer/",
+    "title": "UP Judicial Service Photograph Resizer (500×600 px) | SarkariFormat",
+    "description": "Resize UP Judicial Service (UP PCS-J) Photograph to 500×600 px (200 DPI, 10–50 KB JPG, uppsc-pcsj-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/up-pcsj-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "UP Judicial Service Photograph Resizer",
+      "url": "https://sarkariformat.com/up-pcsj-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/up-pcsj-signature-resizer/",
+    "title": "UP Judicial Service Signature Resizer (600×300 px) | SarkariFormat",
+    "description": "Resize UP Judicial Service (UP PCS-J) Signature to 600×300 px (200 DPI, 5–30 KB JPG, uppsc-pcsj-sign.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/up-pcsj-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "UP Judicial Service Signature Resizer",
+      "url": "https://sarkariformat.com/up-pcsj-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/up-police-photo-resizer/",
+    "title": "UP Police Photograph Resizer (350×450 px) | SarkariFormat",
+    "description": "Resize UP Police (UPPRPB) Photograph to 350×450 px (200 DPI, 20–50 KB JPG, up-police-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/up-police-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "UP Police Photograph Resizer",
+      "url": "https://sarkariformat.com/up-police-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/up-police-signature-resizer/",
+    "title": "UP Police Signature Resizer (350×150 px) | SarkariFormat",
+    "description": "Resize UP Police (UPPRPB) Signature to 350×150 px (200 DPI, 5–20 KB JPG, up-police-sign.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/up-police-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "UP Police Signature Resizer",
+      "url": "https://sarkariformat.com/up-police-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/uppsc-photo-resizer/",
+    "title": "UPPSC Photograph Resizer (394×472 px) | SarkariFormat",
+    "description": "Resize UPPSC (Uttar Pradesh) Photograph to 394×472 px (200 DPI, 10–50 KB JPG, uppsc-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/uppsc-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "UPPSC Photograph Resizer",
+      "url": "https://sarkariformat.com/uppsc-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/uppsc-signature-resizer/",
+    "title": "UPPSC Signature Resizer (472×236 px) | SarkariFormat",
+    "description": "Resize UPPSC (Uttar Pradesh) Signature to 472×236 px (200 DPI, 5–30 KB JPG, uppsc-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/uppsc-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "UPPSC Signature Resizer",
+      "url": "https://sarkariformat.com/uppsc-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/upsc-300kb-pdf-compressor/",
+    "title": "UPSC & NTA 300 KB Certificate PDF (50–300 KB) | SarkariFormat",
+    "description": "Compress UPSC and NTA category, PwBD, and marksheet PDFs cleanly to 50–300 KB (target 220 KB) for upsconline.nic.in and exams.nta.ac.in.",
+    "ogImage": "/og/upsc-300kb-pdf-compressor.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "UPSC & NTA 300 KB Certificate PDF",
+      "url": "https://sarkariformat.com/upsc-300kb-pdf-compressor/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/upsc-ifs-photo-resizer/",
+    "title": "UPSC Indian Forest Service Photograph Resizer | SarkariFormat",
+    "description": "Resize UPSC Indian Forest Service (IFS) Photograph to 500×500 px (200 DPI, 20–200 KB JPG, photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/upsc-ifs-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "UPSC Indian Forest Service Photograph Resizer",
+      "url": "https://sarkariformat.com/upsc-ifs-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/upsc-ifs-triple-signature/",
+    "title": "UPSC Indian Forest Service Signature Resizer | SarkariFormat",
+    "description": "Resize UPSC Indian Forest Service (IFS) Signature to 500×500 px (200 DPI, 20–100 KB JPG, signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/upsc-ifs-triple-signature.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "UPSC Indian Forest Service Signature Resizer",
+      "url": "https://sarkariformat.com/upsc-ifs-triple-signature/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/upsc-photo-resizer/",
+    "title": "UPSC Photograph Resizer (500×500 px) | SarkariFormat",
+    "description": "Resize UPSC (CSE/CDS/NDA) Photograph to 500×500 px (200 DPI, 20–200 KB JPG, photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/upsc-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "UPSC Photograph Resizer",
+      "url": "https://sarkariformat.com/upsc-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/upsc-triple-signature/",
+    "title": "UPSC Triple Signature Resizer (500×500 px) | SarkariFormat",
+    "description": "Resize UPSC (CSE/CDS/NDA) Triple Signature to 500×500 px (200 DPI, 20–100 KB JPG, signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/upsc-triple-signature.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "UPSC Triple Signature Resizer",
+      "url": "https://sarkariformat.com/upsc-triple-signature/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/upsssc-pet-hindi-signature/",
+    "title": "UPSSSC PET Signature (+ Hindi Name) Resizer | SarkariFormat",
+    "description": "Resize UPSSSC PET Signature (+ Hindi Name) to 350×150 px (200 DPI, 20–50 KB JPG, upsssc-pet-sign.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/upsssc-pet-hindi-signature.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "UPSSSC PET Signature (+ Hindi Name) Resizer",
+      "url": "https://sarkariformat.com/upsssc-pet-hindi-signature/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/upsssc-pet-photo-resizer/",
+    "title": "UPSSSC PET Photograph Resizer (350×450 px) | SarkariFormat",
+    "description": "Resize UPSSSC PET Photograph to 350×450 px (200 DPI, 50–100 KB JPG, upsssc-pet-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/upsssc-pet-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "UPSSSC PET Photograph Resizer",
+      "url": "https://sarkariformat.com/upsssc-pet-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/wbpsc-photo-resizer/",
+    "title": "WBPSC Photograph Resizer (138×177 px) | SarkariFormat",
+    "description": "Resize WBPSC (West Bengal) Photograph to 138×177 px (200 DPI, 20–100 KB JPG, wbpsc-photo.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/wbpsc-photo-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "WBPSC Photograph Resizer",
+      "url": "https://sarkariformat.com/wbpsc-photo-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "path": "/wbpsc-signature-resizer/",
+    "title": "WBPSC Signature Resizer (138×59 px) | SarkariFormat",
+    "description": "Resize WBPSC (West Bengal) Signature to 138×59 px (200 DPI, 10–20 KB JPG, wbpsc-signature.jpg) locally in browser. Zero server uploads.",
+    "ogImage": "/og/wbpsc-signature-resizer.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "WBPSC Signature Resizer",
+      "url": "https://sarkariformat.com/wbpsc-signature-resizer/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  }
+]

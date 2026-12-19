@@ -61,4 +61,31 @@ describe("examPresets integrity", () => {
     expect(faqs[0].a).toContain("480 × 672");
     expect(faqs[0].a).toContain("5×7");
   });
+
+  it("configures India Post GDS photo/signature starter specs and shorthand aliases", () => {
+    const gdsPhoto = EXAM_PRESETS.find((p) => p.id === "india-post-gds-photo");
+    const gdsSign = EXAM_PRESETS.find((p) => p.id === "india-post-gds-signature");
+
+    expect(gdsPhoto).toMatchObject({
+      widthPx: 200,
+      heightPx: 230,
+      minKB: 20,
+      maxKB: 50,
+      slug: "india-post-gds-photo-resizer",
+    });
+    expect(gdsSign).toMatchObject({
+      widthPx: 140,
+      heightPx: 60,
+      minKB: 10,
+      maxKB: 20,
+      slug: "india-post-gds-signature-resizer",
+    });
+    expect(gdsPhoto.keywords).toEqual(
+      expect.arrayContaining(["GDS", "India Post GDS", "Gramin Dak Sevak", "Dak Sevak"])
+    );
+    expect(resolveCanonicalSlug("gds")).toBe("india-post-gds-photo-resizer");
+    expect(resolveCanonicalSlug("gramin-dak-sevak")).toBe("india-post-gds-photo-resizer");
+    expect(resolveCanonicalSlug("dak-sevak")).toBe("india-post-gds-photo-resizer");
+    expect(resolveCanonicalSlug("india-post-gds")).toBe("india-post-gds-photo-resizer");
+  });
 });

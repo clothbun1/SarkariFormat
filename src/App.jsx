@@ -73,6 +73,7 @@ const HERO_QUICK_TAGS = [
   { label: "DSSSB Postcard Photo", to: "/dsssb-postcard-photo-resizer/" },
   { label: "SSC Signature", to: "/ssc-signature-resizer/" },
   { label: "UPSC Photo", to: "/upsc-photo-resizer/" },
+  { label: "India Post GDS", to: "/india-post-gds-photo-resizer/" },
   { label: "Defence & Police", to: "/category/defence-police/" },
   { label: "All Exams Checklist", to: "/checklist/" },
 ];

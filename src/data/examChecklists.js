@@ -275,10 +275,19 @@ export function buildAllExamChecklists() {
 
     const supportingDocs = getSupportingPdfDocs(group.exam, group.category);
 
+    const keywords = Array.from(
+      new Set(
+        group.presets.flatMap((p) =>
+          Array.isArray(p.keywords) ? p.keywords : []
+        )
+      )
+    );
+
     return {
       id: group.id,
       category: group.category,
       exam: group.exam,
+      keywords,
       presetCount: uploadItems.length,
       items: [...uploadItems, ...supportingDocs],
     };

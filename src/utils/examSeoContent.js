@@ -40,6 +40,9 @@ export function buildExamFaqs(preset, options = {}) {
   } else if (upperExam.includes("IBPS") || upperExam.includes("SBI")) {
     specialRuleNote =
       " IBPS and SBI portals also require a handwritten declaration (800×400 px, 50–100 KB) and left thumb impression (240×240 px, 20–50 KB).";
+  } else if (upperExam.includes("INDIA POST") || upperExam.includes("GDS")) {
+    specialRuleNote =
+      " Note: These starter dimensions match standard India Post Gramin Dak Sevak (GDS) guidelines; always cross-check your active indiapostgdsonline.gov.in notification circular before uploading.";
   } else if (preset?.livePhotoWarning) {
     specialRuleNote = ` ${preset.livePhotoWarning}`;
   }
@@ -151,6 +154,23 @@ export function buildLandingSeoContent(slug) {
 
   const faqs = buildExamFaqs(preset);
 
+  const curatedRelated = Array.isArray(preset.relatedSlugs)
+    ? preset.relatedSlugs
+        .map((relSlug) => {
+          const found = findSeoLandingBySlug(relSlug);
+          if (!found || found.data.slug === preset.slug) return null;
+          return {
+            slug: relSlug,
+            title: `${found.data.exam} — ${found.data.docType}`,
+            sub:
+              found.type === "tool"
+                ? `${found.data.minKB}–${found.data.maxKB} KB • ${found.data.format}`
+                : `${found.data.widthPx}×${found.data.heightPx} px • ${found.data.minKB}–${found.data.maxKB} KB`,
+          };
+        })
+        .filter(Boolean)
+    : [];
+
   const sameExamSiblings = EXAM_PRESETS.filter(
     (p) => p.exam === preset.exam && p.slug !== preset.slug
   ).map((p) => ({
@@ -165,7 +185,14 @@ export function buildLandingSeoContent(slug) {
     sub: `${t.minKB}–${t.maxKB} KB • ${t.format}`,
   }));
 
-  const relatedItems = [...sameExamSiblings, ...fallbackTools].slice(0, 5);
+  const seenRelated = new Set();
+  const relatedItems = [...curatedRelated, ...sameExamSiblings, ...fallbackTools]
+    .filter((item) => {
+      if (seenRelated.has(item.slug)) return false;
+      seenRelated.add(item.slug);
+      return true;
+    })
+    .slice(0, 5);
 
   return {
     kind: "preset",

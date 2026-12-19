@@ -221,33 +221,63 @@ const RAW_EXAM_PRESETS = [
     autoEnableNameDate: false,
     specialFeature: null,
   },
+  // TODO: verify against latest indiapostgdsonline.gov.in circular
   {
     id: "india-post-gds-photo",
     category: "Central",
     exam: "India Post GDS",
     docType: "Photograph",
-    widthPx: 320,
-    heightPx: 400,
+    widthPx: 200,
+    heightPx: 230,
     dpi: 200,
-    minKB: 30,
-    maxKB: 100,
-    targetKB: 65,
+    minKB: 20,
+    maxKB: 50,
+    targetKB: 35,
+    keywords: [
+      "GDS",
+      "India Post GDS",
+      "Gramin Dak Sevak",
+      "Dak Sevak",
+      "indiapostgdsonline",
+    ],
+    relatedSlugs: [
+      "india-post-gds-signature-resizer",
+      "ssc-signature-resizer",
+      "rrb-photo-resizer",
+      "rrb-signature-resizer",
+      "delhi-police-signature-resizer",
+    ],
     livePhotoWarning: null,
     autoFilename: "gds-photo.jpg",
     autoEnableNameDate: false,
     specialFeature: null,
   },
+  // TODO: verify against latest indiapostgdsonline.gov.in circular
   {
     id: "india-post-gds-signature",
     category: "Central",
     exam: "India Post GDS",
     docType: "Signature",
-    widthPx: 300,
-    heightPx: 120,
+    widthPx: 140,
+    heightPx: 60,
     dpi: 200,
-    minKB: 20,
-    maxKB: 100,
-    targetKB: 60,
+    minKB: 10,
+    maxKB: 20,
+    targetKB: 15,
+    keywords: [
+      "GDS",
+      "India Post GDS",
+      "Gramin Dak Sevak",
+      "Dak Sevak",
+      "indiapostgdsonline",
+    ],
+    relatedSlugs: [
+      "india-post-gds-photo-resizer",
+      "ssc-signature-resizer",
+      "rrb-signature-resizer",
+      "rrb-photo-resizer",
+      "delhi-police-signature-resizer",
+    ],
     livePhotoWarning: null,
     autoFilename: "gds-signature.jpg",
     autoEnableNameDate: false,
@@ -1454,6 +1484,9 @@ export function getPortalNotice(exam = "") {
   if (exam.startsWith("BPSC")) {
     return "Notice: BPSC Online requires separate Hindi and English signature uploads (< 20 KB) and strict 100 KB PDF compression for certificates.";
   }
+  if (exam.startsWith("India Post")) {
+    return "Notice: India Post Gramin Dak Sevak (GDS) uploads typically require JPG/JPEG photographs (20–50 KB, ~200×230 px) and signatures (10–20 KB, ~140×60 px). Always cross-check your active indiapostgdsonline.gov.in notification circular before final submission.";
+  }
   return null;
 }
 
@@ -1786,6 +1819,12 @@ export const EXAM_SHORTHAND_ALIASES = {
   sbi: "ibps-sbi-photo-resizer",
   rrb: "rrb-photo-resizer",
   "india-post": "india-post-gds-photo-resizer",
+  "india-post-gds": "india-post-gds-photo-resizer",
+  gds: "india-post-gds-photo-resizer",
+  "gramin-dak-sevak": "india-post-gds-photo-resizer",
+  "dak-sevak": "india-post-gds-photo-resizer",
+  "gds-photo": "india-post-gds-photo-resizer",
+  "gds-signature": "india-post-gds-signature-resizer",
   uppsc: "uppsc-photo-resizer",
   rpsc: "rpsc-photo-resizer",
   mpsc: "mpsc-photo-resizer",
@@ -1876,6 +1915,8 @@ export const PRESET_HINTS = {
   "dsssb-signature": "140×110 px • Dark ink on plain white paper (≤40 KB)",
   "dsssb-left-thumb": "110×140 px • Blue/black ink on white paper (≤40 KB)",
   "dsssb-right-thumb": "110×140 px • Blue/black ink on white paper (≤40 KB)",
+  "india-post-gds-photo": "JPG/JPEG • ~200×230 px • 20–50 KB (verify active GDS circular)",
+  "india-post-gds-signature": "JPG/JPEG • ~140×60 px • 10–20 KB • Clean white background",
 };
 
 export function convertToPx(value, unit, dpi) {

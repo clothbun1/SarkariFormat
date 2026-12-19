@@ -87,7 +87,10 @@ export default function AllExamsChecklistTab({
         return false;
       }
       if (!q) return true;
-      const haystack = `${entry.exam} ${entry.category} ${entry.items
+      const keywordText = Array.isArray(entry.keywords)
+        ? entry.keywords.join(" ")
+        : "";
+      const haystack = `${entry.exam} ${entry.category} ${keywordText} ${entry.items
         .map(
           (i) =>
             `${i.title} ${i.dimensions} ${i.kbRange} ${i.filename || ""} ${i.note || ""}`

@@ -118,8 +118,11 @@ export default function ExamSelector({
         return false;
       }
       if (!normalizedQuery) return true;
+      const keywordText = Array.isArray(preset.keywords)
+        ? preset.keywords.join(" ")
+        : "";
       const haystack =
-        `${preset.exam} ${preset.docType} ${preset.category} ${preset.autoFilename} ${preset.id}`.toLowerCase();
+        `${preset.exam} ${preset.docType} ${preset.category} ${preset.autoFilename} ${preset.id} ${keywordText}`.toLowerCase();
       return haystack.includes(normalizedQuery);
     });
   }, [activeCategoryFilter, normalizedQuery]);

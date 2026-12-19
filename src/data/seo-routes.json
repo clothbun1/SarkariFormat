@@ -627,13 +627,13 @@
   },
   {
     "path": "/india-post-gds-photo-resizer/",
-    "title": "India Post GDS Photograph Resizer (320×400 px) | SarkariFormat",
-    "description": "Resize India Post GDS Photograph to 320×400 px (200 DPI, 30–100 KB JPG, gds-photo.jpg) locally in browser. Zero server uploads.",
+    "title": "India Post Gramin Dak Sevak (GDS) Photo Resizer | SarkariFormat",
+    "description": "Resize India Post Gramin Dak Sevak (GDS) photograph to 200×230 px (200 DPI, 20–50 KB JPG, gds-photo.jpg) locally in browser. Zero server uploads.",
     "ogImage": "/og/india-post-gds-photo-resizer.png",
     "schema": {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "India Post GDS Photograph Resizer",
+      "name": "India Post Gramin Dak Sevak (GDS) Photograph Resizer",
       "url": "https://sarkariformat.com/india-post-gds-photo-resizer/",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All"
@@ -641,13 +641,13 @@
   },
   {
     "path": "/india-post-gds-signature-resizer/",
-    "title": "India Post GDS Signature Resizer (300×120 px) | SarkariFormat",
-    "description": "Resize India Post GDS Signature to 300×120 px (200 DPI, 20–100 KB JPG, gds-signature.jpg) locally in browser. Zero server uploads.",
+    "title": "India Post Gramin Dak Sevak (GDS) Signature Resizer | SarkariFormat",
+    "description": "Resize India Post Gramin Dak Sevak (GDS) signature to 140×60 px (200 DPI, 10–20 KB JPG, gds-signature.jpg) locally in browser. Zero server uploads.",
     "ogImage": "/og/india-post-gds-signature-resizer.png",
     "schema": {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "India Post GDS Signature Resizer",
+      "name": "India Post Gramin Dak Sevak (GDS) Signature Resizer",
       "url": "https://sarkariformat.com/india-post-gds-signature-resizer/",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All"

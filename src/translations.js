@@ -2,16 +2,17 @@ export const translations = {
   en: {
     langToggle: "हिन्दी",
     allTools: "All Tools",
-    bpscTools: "BPSC Tools",
     pdfSolver: "PDF Problem Solver",
+    converter: "Converter",
     checklist: "Exam Checklist",
+    liveQuiz: "Live Quiz",
     customResizer: "Custom Resizer",
     heroTag: "Updated for 2026/2027 Official Exam Guidelines",
     heroTitle: "Resize your exam photo & signature so the portal actually accepts it.",
     heroSubtitle:
-      "Sarkari Format (SarkariFormat) gives you exact pixel dimensions, clean white backgrounds, and strict KB limits for BPSC, SSC, UPSC, DSSSB, and 80+ Indian exam portals.",
+      "Sarkari Format (SarkariFormat) gives you exact pixel dimensions, clean white backgrounds, and strict KB limits for SSC, UPSC, DSSSB, India Post GDS, and 80+ Indian exam portals.",
     searchPlaceholder:
-      "Search 80+ exam presets (e.g., BPSC SDM, SSC CGL, UPSC, DSSSB)...",
+      "Search 80+ exam presets (e.g., SSC CGL, UPSC, DSSSB, India Post GDS)...",
     chooseFile: "Choose File",
     dropText: "Drop your photo or signature here — or paste (Ctrl+V) directly",
     privacyNote:
@@ -32,9 +33,10 @@ export const translations = {
   hi: {
     langToggle: "English",
     allTools: "सभी टूल्स",
-    bpscTools: "बीपीएससी टूल्स",
     pdfSolver: "पीडीएफ समस्या समाधान",
+    converter: "कन्वर्टर",
     checklist: "परीक्षा चेकलिस्ट",
+    liveQuiz: "लाइव क्विज़",
     customResizer: "कस्टम साइज",
     heroTag:
       "2026/2027 आधिकारिक नियमों के लिए सत्यापित • 100% प्राइवेट (ब्राउज़र में सुरक्षित)",

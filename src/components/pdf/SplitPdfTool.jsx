@@ -21,13 +21,13 @@ const SPLIT_CAP_PRESETS = [
   },
   {
     id: "bpsc-100",
-    label: "Under 100 KB (BPSC)",
+    label: "Max 100 KB",
     specSummary: "Auto-compress each ≤100 KB",
     maxKB: 100,
   },
   {
     id: "upsc-nta-300",
-    label: "Under 300 KB (UPSC/NTA)",
+    label: "Max 300 KB",
     specSummary: "Auto-compress each ≤300 KB",
     maxKB: 300,
   },

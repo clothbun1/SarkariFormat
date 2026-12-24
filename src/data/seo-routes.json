@@ -28,6 +28,20 @@
     }
   },
   {
+    "path": "/converter/",
+    "title": "Universal File Converter (Image, PDF, Office, Audio & ZIP) | SarkariFormat",
+    "description": "Convert JPG, PNG, WebP, SVG, ICO, PDF, DOCX, XLSX, PPTX, CSV, JSON, Audio to WAV, and ZIP archives locally in your browser. Zero server uploads.",
+    "ogImage": "/og-image.png",
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Universal File Converter",
+      "url": "https://sarkariformat.com/converter/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
     "path": "/privacy/",
     "title": "Privacy Policy — SarkariFormat",
     "description": "Learn how SarkariFormat processes exam photos, signatures, and PDFs 100% locally in your browser with zero server uploads or tracking.",

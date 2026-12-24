@@ -17,14 +17,14 @@ const UNLOCK_PRESETS = [
   },
   {
     id: "bpsc-100",
-    label: "Under 100 KB (BPSC)",
+    label: "Under 100 KB",
     specSummary: "Unlock + Compress ≤100 KB",
     maxKB: 100,
     targetKB: 90,
   },
   {
     id: "upsc-nta-300",
-    label: "Under 300 KB (UPSC/NTA)",
+    label: "Under 300 KB",
     specSummary: "Unlock + Compress ≤300 KB",
     maxKB: 300,
     targetKB: 250,

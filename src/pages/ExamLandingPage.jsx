@@ -187,8 +187,8 @@ export default function ExamLandingPage({ onOpenHindiHelper }) {
           <ExamWorkspace
             exam="BPSC (Bihar)"
             category="State PCS"
-            activePresetId="bpsc-photo"
-            initialMode="bpsc-kit"
+            activePresetId="bpsc-eng-sign"
+            initialMode="preset"
             inPlace
             onOpenHindiHelper={onOpenHindiHelper}
           />

@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   FileText,
   Fingerprint,
-  Layers,
   PenTool,
   ShieldCheck,
   Sparkles,
@@ -20,7 +19,6 @@ import {
 } from "../data/examPresets";
 import PhotoSignatureResizer from "./PhotoSignatureResizer";
 
-const BpscKitTab = lazy(() => import("./BpscKitTab"));
 const CompressPdfTool = lazy(() => import("./pdf/CompressPdfTool"));
 
 function WorkspaceToolFallback({ label = "Loading workspace tool..." }) {
@@ -83,7 +81,6 @@ export default function ExamWorkspace({
     () => getExamPdfConfig(safeExam, category) || {},
     [safeExam, category]
   );
-  const isBpsc = safeExam.startsWith("BPSC");
   const portalUrl = useMemo(
     () => getPortalUrl(safeExam, category) || "",
     [safeExam, category]
@@ -292,23 +289,6 @@ export default function ExamWorkspace({
           aria-label={`${exam} document types`}
           className="mt-3.5 flex flex-wrap gap-2"
         >
-          {isBpsc && (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === "bpsc-kit"}
-              onClick={() => setModeState({ contextKey, value: "bpsc-kit" })}
-              className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
-                mode === "bpsc-kit"
-                  ? "border-rose-200 bg-rose-100/80 text-rose-800"
-                  : "border-stone-200 bg-white text-stone-700 hover:border-rose-300 hover:text-stone-900"
-              }`}
-            >
-              <Layers className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-              <span>Dual Sign + 100 KB Kit</span>
-            </button>
-          )}
-
           {visiblePresets.map((preset) => {
             const meta = getTabMeta(preset.docType);
             const Icon = meta.icon;
@@ -407,17 +387,7 @@ export default function ExamWorkspace({
       </div>
 
       {/* Active Sub-Tool Panel */}
-      {mode === "bpsc-kit" && isBpsc ? (
-        <div className="p-5 sm:p-6">
-          <Suspense fallback={<WorkspaceToolFallback label="Loading BPSC Kit..." />}>
-            <BpscKitTab
-              embedded
-              onOpenHindiHelper={onOpenHindiHelper}
-              onProcessedOutput={handleTrackOutput}
-            />
-          </Suspense>
-        </div>
-      ) : mode === "pdf" ? (
+      {mode === "pdf" ? (
         <div className="space-y-4 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3.5">
             <div>

@@ -1,7 +1,7 @@
 import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 
 /**
- * Shared clickable "Select Exam Preset" strip used across all 5 PDF Problem sub-tools.
+ * Shared clickable output options strip used across PDF Problem Solver sub-tools.
  */
 export function ExamPresetStrip({
   presets,
@@ -12,15 +12,17 @@ export function ExamPresetStrip({
   customMinKB,
   onCustomMinKBChange,
   showMinMaxCustom = false,
+  title = "Output Size & Quality",
+  subtitle = "Optional target file size or resolution",
 }) {
   return (
     <div className="border-b border-stone-200 pb-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-bold tracking-wider text-stone-600 uppercase">
-          Select Exam Preset
+          {title}
         </span>
         <span className="text-[11px] text-stone-500">
-          Auto-applies official KB limit &amp; page specs
+          {subtitle}
         </span>
       </div>
 

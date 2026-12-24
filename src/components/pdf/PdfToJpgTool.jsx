@@ -7,7 +7,7 @@ import { ExamPresetStrip, PdfProgressBar } from "./PdfUiShared";
 const PDF_TO_JPG_PRESETS = [
   {
     id: "mppsc-passbook",
-    label: "MPPSC / Bank Passbook",
+    label: "150 DPI (20–200 KB)",
     specSummary: "20–200 KB (Target 120 KB) • 150 DPI",
     minKB: 20,
     maxKB: 200,
@@ -17,7 +17,7 @@ const PDF_TO_JPG_PRESETS = [
   },
   {
     id: "general-200dpi",
-    label: "General Portal JPG",
+    label: "200 DPI (50–200 KB)",
     specSummary: "50–200 KB • 200 DPI",
     minKB: 50,
     maxKB: 200,

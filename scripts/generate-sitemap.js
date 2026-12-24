@@ -87,6 +87,7 @@ function generateSitemap() {
   const entries = [
     buildUrlEntry("/", "1.0", "daily"),
     buildUrlEntry("/all-exams/", "0.9", "weekly"),
+    buildUrlEntry("/converter/", "0.9", "weekly"),
     buildUrlEntry("/privacy/", "0.3", "monthly"),
     buildUrlEntry("/terms/", "0.3", "monthly"),
   ];

@@ -17,15 +17,15 @@ import {
 const JPG_TO_PDF_PRESETS = [
   {
     id: "bpsc-100",
-    label: "BPSC Certificate PDF",
-    specSummary: "Max 100 KB • A4",
+    label: "Max 100 KB",
+    specSummary: "High compression • A4",
     maxKB: 100,
     minKB: 0,
     targetKB: 90,
   },
   {
     id: "nta-upsc-300",
-    label: "NTA / UPSC Document PDF",
+    label: "Max 300 KB",
     specSummary: "50–300 KB • A4",
     maxKB: 300,
     minKB: 50,
@@ -33,8 +33,8 @@ const JPG_TO_PDF_PRESETS = [
   },
   {
     id: "rrb-400",
-    label: "RRB SC/ST Certificate PDF",
-    specSummary: "Max 400 KB • A4",
+    label: "Max 400 KB",
+    specSummary: "Clear quality • A4",
     maxKB: 400,
     minKB: 0,
     targetKB: 350,

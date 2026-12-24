@@ -1,16 +1,26 @@
 import { NavLink, useParams } from "react-router-dom";
 import {
+  BookOpenText,
   Combine,
   Crop,
+  FileOutput,
+  FileSpreadsheet,
   FileText,
   Files,
   Image as ImageIcon,
   LayoutGrid,
-  ShieldCheck,
+  Lock,
   LockOpen,
   Minimize2,
+  PenTool,
+  Presentation,
+  RefreshCw,
   RotateCw,
   Scissors,
+  ShieldCheck,
+  Stamp,
+  Trash2,
+  Type,
 } from "lucide-react";
 import CompressPdfTool from "./pdf/CompressPdfTool";
 import JpgToPdfTool from "./pdf/JpgToPdfTool";
@@ -22,31 +32,56 @@ import OrganizePdfTool from "./pdf/OrganizePdfTool";
 import RotatePdfTool from "./pdf/RotatePdfTool";
 import CropPdfTool from "./pdf/CropPdfTool";
 import PdfToPngTool from "./pdf/PdfToPngTool";
+import EditTextPdfTool from "./pdf/EditTextPdfTool";
+import SummarizePdfTool from "./pdf/SummarizePdfTool";
+import SignPdfTool from "./pdf/SignPdfTool";
+import PdfConverterTool from "./pdf/PdfConverterTool";
+import PdfToExcelTool from "./pdf/PdfToExcelTool";
+import DeletePagesPdfTool from "./pdf/DeletePagesPdfTool";
+import PdfToPptxTool from "./pdf/PdfToPptxTool";
+import ExtractPagesPdfTool from "./pdf/ExtractPagesPdfTool";
+import ProtectPdfTool from "./pdf/ProtectPdfTool";
+import WatermarkPdfTool from "./pdf/WatermarkPdfTool";
 
 export const PDF_TOOL_GROUPS = [
   {
-    groupLabel: "Core Tools",
+    groupLabel: "Core & Edit",
     tools: [
-      { id: "compress", label: "Compress PDF", icon: Minimize2 },
-      { id: "jpg-to-pdf", label: "JPG to PDF", icon: Files },
-      { id: "merge", label: "Merge PDF", icon: Combine },
-      { id: "pdf-to-jpg", label: "PDF to JPG", icon: FileText },
-      {
-        id: "unlock",
-        label: "Unlock PDF (e-Aadhaar / e-PAN)",
-        shortLabel: "Unlock PDF",
-        icon: LockOpen,
-      },
+      { id: "merge", label: "Merge", icon: Combine },
+      { id: "compress", label: "Compress", icon: Minimize2 },
+      { id: "edit-text", label: "Edit Text", icon: Type },
+      { id: "split", label: "Split", icon: Scissors },
+      { id: "summarize", label: "Summarize", icon: BookOpenText },
+      { id: "sign", label: "Sign", icon: PenTool },
+      { id: "watermark", label: "Watermark", icon: Stamp },
     ],
   },
   {
-    groupLabel: "Organize & Edit",
+    groupLabel: "Convert",
     tools: [
-      { id: "split", label: "Split PDF", icon: Scissors },
-      { id: "organize", label: "Organize & Delete", icon: LayoutGrid },
-      { id: "rotate", label: "Rotate PDF", icon: RotateCw },
-      { id: "crop", label: "Crop PDF", icon: Crop },
+      {
+        id: "pdf-converter",
+        label: "PDF Converter (PDF / Image / Word / Excel / PPT)",
+        shortLabel: "PDF Converter",
+        icon: RefreshCw,
+      },
+      { id: "pdf-to-excel", label: "PDF to Excel", icon: FileSpreadsheet },
+      { id: "pdf-to-pptx", label: "PDF to PowerPoint", icon: Presentation },
+      { id: "jpg-to-pdf", label: "JPG to PDF", icon: Files },
+      { id: "pdf-to-jpg", label: "PDF to JPG", icon: FileText },
       { id: "pdf-to-png", label: "PDF to PNG", icon: ImageIcon },
+    ],
+  },
+  {
+    groupLabel: "Pages & Security",
+    tools: [
+      { id: "delete-pages", label: "Delete Pages", icon: Trash2 },
+      { id: "extract-pages", label: "Extract Pages", icon: FileOutput },
+      { id: "organize", label: "Organize Pages", icon: LayoutGrid },
+      { id: "rotate", label: "Rotate", icon: RotateCw },
+      { id: "crop", label: "Crop", icon: Crop },
+      { id: "unlock", label: "Unlock", icon: LockOpen },
+      { id: "protect", label: "Protect", icon: Lock },
     ],
   },
 ];
@@ -68,7 +103,7 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
       aria-labelledby="pdf-problem-heading"
       className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white"
     >
-      {/* Header + Two-Group Sub-Navigation */}
+      {/* Header + Multi-Group Sub-Navigation */}
       <div className="p-5 sm:p-6">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -79,7 +114,7 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
               PDF Problem Solver
             </h1>
             <p className="text-xs text-stone-600 sm:text-sm">
-              10 client-side PDF tools for Indian Central &amp; State exam forms
+              Complete browser-based PDF suite — merge, compress, edit text, summarize, sign, convert &amp; protect locally
             </p>
           </div>
 
@@ -92,7 +127,7 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
           </div>
         </div>
 
-        {/* Two Compact Sub-Navigation Groups */}
+        {/* Sub-Navigation Groups */}
         <nav
           aria-label="PDF Problem utilities"
           className="mt-4 space-y-2.5 border-t border-stone-200 pt-4"
@@ -100,9 +135,9 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
           {PDF_TOOL_GROUPS.map((group) => (
             <div
               key={group.groupLabel}
-              className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2.5"
+              className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:gap-2.5"
             >
-              <span className="w-28 shrink-0 text-[11px] font-bold tracking-wider text-stone-500 uppercase">
+              <span className="w-28 shrink-0 pt-1 text-[11px] font-bold tracking-wider text-stone-500 uppercase">
                 {group.groupLabel}
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -120,7 +155,7 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
                           : "border-stone-200 bg-white text-stone-700 hover:border-rose-300 hover:text-stone-900"
                       }`}
                     >
-                      <Icon className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                      <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                       {tool.shortLabel ? (
                         <>
                           <span className="sm:hidden">{tool.shortLabel}</span>
@@ -140,16 +175,26 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
 
       {/* Active Sub-Tool Workspace */}
       <div className="p-5 sm:p-6">
-        {activeSubTool === "compress" && <CompressPdfTool />}
-        {activeSubTool === "jpg-to-pdf" && <JpgToPdfTool />}
         {activeSubTool === "merge" && <MergePdfTool />}
-        {activeSubTool === "pdf-to-jpg" && <PdfToJpgTool />}
-        {activeSubTool === "unlock" && <UnlockPdfTool />}
+        {activeSubTool === "compress" && <CompressPdfTool />}
+        {activeSubTool === "edit-text" && <EditTextPdfTool />}
         {activeSubTool === "split" && <SplitPdfTool />}
+        {activeSubTool === "summarize" && <SummarizePdfTool />}
+        {activeSubTool === "sign" && <SignPdfTool />}
+        {activeSubTool === "watermark" && <WatermarkPdfTool />}
+        {activeSubTool === "pdf-converter" && <PdfConverterTool />}
+        {activeSubTool === "pdf-to-excel" && <PdfToExcelTool />}
+        {activeSubTool === "pdf-to-pptx" && <PdfToPptxTool />}
+        {activeSubTool === "jpg-to-pdf" && <JpgToPdfTool />}
+        {activeSubTool === "pdf-to-jpg" && <PdfToJpgTool />}
+        {activeSubTool === "pdf-to-png" && <PdfToPngTool />}
+        {activeSubTool === "delete-pages" && <DeletePagesPdfTool />}
+        {activeSubTool === "extract-pages" && <ExtractPagesPdfTool />}
         {activeSubTool === "organize" && <OrganizePdfTool />}
         {activeSubTool === "rotate" && <RotatePdfTool />}
         {activeSubTool === "crop" && <CropPdfTool />}
-        {activeSubTool === "pdf-to-png" && <PdfToPngTool />}
+        {activeSubTool === "unlock" && <UnlockPdfTool />}
+        {activeSubTool === "protect" && <ProtectPdfTool />}
       </div>
     </section>
   );

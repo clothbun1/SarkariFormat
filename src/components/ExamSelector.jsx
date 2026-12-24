@@ -34,14 +34,27 @@ const FEATURED_POPULAR_PRESET_IDS = [
 
 const FEATURED_PDF_BENTO_CARDS = [
   {
-    slug: "bpsc-dual-signature",
-    title: "BPSC Dual Signature Kit",
-    summary: "Format BPSC English & Hindi signatures (300×180 px, 5–20 KB) together.",
-    badges: ["Dual Lang", "5–20 KB", "White BG"],
+    slug: "converter",
+    examCode: "CONV",
+    docLabel: "Tools",
+    title: "Universal File Converter",
+    summary: "Convert JPG, PNG, WebP, SVG, PDF, DOCX, XLSX, PPTX, CSV, JSON & ZIP locally.",
+    badges: ["PDF & Office", "Images", "Audio / ZIP"],
+    badgeClass: "border-stone-200 bg-[#FAF8F5] text-stone-700",
+  },
+  {
+    slug: "pdf-tools/compress",
+    examCode: "PDF",
+    docLabel: "PDF",
+    title: "PDF Problem Solver (16 Tools)",
+    summary: "Merge, compress, edit text, summarize, sign, watermark, protect & convert PDFs.",
+    badges: ["16 Tools", "Edit & Sign", "Protect"],
     badgeClass: "border-stone-200 bg-[#FAF8F5] text-stone-700",
   },
   {
     slug: "bpsc-100kb-pdf-compressor",
+    examCode: "BPSC",
+    docLabel: "PDF",
     title: "BPSC 100 KB PDF Sizer",
     summary: "Grayscale clean & shrink BPSC / State PCS certificates under 100 KB.",
     badges: ["Max 100 KB", "A4 PDF", "Grayscale"],
@@ -49,6 +62,8 @@ const FEATURED_PDF_BENTO_CARDS = [
   },
   {
     slug: "upsc-300kb-pdf-compressor",
+    examCode: "UPSC",
+    docLabel: "PDF",
     title: "UPSC & NTA 300 KB PDF",
     summary: "Compress UPSC, NEET & JEE category/PwBD certificates to 50–300 KB.",
     badges: ["50–300 KB", "A4 PDF", "Instant"],
@@ -56,6 +71,8 @@ const FEATURED_PDF_BENTO_CARDS = [
   },
   {
     slug: "rrb-400kb-pdf-compressor",
+    examCode: "RRB",
+    docLabel: "PDF",
     title: "RRB 400 KB PDF Compressor",
     summary: "Shrink RRB SC/ST travel pass & caste certificates cleanly under 400 KB.",
     badges: ["Max 400 KB", "A4 PDF", "Railways"],
@@ -63,6 +80,8 @@ const FEATURED_PDF_BENTO_CARDS = [
   },
   {
     slug: "aadhaar-pdf-unlocker",
+    examCode: "UIDAI",
+    docLabel: "PDF",
     title: "e-Aadhaar PDF Unlocker",
     summary: "Remove password protection from e-Aadhaar & e-PAN locally.",
     badges: ["Zero Upload", "A4 PDF", "Instant"],
@@ -329,42 +348,9 @@ export default function ExamSelector({
         </div>
       ) : (
         <div className="space-y-4">
-          {/* Show Featured PDF Compress Cards on Default View */}
+          {/* Show Featured PDF & Converter Cards on Default View */}
           {activeCategoryFilter === "ALL" && !normalizedQuery && (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <Link
-                to="/bpsc/"
-                aria-label="Open BPSC Signature Canvas Kit tool"
-                className="group flex flex-col justify-between rounded-lg border border-stone-200 bg-white p-4 transition-colors hover:border-rose-300 hover:bg-white"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <ExamMonogramBadge examCode="BPSC" docLabel="Signature" />
-                    <ArrowRight
-                      className="h-4 w-4 text-stone-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-rose-600"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <h3 className="mt-3.5 font-display text-base font-bold text-stone-900">
-                    BPSC Signature Canvas Kit
-                  </h3>
-                  <p className="mt-1 text-xs text-stone-600">
-                    Process English + Hindi signatures &amp; 100 KB certificate PDF together.
-                  </p>
-                </div>
-                <div className="mt-3.5 flex flex-wrap gap-1.5">
-                  <span className="rounded border border-stone-200 bg-[#FAF8F5] px-2 py-0.5 font-mono tabular-nums text-[11px] font-medium text-stone-700">
-                    Dual Lang
-                  </span>
-                  <span className="rounded border border-stone-200 bg-[#FAF8F5] px-2 py-0.5 font-mono tabular-nums text-[11px] font-medium text-stone-700">
-                    5–20 KB
-                  </span>
-                  <span className="rounded border border-stone-200 bg-[#FAF8F5] px-2 py-0.5 text-[11px] font-medium text-stone-700">
-                    White BG
-                  </span>
-                </div>
-              </Link>
-
               {FEATURED_PDF_BENTO_CARDS.map((card) => {
                 return (
                   <Link
@@ -376,8 +362,8 @@ export default function ExamSelector({
                     <div>
                       <div className="flex items-start justify-between gap-3">
                         <ExamMonogramBadge
-                          examCode={card.slug.includes("aadhaar") ? "UIDAI" : "BPSC"}
-                          docLabel="PDF"
+                          examCode={card.examCode || "PDF"}
+                          docLabel={card.docLabel || "PDF"}
                         />
                         <ArrowRight
                           className="h-4 w-4 text-stone-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-rose-600"

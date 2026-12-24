@@ -35,6 +35,7 @@ import { applyHomepageSeo, applySectionSeo } from "./utils/seoHelper";
 import { buildExamFaqs } from "./utils/examSeoContent";
 
 const PdfProblemTab = lazy(() => import("./components/PdfProblemTab"));
+const ConverterTab = lazy(() => import("./components/ConverterTab"));
 const AllExamsChecklistTab = lazy(() =>
   import("./components/AllExamsChecklistTab")
 );
@@ -55,27 +56,38 @@ function TabLoadingFallback({ label = "Loading tool..." }) {
 }
 
 const PDF_TOOL_LABELS = {
-  compress: "Compress PDF (100 KB / 300 KB / 400 KB)",
-  "jpg-to-pdf": "JPG to PDF Converter (A4)",
   merge: "Merge Multiple PDFs",
-  "pdf-to-jpg": "PDF to JPG Extractor",
-  unlock: "Unlock e-Aadhaar / e-PAN PDF",
+  compress: "Compress PDF (100 KB / 300 KB / 400 KB)",
+  "edit-text": "Edit Text in PDF Online",
   split: "Split PDF Pages",
-  organize: "Organize & Delete PDF Pages",
+  summarize: "Summarize PDF Online",
+  sign: "Sign PDF Digitally",
+  watermark: "Watermark PDF Pages",
+  "pdf-converter": "PDF Converter (PDF, Image, Word, Excel & PowerPoint)",
+  "pdf-to-excel": "PDF to Excel (.xlsx / .csv) Converter",
+  "pdf-to-pptx": "PDF to PowerPoint (.pptx) Converter",
+  "jpg-to-pdf": "JPG to PDF Converter (A4)",
+  "pdf-to-jpg": "PDF to JPG Extractor",
+  "pdf-to-png": "PDF to PNG Converter",
+  "delete-pages": "Delete PDF Pages",
+  "extract-pages": "Extract PDF Pages",
+  organize: "Organize & Reorder PDF Pages",
   rotate: "Rotate PDF Pages",
   crop: "Crop PDF Margins",
-  "pdf-to-png": "PDF to PNG Converter",
+  unlock: "Unlock e-Aadhaar / e-PAN PDF",
+  protect: "Protect PDF with Password",
 };
 
 const HERO_QUICK_TAGS = [
   { label: "All Exams", to: "/" },
-  { label: "BPSC Special", to: "/bpsc/" },
+  { label: "PDF Problem Solver", to: "/pdf/" },
+  { label: "File Converter", to: "/converter/" },
   { label: "DSSSB Postcard Photo", to: "/dsssb-postcard-photo-resizer/" },
   { label: "SSC Signature", to: "/ssc-signature-resizer/" },
   { label: "UPSC Photo", to: "/upsc-photo-resizer/" },
   { label: "India Post GDS", to: "/india-post-gds-photo-resizer/" },
-  { label: "Defence & Police", to: "/category/defence-police/" },
   { label: "All Exams Checklist", to: "/checklist/" },
+  { label: "Live Quiz ↗", href: "https://quiz.sarkariformat.com/", external: true },
 ];
 
 function HeroSection({ searchQuery, onSearchChange }) {
@@ -140,15 +152,27 @@ function HeroSection({ searchQuery, onSearchChange }) {
 
           {/* Quick-Tag Pills */}
           <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-            {HERO_QUICK_TAGS.map((tag) => (
-              <Link
-                key={tag.label}
-                to={tag.to}
-                className="rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:border-rose-300 hover:text-rose-700"
-              >
-                {tag.label}
-              </Link>
-            ))}
+            {HERO_QUICK_TAGS.map((tag) =>
+              tag.external ? (
+                <a
+                  key={tag.label}
+                  href={tag.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition-colors hover:border-rose-300 hover:bg-rose-100"
+                >
+                  {tag.label}
+                </a>
+              ) : (
+                <Link
+                  key={tag.label}
+                  to={tag.to}
+                  className="rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:border-rose-300 hover:text-rose-700"
+                >
+                  {tag.label}
+                </Link>
+              )
+            )}
           </div>
         </div>
       </div>
@@ -380,12 +404,20 @@ function ResizerRouteView({
                 <span>Use Custom Size</span>
               </Link>
               <Link
-                to="/bpsc/"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-rose-700"
+                to="/converter/"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
               >
                 <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Open BPSC Dual Sign + 100 KB Kit</span>
+                <span>Open File Converter</span>
               </Link>
+              <a
+                href="https://quiz.sarkariformat.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-rose-700"
+              >
+                <span>Play Live Quiz →</span>
+              </a>
             </div>
           </section>
         )}
@@ -446,10 +478,10 @@ function BpscRouteView({ onOpenHindiHelper }) {
                 </span>
               </div>
               <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
-                BPSC Photo, Dual Signature &amp; 100 KB PDF Suite
+                BPSC Photo, Signatures &amp; 100 KB PDF Suite
               </h1>
               <p className="mt-1 text-xs text-stone-600 sm:text-sm">
-                Format your BPSC English &amp; Hindi Signatures and under-100 KB certificate PDFs cleanly inside one browser workspace.
+                Format your BPSC Photograph, English &amp; Hindi Signatures, and under-100 KB certificate PDFs cleanly inside one browser workspace.
               </p>
               <p className="mt-1 text-xs font-medium text-stone-500">
                 Verified for 2026–27 Guidelines • Updated Dec 2026
@@ -468,7 +500,7 @@ function BpscRouteView({ onOpenHindiHelper }) {
           exam="BPSC (Bihar)"
           category="State PCS"
           activePresetId="bpsc-photo"
-          initialMode="bpsc-kit"
+          initialMode="preset"
           inPlace
           onOpenHindiHelper={onOpenHindiHelper}
         />
@@ -517,14 +549,14 @@ function BpscRouteView({ onOpenHindiHelper }) {
 function PdfToolsRouteView() {
   const { subTool } = useParams();
   const { pathname } = useLocation();
-  const toolName = PDF_TOOL_LABELS[subTool] || "PDF Problem Solver (10 Client-Side Tools)";
+  const toolName = PDF_TOOL_LABELS[subTool] || "PDF Problem Solver (20 Client-Side Tools)";
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
     applySectionSeo({
       title: `${toolName} | SarkariFormat`,
       description:
-        "Compress PDFs to 100 KB / 300 KB / 400 KB, unlock e-Aadhaar PDFs, convert JPG to A4 PDF, merge, split, rotate, and crop locally in your browser.",
+        "Merge, compress, edit text, summarize, sign, watermark, convert PDF/Word/Excel/PowerPoint/images, split, delete/extract pages, unlock, and protect PDFs locally in your browser.",
       pathname: pathname || "/pdf-tools",
       imagePath: "/og/bpsc-100kb-pdf-compressor.png",
       faqs: HOMEPAGE_FAQS,
@@ -540,6 +572,34 @@ function PdfToolsRouteView() {
         <AdSlot slotId="below-workspace" />
         <EmailSignupBar />
         <MockTestPromoSection />
+        <FaqSection />
+      </div>
+    </>
+  );
+}
+
+function ConverterRouteView() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+    applySectionSeo({
+      title: "Universal File Converter (Image, PDF, Office, Audio & ZIP) | SarkariFormat",
+      description:
+        "Convert JPG, PNG, WebP, SVG, ICO, PDF, DOCX, XLSX, PPTX, CSV, JSON, Audio to WAV, and ZIP files 100% locally in your browser with zero uploads.",
+      pathname: pathname || "/converter/",
+      faqs: HOMEPAGE_FAQS,
+    });
+  }, [pathname]);
+
+  return (
+    <>
+      <Suspense fallback={<TabLoadingFallback label="Loading file converter..." />}>
+        <ConverterTab />
+      </Suspense>
+      <div className="space-y-6 print:hidden">
+        <AdSlot slotId="below-workspace" />
+        <EmailSignupBar />
         <FaqSection />
       </div>
     </>
@@ -688,6 +748,7 @@ export default function App() {
           <Route path="/pdf-tools" element={<PdfToolsRouteView />} />
           <Route path="/pdf-tools/:subTool" element={<PdfToolsRouteView />} />
           <Route path="/pdf-problem" element={<PdfToolsRouteView />} />
+          <Route path="/converter" element={<ConverterRouteView />} />
           <Route
             path="/all-exams"
             element={
@@ -791,16 +852,16 @@ export default function App() {
                 All Exams
               </Link>
               <Link
-                to="/bpsc/"
-                className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
-              >
-                BPSC Tools
-              </Link>
-              <Link
                 to="/pdf/"
                 className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
               >
                 PDF Problem Solver
+              </Link>
+              <Link
+                to="/converter/"
+                className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
+              >
+                Converter
               </Link>
               <Link
                 to="/checklist/"
@@ -808,6 +869,14 @@ export default function App() {
               >
                 Exam Checklist
               </Link>
+              <a
+                href="https://quiz.sarkariformat.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
+              >
+                Live Quiz ↗
+              </a>
               <Link
                 to="/all-exams/"
                 className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"

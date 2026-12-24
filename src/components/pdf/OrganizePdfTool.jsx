@@ -28,13 +28,13 @@ const ORGANIZE_PRESETS = [
   },
   {
     id: "bpsc-100",
-    label: "BPSC 100 KB",
+    label: "Max 100 KB",
     specSummary: "Compress output ≤100 KB",
     maxKB: 100,
   },
   {
     id: "upsc-300",
-    label: "UPSC / NTA 300 KB",
+    label: "Max 300 KB",
     specSummary: "Compress output ≤300 KB",
     maxKB: 300,
   },

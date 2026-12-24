@@ -4,6 +4,7 @@ import {
   Sparkles,
   Languages,
   Download,
+  ExternalLink,
 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
@@ -16,16 +17,6 @@ export const NAV_TABS = [
       pathname === "/" || pathname.startsWith("/category/"),
   },
   {
-    id: "bpsc-tools",
-    to: "/bpsc/",
-    labelKey: "bpscTools",
-    matchPaths: (pathname) =>
-      pathname === "/bpsc" ||
-      pathname === "/bpsc-kit" ||
-      pathname === "/bpsc-dual-signature" ||
-      pathname.startsWith("/bpsc-"),
-  },
-  {
     id: "pdf-problem-solver",
     to: "/pdf/",
     labelKey: "pdfSolver",
@@ -33,8 +24,14 @@ export const NAV_TABS = [
       pathname === "/pdf" ||
       pathname.startsWith("/pdf-tools") ||
       pathname === "/pdf-problem" ||
-      (pathname.endsWith("-pdf-compressor") && !pathname.startsWith("/bpsc-")) ||
+      pathname.endsWith("-pdf-compressor") ||
       pathname === "/aadhaar-pdf-unlocker",
+  },
+  {
+    id: "converter",
+    to: "/converter/",
+    labelKey: "converter",
+    matchPaths: (pathname) => pathname.startsWith("/converter"),
   },
   {
     id: "exam-checklist",
@@ -121,6 +118,16 @@ export default function Navbar() {
             {deferredPrompt && (
               <InstallAppButton onClick={handleInstallClick} compact />
             )}
+            <a
+              href="https://quiz.sarkariformat.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span>{t.liveQuiz}</span>
+              <ExternalLink className="h-3 w-3 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            </a>
             <button
               type="button"
               onClick={toggleLang}
@@ -174,6 +181,16 @@ export default function Navbar() {
                 </NavLink>
               );
             })}
+            <a
+              href="https://quiz.sarkariformat.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 transition-colors hover:border-rose-300 hover:bg-rose-100 xl:px-3.5 xl:text-[13px]"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+              <span className="whitespace-nowrap">{t.liveQuiz}</span>
+              <ExternalLink className="h-3 w-3 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            </a>
           </nav>
 
           <div className="hidden shrink-0 items-center gap-2 lg:flex">

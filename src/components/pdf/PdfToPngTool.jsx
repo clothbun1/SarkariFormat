@@ -13,8 +13,8 @@ const PNG_DPI_PRESETS = [
   },
   {
     id: "dpi-200",
-    label: "200 DPI (Govt Portal)",
-    specSummary: "Sharp portal text • Lossless PNG",
+    label: "200 DPI (Sharp)",
+    specSummary: "Sharp document text • Lossless PNG",
     dpi: 200,
   },
   {

@@ -29,13 +29,13 @@ const CROP_PRESETS = [
   {
     id: "bpsc-100",
     label: "Auto-Compress 100 KB",
-    specSummary: "Crop + BPSC ≤100 KB",
+    specSummary: "Crop + Compress ≤100 KB",
     maxKB: 100,
   },
   {
     id: "upsc-300",
     label: "Auto-Compress 300 KB",
-    specSummary: "Crop + UPSC/NTA ≤300 KB",
+    specSummary: "Crop + Compress ≤300 KB",
     maxKB: 300,
   },
   {

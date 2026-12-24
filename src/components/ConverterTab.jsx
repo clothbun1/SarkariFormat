@@ -202,28 +202,28 @@ export default function ConverterTab() {
   return (
     <div className="space-y-6">
       {/* CloudConvert-inspired Header & Format Pair Selector */}
-      <section className="rounded-xl border border-stone-200 bg-white p-5 sm:p-7">
-        <div className="flex flex-col gap-3 border-b border-stone-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
+      <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-7">
+        <div className="flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="font-display text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
               Universal File Converter
             </h1>
-            <p className="mt-1 text-xs text-stone-600 sm:text-sm">
+            <p className="mt-1 text-xs text-slate-600 sm:text-sm">
               Convert images, PDFs, Office docs (Word, Excel, PowerPoint), CSV/JSON, audio &amp; ZIP archives right inside your browser.
             </p>
           </div>
           <div
             role="status"
-            className="inline-flex w-fit items-center gap-1.5 rounded-full border border-stone-200 bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-semibold text-stone-700"
+            className="inline-flex w-fit items-center gap-1.5 rounded-full border border-slate-200 bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-semibold text-slate-700"
           >
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-rose-600" strokeWidth={1.5} />
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-indigo-600" strokeWidth={1.5} />
             <span>Zero Server Uploads — 100% Client-Side</span>
           </div>
         </div>
 
         {/* CloudConvert-style Convert X to Y bar */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-stone-200 bg-[#FAF8F5] p-4">
-          <div className="flex flex-wrap items-center gap-2.5 text-sm font-bold text-stone-800">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4">
+          <div className="flex flex-wrap items-center gap-2.5 text-sm font-bold text-slate-800">
             <span>Convert</span>
             <select
               aria-label="Source format"
@@ -234,7 +234,7 @@ export default function ConverterTab() {
                 setSourceHint(nextFrom);
                 setGlobalTarget(nextAllowed[0] || "pdf");
               }}
-              className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 font-mono text-xs font-bold uppercase text-stone-900"
+              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs font-bold uppercase text-slate-900"
             >
               {[
                 "png", "jpg", "webp", "svg", "bmp", "ico",
@@ -262,7 +262,7 @@ export default function ConverterTab() {
                   }))
                 );
               }}
-              className="rounded-lg border border-rose-300 bg-white px-3 py-1.5 font-mono text-xs font-bold uppercase text-rose-700"
+              className="rounded-lg border border-indigo-300 bg-white px-3 py-1.5 font-mono text-xs font-bold uppercase text-indigo-700"
             >
               {hintTargets.map((fmt) => (
                 <option key={fmt} value={fmt}>
@@ -272,13 +272,13 @@ export default function ConverterTab() {
             </select>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-stone-700">
+          <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-700">
             <label className="inline-flex items-center gap-1.5">
               <span>Quality:</span>
               <select
                 value={quality}
                 onChange={(e) => setQuality(Number(e.target.value))}
-                className="rounded border border-stone-200 bg-white px-2 py-1 font-mono text-xs"
+                className="rounded border border-slate-200 bg-white px-2 py-1 font-mono text-xs"
               >
                 <option value={0.95}>95% (Best)</option>
                 <option value={0.9}>90% (High)</option>
@@ -295,7 +295,7 @@ export default function ConverterTab() {
                 placeholder="Original"
                 value={maxWidth || ""}
                 onChange={(e) => setMaxWidth(Number(e.target.value) || 0)}
-                className="w-24 rounded border border-stone-200 bg-white px-2 py-1 font-mono text-xs"
+                className="w-24 rounded border border-slate-200 bg-white px-2 py-1 font-mono text-xs"
               />
             </label>
           </div>
@@ -303,7 +303,7 @@ export default function ConverterTab() {
 
         {/* Popular CloudConvert-style Quick Pair Pills */}
         <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-[11px] font-bold tracking-wider text-stone-500 uppercase">
+          <span className="mr-1 text-[11px] font-bold tracking-wider text-slate-500 uppercase">
             Popular:
           </span>
           {POPULAR_CONVERSIONS.map((pair) => {
@@ -315,8 +315,8 @@ export default function ConverterTab() {
                 onClick={() => handleSelectPreset(pair.from, pair.to)}
                 className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                   active
-                    ? "border-rose-300 bg-rose-50 text-rose-700"
-                    : "border-stone-200 bg-white text-stone-700 hover:border-rose-300"
+                    ? "border-indigo-300 bg-indigo-50 text-indigo-700"
+                    : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300"
                 }`}
               >
                 {pair.label}
@@ -344,21 +344,21 @@ export default function ConverterTab() {
             e.preventDefault();
             handleAddFiles(e.dataTransfer?.files);
           }}
-          className="mt-5 flex flex-col items-center justify-center rounded-xl border border-dashed border-rose-300 bg-[#FFFDFD] px-6 py-10 text-center transition-colors hover:border-rose-500 hover:bg-rose-50/30"
+          className="mt-5 flex flex-col items-center justify-center rounded-xl border border-dashed border-indigo-300 bg-[#FFFFFF] px-6 py-10 text-center transition-colors hover:border-indigo-500 hover:bg-indigo-50/30"
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
+          <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
             <Upload className="h-5 w-5" strokeWidth={1.5} />
           </div>
-          <p className="mt-3 text-sm font-bold text-stone-900">
+          <p className="mt-3 text-sm font-bold text-slate-900">
             Drop files here — or click to select from your device
           </p>
-          <p className="mt-1 text-xs text-stone-500">
+          <p className="mt-1 text-xs text-slate-500">
             Supports batch conversion of Images, PDFs, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), CSV/JSON, Audio &amp; ZIP
           </p>
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="mt-4 rounded-lg bg-rose-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-rose-700"
+            className="mt-4 rounded-lg bg-[#D97706] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#B45309]"
           >
             {queue.length > 0 ? "Add More Files" : "Select Files"}
           </button>
@@ -367,7 +367,7 @@ export default function ConverterTab() {
         {/* Conversion Queue */}
         {queue.length > 0 && (
           <div className="mt-5 space-y-3">
-            <ul className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
+            <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
               {queue.map((item) => (
                 <li
                   key={item.id}
@@ -375,25 +375,25 @@ export default function ConverterTab() {
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="rounded border border-stone-200 bg-[#FAF8F5] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-stone-700">
+                      <span className="rounded border border-slate-200 bg-[#F8FAFC] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-slate-700">
                         {item.ext || "file"}
                       </span>
-                      <span className="truncate text-xs font-bold text-stone-900">
+                      <span className="truncate text-xs font-bold text-slate-900">
                         {item.name}
                       </span>
-                      <span className="font-mono text-[11px] text-stone-500">
+                      <span className="font-mono text-[11px] text-slate-500">
                         ({item.sizeKB} KB)
                       </span>
                     </div>
                     {item.error && (
-                      <p className="mt-1 text-[11px] font-medium text-red-700">
+                      <p className="mt-1 text-[11px] font-medium text-[#DC2626]">
                         {item.error}
                       </p>
                     )}
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <ArrowRight className="h-3.5 w-3.5 text-stone-400" />
+                    <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
                     <select
                       aria-label={`Target format for ${item.name}`}
                       value={item.target}
@@ -405,7 +405,7 @@ export default function ConverterTab() {
                           )
                         );
                       }}
-                      className="rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 font-mono text-xs font-bold uppercase text-stone-900"
+                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-mono text-xs font-bold uppercase text-slate-900"
                     >
                       {item.allowedTargets.map((fmt) => (
                         <option key={fmt} value={fmt}>
@@ -420,7 +420,7 @@ export default function ConverterTab() {
                           key={out.url}
                           href={out.url}
                           download={out.name}
-                          className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#16A34A]/35 bg-[#DCFCE7] px-3 py-1.5 text-xs font-bold text-emerald-800 hover:bg-[#DCFCE7]"
                         >
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           <span>{out.name} ({out.sizeKB} KB)</span>
@@ -434,7 +434,7 @@ export default function ConverterTab() {
                         setQueue((prev) => prev.filter((q) => q.id !== item.id))
                       }
                       aria-label={`Remove ${item.name}`}
-                      className="rounded-lg border border-stone-200 p-1.5 text-stone-500 hover:text-rose-600"
+                      className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:text-indigo-600"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -449,7 +449,7 @@ export default function ConverterTab() {
                   type="button"
                   disabled={isBusy}
                   onClick={handleConvertAll}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#D97706] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#B45309] disabled:opacity-50"
                 >
                   <RefreshCw className={`h-4 w-4 ${isBusy ? "animate-spin" : ""}`} />
                   <span>{isBusy ? "Converting..." : `Convert ${queue.length} File(s)`}</span>
@@ -459,7 +459,7 @@ export default function ConverterTab() {
                   type="button"
                   disabled={isBusy}
                   onClick={handlePackFilesAsZip}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-4 py-2.5 text-xs font-semibold text-stone-700 hover:border-rose-300"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:border-indigo-300"
                 >
                   <Archive className="h-4 w-4" />
                   <span>Pack Uploaded Files into .ZIP</span>
@@ -470,7 +470,7 @@ export default function ConverterTab() {
                 <a
                   href={bundleZipUrl}
                   download="sarkariformat-converted.zip"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-700"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#16A34A] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#15803D]"
                 >
                   <Download className="h-4 w-4" />
                   <span>Download Bundle (.ZIP)</span>
@@ -488,18 +488,18 @@ export default function ConverterTab() {
           return (
             <div
               key={cat.title}
-              className="rounded-xl border border-stone-200 bg-white p-4 space-y-2"
+              className="rounded-xl border border-slate-200 bg-white p-4 space-y-2"
             >
-              <div className="flex items-center gap-2 text-rose-700">
+              <div className="flex items-center gap-2 text-indigo-700">
                 <Icon className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-                <h2 className="font-display text-sm font-bold text-stone-900">
+                <h2 className="font-display text-sm font-bold text-slate-900">
                   {cat.title}
                 </h2>
               </div>
-              <p className="font-mono text-[11px] font-semibold text-rose-700">
+              <p className="font-mono text-[11px] font-semibold text-indigo-700">
                 {cat.formats}
               </p>
-              <p className="text-xs leading-relaxed text-stone-600">{cat.detail}</p>
+              <p className="text-xs leading-relaxed text-slate-600">{cat.detail}</p>
             </div>
           );
         })}

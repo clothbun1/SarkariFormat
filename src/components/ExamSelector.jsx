@@ -40,7 +40,7 @@ const FEATURED_PDF_BENTO_CARDS = [
     title: "Universal File Converter",
     summary: "Convert JPG, PNG, WebP, SVG, PDF, DOCX, XLSX, PPTX, CSV, JSON & ZIP locally.",
     badges: ["PDF & Office", "Images", "Audio / ZIP"],
-    badgeClass: "border-stone-200 bg-[#FAF8F5] text-stone-700",
+    badgeClass: "border-slate-200 bg-[#F8FAFC] text-slate-700",
   },
   {
     slug: "pdf-tools/compress",
@@ -49,7 +49,7 @@ const FEATURED_PDF_BENTO_CARDS = [
     title: "PDF Problem Solver (16 Tools)",
     summary: "Merge, compress, edit text, summarize, sign, watermark, protect & convert PDFs.",
     badges: ["16 Tools", "Edit & Sign", "Protect"],
-    badgeClass: "border-stone-200 bg-[#FAF8F5] text-stone-700",
+    badgeClass: "border-slate-200 bg-[#F8FAFC] text-slate-700",
   },
   {
     slug: "bpsc-100kb-pdf-compressor",
@@ -58,7 +58,7 @@ const FEATURED_PDF_BENTO_CARDS = [
     title: "BPSC 100 KB PDF Sizer",
     summary: "Grayscale clean & shrink BPSC / State PCS certificates under 100 KB.",
     badges: ["Max 100 KB", "A4 PDF", "Grayscale"],
-    badgeClass: "border-stone-200 bg-[#FAF8F5] text-stone-700",
+    badgeClass: "border-slate-200 bg-[#F8FAFC] text-slate-700",
   },
   {
     slug: "upsc-300kb-pdf-compressor",
@@ -67,7 +67,7 @@ const FEATURED_PDF_BENTO_CARDS = [
     title: "UPSC & NTA 300 KB PDF",
     summary: "Compress UPSC, NEET & JEE category/PwBD certificates to 50–300 KB.",
     badges: ["50–300 KB", "A4 PDF", "Instant"],
-    badgeClass: "border-stone-200 bg-[#FAF8F5] text-stone-700",
+    badgeClass: "border-slate-200 bg-[#F8FAFC] text-slate-700",
   },
   {
     slug: "rrb-400kb-pdf-compressor",
@@ -76,7 +76,7 @@ const FEATURED_PDF_BENTO_CARDS = [
     title: "RRB 400 KB PDF Compressor",
     summary: "Shrink RRB SC/ST travel pass & caste certificates cleanly under 400 KB.",
     badges: ["Max 400 KB", "A4 PDF", "Railways"],
-    badgeClass: "border-stone-200 bg-[#FAF8F5] text-stone-700",
+    badgeClass: "border-slate-200 bg-[#F8FAFC] text-slate-700",
   },
   {
     slug: "aadhaar-pdf-unlocker",
@@ -85,13 +85,13 @@ const FEATURED_PDF_BENTO_CARDS = [
     title: "e-Aadhaar PDF Unlocker",
     summary: "Remove password protection from e-Aadhaar & e-PAN locally.",
     badges: ["Zero Upload", "A4 PDF", "Instant"],
-    badgeClass: "border-stone-200 bg-[#FAF8F5] text-stone-700",
+    badgeClass: "border-slate-200 bg-[#F8FAFC] text-slate-700",
   },
 ];
 
 function getPresetTheme() {
   return {
-    badgeClass: "border-stone-200 bg-[#FAF8F5] text-stone-700",
+    badgeClass: "border-slate-200 bg-[#F8FAFC] text-slate-700",
   };
 }
 
@@ -177,16 +177,16 @@ export default function ExamSelector({
       className="space-y-6"
     >
       {/* Category Filter Bar + Tool Directory Header */}
-      <div className="border-t border-stone-200 pt-8">
+      <div className="border-t border-slate-200 pt-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2
               id="exam-selector-heading"
-              className="font-display text-lg font-bold text-stone-900 sm:text-xl"
+              className="font-display text-lg font-bold text-slate-900 sm:text-xl"
             >
               Choose Your Exam &amp; Document Tool
             </h2>
-            <p className="mt-0.5 text-xs text-stone-600 sm:text-sm">
+            <p className="mt-0.5 text-xs text-slate-600 sm:text-sm">
               Pick any official exam preset below to open its pre-locked cropper,
               background cleaner &amp; KB compressor.
             </p>
@@ -195,7 +195,7 @@ export default function ExamSelector({
           <div className="flex flex-wrap items-center gap-2">
             <Link
               to="/checklist/"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:text-slate-900"
             >
               <ClipboardCheck className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
               <span>Exam Checklist →</span>
@@ -204,8 +204,8 @@ export default function ExamSelector({
               to="/custom-resizer/"
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 isCustom
-                  ? "border-rose-200 bg-rose-50 text-rose-700"
-                  : "border-stone-200 bg-white text-stone-700 hover:border-rose-300 hover:text-stone-900"
+                  ? "border-indigo-200 bg-indigo-50 text-indigo-700"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-slate-900"
               }`}
             >
               <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
@@ -218,7 +218,7 @@ export default function ExamSelector({
         <div className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-center">
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-rose-400"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-indigo-400"
               strokeWidth={1.5}
               aria-hidden="true"
             />
@@ -228,14 +228,14 @@ export default function ExamSelector({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter presets by exam, state, or document..."
               aria-label="Filter exam presets"
-              className="w-full rounded-lg border border-stone-200 bg-white py-2.5 pr-9 pl-10 text-sm text-stone-900 placeholder:text-stone-500 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pr-9 pl-10 text-sm text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear filter search"
-                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1 text-stone-500 hover:bg-rose-50 hover:text-rose-700"
+                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1 text-slate-500 hover:bg-indigo-50 hover:text-indigo-700"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -308,8 +308,8 @@ export default function ExamSelector({
                   aria-current={active ? "page" : undefined}
                   className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                     active
-                      ? "border-rose-200 bg-rose-100/80 text-rose-800"
-                      : "border-stone-200 bg-white text-stone-700 hover:border-rose-300 hover:text-stone-900"
+                      ? "border-indigo-200 bg-indigo-100/80 text-indigo-800"
+                      : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-slate-900"
                   }`}
                 >
                   {pill.label}
@@ -322,11 +322,11 @@ export default function ExamSelector({
 
       {/* Bento Tool Card Matrix */}
       {filteredPresets.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-stone-200 bg-white px-6 py-12 text-center">
-          <p className="font-display text-base font-bold text-stone-800">
+        <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-slate-200 bg-white px-6 py-12 text-center">
+          <p className="font-display text-base font-bold text-slate-800">
             No matching exam presets for &ldquo;{searchQuery}&rdquo;
           </p>
-          <p className="mt-1 text-xs text-stone-600 sm:text-sm">
+          <p className="mt-1 text-xs text-slate-600 sm:text-sm">
             Try searching SSC, UPSC, BPSC, UP Police, CTET, STET, Agniveer, or
             use Custom Size.
           </p>
@@ -334,13 +334,13 @@ export default function ExamSelector({
             <Link
               to="/"
               onClick={() => setSearchQuery("")}
-              className="rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-semibold text-stone-700 hover:border-rose-300 hover:text-stone-900"
+              className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:border-indigo-300 hover:text-slate-900"
             >
               Reset filters
             </Link>
             <Link
               to="/custom-resizer/"
-              className="rounded-lg bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700"
+              className="rounded-lg bg-[#D97706] px-4 py-2 text-xs font-semibold text-white hover:bg-[#B45309]"
             >
               Use Custom Size
             </Link>
@@ -357,7 +357,7 @@ export default function ExamSelector({
                     key={card.slug}
                     to={`/${card.slug}/`}
                     aria-label={`Open ${card.title} tool`}
-                    className="group flex flex-col justify-between rounded-lg border border-stone-200 bg-white p-4 transition-colors hover:border-rose-300 hover:bg-white"
+                    className="group flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-4 transition-colors hover:border-indigo-300 hover:bg-white"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3">
@@ -366,14 +366,14 @@ export default function ExamSelector({
                           docLabel={card.docLabel || "PDF"}
                         />
                         <ArrowRight
-                          className="h-4 w-4 text-stone-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-rose-600"
+                          className="h-4 w-4 text-slate-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-indigo-600"
                           aria-hidden="true"
                         />
                       </div>
-                      <h3 className="mt-3.5 font-display text-base font-bold text-stone-900">
+                      <h3 className="mt-3.5 font-display text-base font-bold text-slate-900">
                         {card.title}
                       </h3>
-                      <p className="mt-1 text-xs text-stone-600">
+                      <p className="mt-1 text-xs text-slate-600">
                         {card.summary}
                       </p>
                     </div>
@@ -405,10 +405,10 @@ export default function ExamSelector({
                   key={preset.id}
                   to={`/${preset.slug}/`}
                   aria-label={`Open ${preset.exam} ${preset.docType} tool (${preset.widthPx}×${preset.heightPx} px, ${preset.minKB}–${preset.maxKB} KB)`}
-                  className={`group flex flex-col justify-between rounded-lg border bg-white p-4 transition-colors hover:border-rose-300 hover:bg-white ${
+                  className={`group flex flex-col justify-between rounded-lg border bg-white p-4 transition-colors hover:border-indigo-300 hover:bg-white ${
                     selected
-                      ? "border-rose-500 ring-1 ring-rose-500/20"
-                      : "border-stone-200"
+                      ? "border-indigo-500 ring-1 ring-indigo-500/20"
+                      : "border-slate-200"
                   }`}
                 >
                   <div>
@@ -416,24 +416,24 @@ export default function ExamSelector({
                       <ExamMonogramBadge preset={preset} />
                       {selected ? (
                         <CheckCircle2
-                          className="h-5 w-5 shrink-0 text-rose-600"
+                          className="h-5 w-5 shrink-0 text-indigo-600"
                           aria-hidden="true"
                         />
                       ) : (
                         <ArrowRight
-                          className="h-4 w-4 shrink-0 text-stone-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-rose-600"
+                          className="h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-indigo-600"
                           aria-hidden="true"
                         />
                       )}
                     </div>
 
-                    <h3 className="mt-3.5 font-display text-sm font-bold leading-snug text-stone-900">
+                    <h3 className="mt-3.5 font-display text-sm font-bold leading-snug text-slate-900">
                       {preset.exam}
                     </h3>
-                    <p className="text-xs font-semibold text-rose-600">
+                    <p className="text-xs font-semibold text-indigo-600">
                       {preset.docType}
                     </p>
-                    <p className="mt-1.5 line-clamp-1 text-xs text-stone-600">
+                    <p className="mt-1.5 line-clamp-1 text-xs text-slate-600">
                       {getFriendlySummary(preset)}
                     </p>
                   </div>
@@ -444,22 +444,22 @@ export default function ExamSelector({
                     >
                       {preset.minKB}–{preset.maxKB} KB
                     </span>
-                    <span className="rounded border border-stone-200 bg-[#FAF8F5] px-2 py-0.5 font-mono tabular-nums text-[11px] font-medium text-stone-700">
+                    <span className="rounded border border-slate-200 bg-[#F8FAFC] px-2 py-0.5 font-mono tabular-nums text-[11px] font-medium text-slate-700">
                       {preset.widthPx}×{preset.heightPx}
                     </span>
                     {preset.verifiedYear && (
-                      <span className="inline-flex items-center gap-1 rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                      <span className="inline-flex items-center gap-1 rounded border border-[#16A34A]/35 bg-[#DCFCE7] px-2 py-0.5 text-[11px] font-semibold text-[#15803D]">
                         <CheckCircle2 className="h-3 w-3 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                         <span>{preset.verifiedYear}</span>
                       </span>
                     )}
                     {isSig && (
-                      <span className="rounded border border-stone-200 bg-[#FAF8F5] px-2 py-0.5 text-[11px] font-medium text-stone-700">
+                      <span className="rounded border border-slate-200 bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-slate-700">
                         White BG
                       </span>
                     )}
                     {preset.autoEnableNameDate && (
-                      <span className="rounded border border-stone-200 bg-[#FAF8F5] px-2 py-0.5 text-[11px] font-medium text-stone-700">
+                      <span className="rounded border border-slate-200 bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-slate-700">
                         Name+Date
                       </span>
                     )}
@@ -486,32 +486,32 @@ export default function ExamSelector({
               <Link
                 to="/custom-resizer/"
                 aria-label="Open Custom Size Resizer tool"
-                className={`group flex flex-col justify-between rounded-lg border border-dashed bg-white p-4 transition-colors hover:border-rose-300 hover:bg-white ${
+                className={`group flex flex-col justify-between rounded-lg border border-dashed bg-white p-4 transition-colors hover:border-indigo-300 hover:bg-white ${
                   isCustom
-                    ? "border-rose-500 ring-1 ring-rose-500/20"
-                    : "border-stone-200"
+                    ? "border-indigo-500 ring-1 ring-indigo-500/20"
+                    : "border-slate-200"
                 }`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <ExamMonogramBadge examCode="CUSTOM" docLabel="Photo" />
                     <ArrowRight
-                      className="h-4 w-4 text-stone-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-rose-600"
+                      className="h-4 w-4 text-slate-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-indigo-600"
                       aria-hidden="true"
                     />
                   </div>
-                  <h3 className="mt-3.5 font-display text-sm font-bold text-stone-900">
+                  <h3 className="mt-3.5 font-display text-sm font-bold text-slate-900">
                     Custom Size Resizer
                   </h3>
-                  <p className="mt-1 text-xs text-stone-600">
+                  <p className="mt-1 text-xs text-slate-600">
                     Enter custom px / cm / mm dimensions, DPI &amp; min/max KB.
                   </p>
                 </div>
                 <div className="mt-3.5 flex flex-wrap gap-1.5">
-                  <span className="rounded border border-stone-200 bg-[#FAF8F5] px-2 py-0.5 text-[11px] font-medium text-stone-700">
+                  <span className="rounded border border-slate-200 bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-slate-700">
                     Any Unit
                   </span>
-                  <span className="rounded border border-stone-200 bg-[#FAF8F5] px-2 py-0.5 text-[11px] font-medium text-stone-700">
+                  <span className="rounded border border-slate-200 bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-slate-700">
                     Custom KB
                   </span>
                 </div>
@@ -526,7 +526,7 @@ export default function ExamSelector({
                 type="button"
                 onClick={() => setShowAllPresets((prev) => !prev)}
                 aria-expanded={showAllPresets}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-rose-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-rose-700"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#D97706] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#B45309]"
               >
                 <span>
                   {showAllPresets

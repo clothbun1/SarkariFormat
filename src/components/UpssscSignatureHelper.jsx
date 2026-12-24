@@ -346,18 +346,18 @@ export default function UpssscSignatureHelper({ activeSpec }) {
   }, [handleFile]);
 
   return (
-    <div className="rounded-xl border border-stone-200 bg-white p-5 sm:p-6">
-      <div className="flex flex-col gap-2 border-b border-stone-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+      <div className="flex flex-col gap-2 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <span className="inline-block rounded border border-stone-200 bg-[#FAF8F5] px-2 py-0.5 text-[11px] font-semibold text-stone-700">
+          <span className="inline-block rounded border border-slate-200 bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-semibold text-slate-700">
             UPSSSC Official Rule
           </span>
-          <h2 className="mt-1.5 text-base font-bold text-stone-900 sm:text-lg">
+          <h2 className="mt-1.5 text-base font-bold text-slate-900 sm:text-lg">
             UPSSSC Dual Signature Builder (Signature + Hindi Name)
           </h2>
-          <p className="text-xs text-stone-600 sm:text-sm">
+          <p className="text-xs text-slate-600 sm:text-sm">
             Combines your signature above + Devanagari Hindi name below on a{" "}
-            <span className="font-semibold text-rose-700">
+            <span className="font-semibold text-indigo-700">
               350×150 px (20–50 KB)
             </span>{" "}
             white canvas.
@@ -368,7 +368,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:border-rose-300 hover:text-stone-900"
+            className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-indigo-300 hover:text-slate-900"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Change Signature</span>
@@ -392,7 +392,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
       {uploadError && (
         <div
           role="alert"
-          className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-800"
+          className="mt-4 rounded-lg border border-[#DC2626]/35 bg-[#FEE2E2] px-3.5 py-2.5 text-xs font-medium text-red-800"
         >
           {uploadError}
         </div>
@@ -403,7 +403,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
         <div className="space-y-4 lg:col-span-7">
           {/* Input A: Signature File Dropzone */}
           <div>
-            <p className="mb-1.5 text-xs font-bold text-stone-700">
+            <p className="mb-1.5 text-xs font-bold text-slate-700">
               1. Upload Your Normal Signature
             </p>
             <div
@@ -430,16 +430,16 @@ export default function UpssscSignatureHelper({ activeSpec }) {
               }}
               className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-4 py-5 text-center transition-colors ${
                 isDragging
-                  ? "border-rose-500 bg-rose-50/40"
-                  : "border-stone-300 bg-white hover:border-rose-400 hover:bg-rose-50/30"
+                  ? "border-indigo-500 bg-indigo-50/40"
+                  : "border-slate-300 bg-white hover:border-indigo-400 hover:bg-indigo-50/30"
               }`}
             >
               <Upload
-                className="h-6 w-6 shrink-0 text-rose-600"
+                className="h-6 w-6 shrink-0 text-indigo-600"
                 strokeWidth={1.5}
                 aria-hidden="true"
               />
-              <p className="mt-2 text-xs font-bold text-stone-900">
+              <p className="mt-2 text-xs font-bold text-slate-900">
                 {sourceName
                   ? `Loaded: ${sourceName} (click or paste Ctrl+V to replace)`
                   : "Drop your signature image here — or paste (Ctrl+V) directly"}
@@ -452,35 +452,35 @@ export default function UpssscSignatureHelper({ activeSpec }) {
                     .then((f) => handleFile(f))
                     .catch((err) => setUploadError(err?.message));
                 }}
-                className="mt-1 cursor-pointer text-xs font-medium text-rose-700 underline decoration-rose-300 underline-offset-2 hover:text-rose-800"
+                className="mt-1 cursor-pointer text-xs font-medium text-indigo-700 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-800"
               >
                 No signature handy? Try with a sample signature
               </button>
-              <p className="mt-0.5 text-[11px] text-stone-500">
+              <p className="mt-0.5 text-[11px] text-slate-500">
                 Supports JPG, PNG, WebP
               </p>
             </div>
-            <p className="mt-2 text-center text-xs text-stone-600">
+            <p className="mt-2 text-center text-xs text-slate-600">
               Your photos stay on your device—everything runs right inside your browser.
             </p>
           </div>
 
           {/* Input B: Full Name in Hindi + Live Space/Enter Transliteration */}
-          <div className="space-y-3 rounded-xl border border-stone-200 bg-stone-50/80 p-3.5">
+          <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <label
                 htmlFor="upsssc-hindi-name"
-                className="text-xs font-bold text-stone-800"
+                className="text-xs font-bold text-slate-800"
               >
                 2. Full Name in Hindi (Devanagari)
               </label>
 
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-semibold text-rose-900 select-none">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-900 select-none">
                 <input
                   type="checkbox"
                   checked={autoTranslit}
                   onChange={(e) => setAutoTranslit(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded border-rose-400 text-rose-600"
+                  className="h-3.5 w-3.5 rounded border-indigo-400 text-indigo-600"
                 />
                 <span>
                   Type in English (Auto-converts to Hindi on Space/Enter)
@@ -506,14 +506,14 @@ export default function UpssscSignatureHelper({ activeSpec }) {
                   fontFamily:
                     "'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', 'Segoe UI', sans-serif",
                 }}
-                className="flex-1 rounded-lg border border-rose-200 bg-white px-3 py-2 text-base font-semibold text-stone-900 placeholder:text-xs placeholder:font-normal placeholder:text-stone-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+                className="flex-1 rounded-lg border border-indigo-200 bg-white px-3 py-2 text-base font-semibold text-slate-900 placeholder:text-xs placeholder:font-normal placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
               />
 
               {hasUnconvertedRoman && (
                 <button
                   type="button"
                   onClick={() => setHindiName((prev) => convertAllRomanWords(prev))}
-                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-rose-600 px-3 py-2 text-xs font-semibold text-white hover:bg-rose-700"
+                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#D97706] px-3 py-2 text-xs font-semibold text-white hover:bg-[#B45309]"
                 >
                   <Languages className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Convert to Hindi</span>
@@ -523,7 +523,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
 
             {/* Live Preview Hint while typing Roman + Undo / Variant Chips */}
             {autoTranslit && hasUnconvertedRoman && (
-              <p className="text-[11px] font-medium text-rose-700">
+              <p className="text-[11px] font-medium text-indigo-700">
                 Live preview:{" "}
                 <span className="font-bold">
                   {transliterateText(hindiName)}
@@ -533,11 +533,11 @@ export default function UpssscSignatureHelper({ activeSpec }) {
             )}
 
             {lastConversion && (
-              <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-2.5 py-2 text-xs">
+              <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs">
                 <button
                   type="button"
                   onClick={handleUndoLastConversion}
-                  className="inline-flex items-center gap-1 rounded border border-stone-300 bg-stone-50 px-2 py-0.5 text-[11px] font-semibold text-stone-700 hover:bg-stone-100"
+                  className="inline-flex items-center gap-1 rounded border border-slate-300 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
                 >
                   <Undo2 className="h-3 w-3" aria-hidden="true" />
                   <span>Undo / Edit Raw ({lastConversion.rawWord})</span>
@@ -545,7 +545,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
 
                 {lastConversion.variants.length > 1 && (
                   <>
-                    <span className="text-[11px] text-stone-400">
+                    <span className="text-[11px] text-slate-400">
                       Alternatives:
                     </span>
                     {lastConversion.variants.map((variant) => (
@@ -555,8 +555,8 @@ export default function UpssscSignatureHelper({ activeSpec }) {
                         onClick={() => applyVariant(variant)}
                         className={`rounded px-2 py-0.5 text-[11px] font-semibold transition-colors ${
                           lastConversion.convertedWord === variant
-                            ? "bg-rose-600 text-white"
-                            : "border border-rose-200 bg-rose-50/50 text-stone-700 hover:border-rose-400"
+                            ? "bg-[#D97706] text-white"
+                            : "border border-indigo-200 bg-indigo-50/50 text-slate-700 hover:border-indigo-400"
                         }`}
                       >
                         {variant}
@@ -572,7 +572,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
               <button
                 type="button"
                 onClick={() => setShowCharPad((v) => !v)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:underline"
               >
                 <Keyboard className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>
@@ -583,13 +583,13 @@ export default function UpssscSignatureHelper({ activeSpec }) {
               </button>
 
               {showCharPad && (
-                <div className="mt-2 flex flex-wrap gap-1 rounded-lg border border-stone-200 bg-white p-2">
+                <div className="mt-2 flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-white p-2">
                   {QUICK_HINDI_CHARS.map((ch) => (
                     <button
                       key={ch}
                       type="button"
                       onClick={() => insertHindiChar(ch)}
-                      className="h-7 min-w-7 rounded border border-rose-200 bg-rose-50/40 px-1.5 text-xs font-semibold text-stone-800 hover:border-rose-400 hover:bg-rose-50"
+                      className="h-7 min-w-7 rounded border border-indigo-200 bg-indigo-50/40 px-1.5 text-xs font-semibold text-slate-800 hover:border-indigo-400 hover:bg-indigo-50"
                     >
                       {ch}
                     </button>
@@ -600,17 +600,17 @@ export default function UpssscSignatureHelper({ activeSpec }) {
           </div>
 
           {/* Controls: Clean Background + Sliders */}
-          <div className="space-y-3 rounded-xl border border-stone-200 bg-white p-3.5">
+          <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-3.5">
             <div className="flex items-center justify-between gap-2">
-              <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-stone-800">
+              <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800">
                 <input
                   type="checkbox"
                   checked={cleanBackground}
                   onChange={(e) => setCleanBackground(e.target.checked)}
-                  className="h-4 w-4 rounded border-rose-300 text-rose-600"
+                  className="h-4 w-4 rounded border-indigo-300 text-indigo-600"
                 />
                 <SlidersHorizontal
-                  className="h-4 w-4 shrink-0 text-rose-600"
+                  className="h-4 w-4 shrink-0 text-indigo-600"
                   strokeWidth={1.5}
                   aria-hidden="true"
                 />
@@ -618,11 +618,11 @@ export default function UpssscSignatureHelper({ activeSpec }) {
               </label>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 border-t border-stone-100 pt-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 border-t border-slate-100 pt-3 sm:grid-cols-2">
               <div>
-                <div className="flex items-center justify-between text-xs font-semibold text-stone-700">
+                <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
                   <span className="inline-flex items-center gap-1">
-                    <SlidersHorizontal className="h-4 w-4 shrink-0 text-stone-400" strokeWidth={1.5} aria-hidden="true" />
+                    <SlidersHorizontal className="h-4 w-4 shrink-0 text-slate-400" strokeWidth={1.5} aria-hidden="true" />
                     <span>Signature Size</span>
                   </span>
                   <span className="font-mono tabular-nums">{signatureScale}%</span>
@@ -635,12 +635,12 @@ export default function UpssscSignatureHelper({ activeSpec }) {
                   value={signatureScale}
                   aria-label="Signature Size"
                   onChange={(e) => setSignatureScale(Number(e.target.value))}
-                  className="mt-1.5 h-1.5 w-full cursor-pointer accent-rose-600"
+                  className="mt-1.5 h-1.5 w-full cursor-pointer accent-indigo-600"
                 />
               </div>
 
               <div>
-                <div className="flex items-center justify-between text-xs font-semibold text-stone-700">
+                <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
                   <span>Hindi Text Size</span>
                   <span className="font-mono tabular-nums">{hindiTextSize}px</span>
                 </div>
@@ -652,7 +652,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
                   value={hindiTextSize}
                   aria-label="Hindi Text Size"
                   onChange={(e) => setHindiTextSize(Number(e.target.value))}
-                  className="mt-1.5 h-1.5 w-full cursor-pointer accent-rose-600"
+                  className="mt-1.5 h-1.5 w-full cursor-pointer accent-indigo-600"
                 />
               </div>
             </div>
@@ -660,26 +660,26 @@ export default function UpssscSignatureHelper({ activeSpec }) {
         </div>
 
         {/* Right: Live 350x150 Preview & Download */}
-        <div className="flex flex-col justify-between border-t border-stone-200 pt-5 lg:col-span-5 lg:border-t-0 lg:border-l lg:border-stone-200 lg:pt-0 lg:pl-6">
+        <div className="flex flex-col justify-between border-t border-slate-200 pt-5 lg:col-span-5 lg:border-t-0 lg:border-l lg:border-slate-200 lg:pt-0 lg:pl-6">
           <div>
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold tracking-wider text-stone-600 uppercase">
+              <span className="text-xs font-bold tracking-wider text-slate-600 uppercase">
                 Live Composite Preview
               </span>
-              <span className="font-mono tabular-nums text-xs font-semibold text-stone-700">
+              <span className="font-mono tabular-nums text-xs font-semibold text-slate-700">
                 350×150 px (7:3)
               </span>
             </div>
 
-            <div className="mt-3 flex min-h-44 items-center justify-center rounded-lg border border-stone-200 bg-white p-4">
+            <div className="mt-3 flex min-h-44 items-center justify-center rounded-lg border border-slate-200 bg-white p-4">
               {output ? (
                 <img
                   src={output.url}
                   alt="UPSSSC Dual Signature with Hindi Name"
-                  className="max-w-full rounded border border-stone-200 bg-white"
+                  className="max-w-full rounded border border-slate-200 bg-white"
                 />
               ) : (
-                <p className="text-center text-xs text-stone-500">
+                <p className="text-center text-xs text-slate-500">
                   Upload your signature on the left to preview the 350×150 px
                   composite image.
                 </p>
@@ -688,7 +688,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
 
             <div className="mt-3">
               {isProcessing ? (
-                <div className="inline-flex items-center rounded-full border border-stone-200 bg-[#FAF8F5] px-3 py-1 text-xs font-semibold text-stone-700">
+                <div className="inline-flex items-center rounded-full border border-slate-200 bg-[#F8FAFC] px-3 py-1 text-xs font-semibold text-slate-700">
                   Optimizing 20–50 KB output...
                 </div>
               ) : output ? (
@@ -697,11 +697,11 @@ export default function UpssscSignatureHelper({ activeSpec }) {
                   className={`inline-flex flex-wrap items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono tabular-nums text-xs font-bold ${
                     output.status === "too_low" || output.status === "too_large"
                       ? "border-amber-300 bg-amber-50 text-amber-900"
-                      : "border-emerald-200 bg-emerald-50 text-emerald-800"
+                      : "border-[#16A34A]/35 bg-[#DCFCE7] text-emerald-800"
                   }`}
                 >
                   <CheckCircle2
-                    className="h-4 w-4 shrink-0 text-emerald-700"
+                    className="h-4 w-4 shrink-0 text-[#15803D]"
                     aria-hidden="true"
                   />
                   <span>
@@ -715,7 +715,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
               ) : null}
 
               {output && (
-                <p className="mt-1.5 font-mono tabular-nums text-[11px] text-stone-600">
+                <p className="mt-1.5 font-mono tabular-nums text-[11px] text-slate-600">
                   200 DPI JFIF • JPEG Quality{" "}
                   {Math.round(output.quality * 100)}%
                   {output.wasPadded
@@ -726,10 +726,10 @@ export default function UpssscSignatureHelper({ activeSpec }) {
             </div>
           </div>
 
-          <div className="mt-4 space-y-2.5 border-t border-stone-200 pt-4">
-            <div className="flex items-center justify-between border-b border-stone-200 pb-2 text-xs">
-              <span className="font-medium text-stone-600">Auto Filename</span>
-              <code className="rounded border border-stone-200 bg-[#FAF8F5] px-2 py-0.5 font-mono font-bold text-stone-900">
+          <div className="mt-4 space-y-2.5 border-t border-slate-200 pt-4">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-2 text-xs">
+              <span className="font-medium text-slate-600">Auto Filename</span>
+              <code className="rounded border border-slate-200 bg-[#F8FAFC] px-2 py-0.5 font-mono font-bold text-slate-900">
                 {outputFilename}
               </code>
             </div>
@@ -738,7 +738,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
               <a
                 href={output.url}
                 download={outputFilename}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 font-mono tabular-nums text-xs font-bold text-white transition-colors hover:bg-rose-700 sm:text-sm"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#D97706] px-4 py-2.5 font-mono tabular-nums text-xs font-bold text-white transition-colors hover:bg-[#B45309] sm:text-sm"
               >
                 <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                 <span className="truncate">Download {outputFilename}</span>
@@ -747,7 +747,7 @@ export default function UpssscSignatureHelper({ activeSpec }) {
               <button
                 type="button"
                 disabled
-                className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-stone-200 px-4 py-2.5 font-mono tabular-nums text-xs font-bold text-stone-500 sm:text-sm"
+                className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-slate-200 px-4 py-2.5 font-mono tabular-nums text-xs font-bold text-slate-500 sm:text-sm"
               >
                 <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                 <span className="truncate">Download {outputFilename}</span>

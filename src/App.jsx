@@ -49,7 +49,7 @@ const TermsPage = lazy(() => import("./pages/TermsPage"));
 
 function TabLoadingFallback({ label = "Loading tool..." }) {
   return (
-    <div className="flex min-h-[220px] items-center justify-center rounded-xl border border-stone-200 bg-white p-6 text-xs font-medium text-stone-600">
+    <div className="flex min-h-[220px] items-center justify-center rounded-xl border border-slate-200 bg-white p-6 text-xs font-medium text-slate-600">
       {label}
     </div>
   );
@@ -101,10 +101,10 @@ function HeroSection({ searchQuery, onSearchChange }) {
       <div className="mx-auto max-w-3xl space-y-4">
         <div
           role="status"
-          className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-stone-700"
+          className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700"
         >
           <ShieldCheck
-            className="h-3.5 w-3.5 shrink-0 text-rose-600"
+            className="h-3.5 w-3.5 shrink-0 text-indigo-600"
             strokeWidth={1.5}
             aria-hidden="true"
           />
@@ -113,12 +113,12 @@ function HeroSection({ searchQuery, onSearchChange }) {
 
         <h1
           id="hero-headline"
-          className="font-display text-3xl font-extrabold tracking-tight text-stone-900 sm:text-5xl"
+          className="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl"
         >
           {t.heroTitle}
         </h1>
 
-        <p className="mx-auto max-w-2xl text-sm leading-relaxed text-stone-600 sm:text-base">
+        <p className="mx-auto max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
           {t.heroSubtitle}
         </p>
 
@@ -126,7 +126,7 @@ function HeroSection({ searchQuery, onSearchChange }) {
         <div className="mx-auto mt-6 max-w-2xl">
           <div className="relative">
             <Search
-              className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-rose-400"
+              className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-indigo-400"
               strokeWidth={1.5}
               aria-hidden="true"
             />
@@ -136,14 +136,14 @@ function HeroSection({ searchQuery, onSearchChange }) {
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={t.searchPlaceholder}
               aria-label={t.searchPlaceholder}
-              className="w-full rounded-lg border border-stone-200 bg-white py-3.5 pr-10 pl-12 text-sm text-stone-900 placeholder:text-stone-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 bg-white py-3.5 pr-10 pl-12 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => onSearchChange("")}
                 aria-label="Clear search"
-                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1 text-stone-500 hover:bg-rose-50 hover:text-rose-700"
+                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1 text-slate-500 hover:bg-indigo-50 hover:text-indigo-700"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -159,7 +159,7 @@ function HeroSection({ searchQuery, onSearchChange }) {
                   href={tag.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition-colors hover:border-rose-300 hover:bg-rose-100"
+                  className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition-colors hover:border-indigo-300 hover:bg-indigo-100"
                 >
                   {tag.label}
                 </a>
@@ -167,7 +167,7 @@ function HeroSection({ searchQuery, onSearchChange }) {
                 <Link
                   key={tag.label}
                   to={tag.to}
-                  className="rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:border-rose-300 hover:text-rose-700"
+                  className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-700"
                 >
                   {tag.label}
                 </Link>
@@ -304,16 +304,16 @@ function ResizerRouteView({
     return (
       <>
         <div ref={workspaceRef} className="scroll-mt-24 space-y-4">
-          <div className="border-b border-stone-200 pb-4">
+          <div className="border-b border-slate-200 pb-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span className="inline-block rounded-full border border-stone-200 bg-white px-3 py-0.5 text-[11px] font-semibold text-stone-700">
+                <span className="inline-block rounded-full border border-slate-200 bg-white px-3 py-0.5 text-[11px] font-semibold text-slate-700">
                   Custom Dimension Utility
                 </span>
-                <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
+                <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
                   Custom Photo &amp; Signature Resizer (px, cm, mm)
                 </h1>
-                <p className="mt-1 text-xs font-medium text-stone-500">
+                <p className="mt-1 text-xs font-medium text-slate-500">
                   Verified for 2026–27 Guidelines • Updated Dec 2026
                 </p>
               </div>
@@ -324,7 +324,7 @@ function ResizerRouteView({
                 />
                 <Link
                   to="/"
-                  className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:text-slate-900"
                 >
                   <span>← Change Exam</span>
                 </Link>
@@ -384,28 +384,28 @@ function ResizerRouteView({
         ) : (
           <section
             aria-label="Formatting workspace placeholder"
-            className="border-t border-stone-200 py-10 text-center sm:py-12"
+            className="border-t border-slate-200 py-10 text-center sm:py-12"
           >
-            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-lg border border-stone-200 bg-white text-rose-600">
+            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-indigo-600">
               <Sparkles className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
             </div>
-            <h2 className="mt-4 font-display text-lg font-bold text-stone-900">
+            <h2 className="mt-4 font-display text-lg font-bold text-slate-900">
               {t.cropFormatHeading}
             </h2>
-            <p className="mx-auto mt-1.5 max-w-md text-sm text-stone-600">
+            <p className="mx-auto mt-1.5 max-w-md text-sm text-slate-600">
               {t.selectExamPrompt}
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2.5">
               <Link
                 to="/custom-resizer/"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:text-slate-900"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                 <span>Use Custom Size</span>
               </Link>
               <Link
                 to="/converter/"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-4 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:text-slate-900"
               >
                 <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Open File Converter</span>
@@ -414,7 +414,7 @@ function ResizerRouteView({
                 href="https://quiz.sarkariformat.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-rose-700"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#D97706] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#B45309]"
               >
                 <span>Play Live Quiz →</span>
               </a>
@@ -465,31 +465,31 @@ function BpscRouteView({ onOpenHindiHelper }) {
   return (
     <>
       <div className="space-y-4">
-        <div className="border-b border-stone-200 pb-4">
+        <div className="border-b border-slate-200 pb-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-block rounded-full border border-stone-200 bg-white px-3 py-0.5 text-[11px] font-semibold text-stone-700">
+                <span className="inline-block rounded-full border border-slate-200 bg-white px-3 py-0.5 text-[11px] font-semibold text-slate-700">
                   State PCS • Official BPSC Workspace
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#16A34A]/35 bg-[#DCFCE7] px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
                   <ShieldCheck className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                   <span>Verified 2026/2027 Rules</span>
                 </span>
               </div>
-              <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
+              <h1 className="mt-2 font-display text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
                 BPSC Photo, Signatures &amp; 100 KB PDF Suite
               </h1>
-              <p className="mt-1 text-xs text-stone-600 sm:text-sm">
+              <p className="mt-1 text-xs text-slate-600 sm:text-sm">
                 Format your BPSC Photograph, English &amp; Hindi Signatures, and under-100 KB certificate PDFs cleanly inside one browser workspace.
               </p>
-              <p className="mt-1 text-xs font-medium text-stone-500">
+              <p className="mt-1 text-xs font-medium text-slate-500">
                 Verified for 2026–27 Guidelines • Updated Dec 2026
               </p>
             </div>
             <Link
               to="/"
-              className="inline-flex w-fit shrink-0 items-center gap-1 rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-rose-300 hover:text-stone-900"
+              className="inline-flex w-fit shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:text-slate-900"
             >
               <span>← Change Exam</span>
             </Link>
@@ -512,29 +512,29 @@ function BpscRouteView({ onOpenHindiHelper }) {
         <MockTestPromoSection />
         <section
           aria-labelledby="bpsc-faq-heading"
-          className="border-t border-stone-200 pt-8 print:hidden"
+          className="border-t border-slate-200 pt-8 print:hidden"
         >
           <div className="flex items-center gap-2 pb-4">
-            <HelpCircle className="h-4 w-4 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
+            <HelpCircle className="h-4 w-4 text-indigo-600" strokeWidth={1.5} aria-hidden="true" />
             <h2
               id="bpsc-faq-heading"
-              className="text-base font-bold text-stone-900 sm:text-lg"
+              className="text-base font-bold text-slate-900 sm:text-lg"
             >
               BPSC (Bihar) — {t.faqsTitle}
             </h2>
           </div>
 
-          <div className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
+          <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
             {BPSC_ROUTE_FAQS.map((item) => (
               <details key={item.q} className="group p-4 sm:p-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold text-stone-900 sm:text-sm">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold text-slate-900 sm:text-sm">
                   <span>{item.q}</span>
                   <ChevronDown
-                    className="h-4 w-4 shrink-0 text-stone-400 transition-transform group-open:rotate-180"
+                    className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180"
                     aria-hidden="true"
                   />
                 </summary>
-                <p className="mt-2 text-xs leading-relaxed text-stone-600">
+                <p className="mt-2 text-xs leading-relaxed text-slate-600">
                   {item.a}
                 </p>
               </details>
@@ -683,10 +683,10 @@ export default function App() {
 
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-[#FAF8F5] text-stone-900">
+      <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-rose-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-md"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#D97706] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-md"
       >
         Skip to main content
       </a>
@@ -823,13 +823,13 @@ export default function App() {
       </main>
 
       {/* Single-Column Maker's Note Footer */}
-      <footer className="mt-12 border-t border-stone-200 bg-[#FAF8F5]/95 backdrop-blur-sm print:hidden">
+      <footer className="mt-12 border-t border-slate-200 bg-[#F8FAFC]/95 backdrop-blur-sm print:hidden">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
           <div className="max-w-2xl space-y-3">
-            <h2 className="font-display text-sm font-bold tracking-tight text-stone-800">
+            <h2 className="font-display text-sm font-bold tracking-tight text-slate-800">
               A note from the maker
             </h2>
-            <p className="text-sm leading-relaxed text-stone-600">
+            <p className="text-sm leading-relaxed text-slate-600">
               Every exam season, thousands of applicants get stuck on the final
               upload screen—not because of their preparation, but because a
               signature has a yellow phone-camera shadow or a photo is 4 KB over
@@ -840,32 +840,32 @@ export default function App() {
             </p>
           </div>
 
-          <div className="mt-6 flex flex-col gap-3 border-t border-stone-200 pt-5 text-xs sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-3 border-t border-slate-200 pt-5 text-xs sm:flex-row sm:items-center sm:justify-between">
             <nav
               aria-label="Footer quick links"
               className="flex flex-wrap items-center gap-x-5 gap-y-2"
             >
               <Link
                 to="/"
-                className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
+                className="font-medium text-indigo-700 transition-colors hover:text-indigo-800 hover:underline"
               >
                 All Exams
               </Link>
               <Link
                 to="/pdf/"
-                className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
+                className="font-medium text-indigo-700 transition-colors hover:text-indigo-800 hover:underline"
               >
                 PDF Problem Solver
               </Link>
               <Link
                 to="/converter/"
-                className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
+                className="font-medium text-indigo-700 transition-colors hover:text-indigo-800 hover:underline"
               >
                 Converter
               </Link>
               <Link
                 to="/checklist/"
-                className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
+                className="font-medium text-indigo-700 transition-colors hover:text-indigo-800 hover:underline"
               >
                 Exam Checklist
               </Link>
@@ -873,31 +873,31 @@ export default function App() {
                 href="https://quiz.sarkariformat.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
+                className="font-medium text-indigo-700 transition-colors hover:text-indigo-800 hover:underline"
               >
                 Live Quiz ↗
               </a>
               <Link
                 to="/all-exams/"
-                className="font-medium text-rose-700 transition-colors hover:text-rose-800 hover:underline"
+                className="font-medium text-indigo-700 transition-colors hover:text-indigo-800 hover:underline"
               >
                 All Exams Directory
               </Link>
               <Link
                 to="/privacy/"
-                className="font-medium text-stone-700 transition-colors hover:text-rose-700 hover:underline"
+                className="font-medium text-slate-700 transition-colors hover:text-indigo-700 hover:underline"
               >
                 Privacy Policy
               </Link>
               <Link
                 to="/terms/"
-                className="font-medium text-stone-700 transition-colors hover:text-rose-700 hover:underline"
+                className="font-medium text-slate-700 transition-colors hover:text-indigo-700 hover:underline"
               >
                 Terms
               </Link>
             </nav>
 
-            <p className="text-xs font-medium text-stone-600">
+            <p className="text-xs font-medium text-slate-600">
               Files never leave your browser
             </p>
           </div>

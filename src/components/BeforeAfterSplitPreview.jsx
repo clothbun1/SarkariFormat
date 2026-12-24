@@ -63,16 +63,16 @@ export default function BeforeAfterSplitPreview({
   if (!canCompare) {
     return (
       <div
-        className={`flex ${heightClass} w-full items-center justify-center rounded-lg border border-stone-200 bg-white p-3`}
+        className={`flex ${heightClass} w-full items-center justify-center rounded-lg border border-slate-200 bg-white p-3`}
       >
         {whitenedUrl ? (
           <img
             src={whitenedUrl}
             alt={alt}
-            className="max-h-full max-w-full rounded border border-stone-200 bg-white object-contain"
+            className="max-h-full max-w-full rounded border border-slate-200 bg-white object-contain"
           />
         ) : (
-          <span className="text-xs text-stone-600">Rendering preview...</span>
+          <span className="text-xs text-slate-600">Rendering preview...</span>
         )}
       </div>
     );
@@ -87,7 +87,7 @@ export default function BeforeAfterSplitPreview({
           setIsDragging(true);
           updatePercentFromClientX(e.clientX);
         }}
-        className={`relative ${heightClass} w-full select-none overflow-hidden rounded-lg border border-stone-200 bg-white`}
+        className={`relative ${heightClass} w-full select-none overflow-hidden rounded-lg border border-slate-200 bg-white`}
       >
         {showFullOriginal ? (
           <div className="flex h-full w-full items-center justify-center p-2">
@@ -148,19 +148,19 @@ export default function BeforeAfterSplitPreview({
                 }
               }}
               style={{ left: `${splitPercent}%`, touchAction: "none" }}
-              className="absolute top-0 bottom-0 z-10 w-[1.5px] -translate-x-1/2 cursor-ew-resize bg-rose-600 focus:outline-none"
+              className="absolute top-0 bottom-0 z-10 w-[1.5px] -translate-x-1/2 cursor-ew-resize bg-indigo-600 focus:outline-none"
             >
-              <div className="absolute top-1/2 left-1/2 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-rose-500 bg-white text-rose-600 shadow-xs">
+              <div className="absolute top-1/2 left-1/2 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-indigo-500 bg-white text-indigo-600 shadow-xs">
                 <ChevronLeft className="h-3 w-3 -mr-0.5" strokeWidth={2} aria-hidden="true" />
                 <ChevronRight className="h-3 w-3 -ml-0.5" strokeWidth={2} aria-hidden="true" />
               </div>
             </div>
 
             {/* Subtle Corner Labels */}
-            <span className="pointer-events-none absolute top-2 left-2 z-10 rounded border border-stone-200 bg-white/95 px-1.5 py-0.5 font-mono text-[10px] font-medium text-stone-700">
+            <span className="pointer-events-none absolute top-2 left-2 z-10 rounded border border-slate-200 bg-white/95 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-700">
               Whitened
             </span>
-            <span className="pointer-events-none absolute top-2 right-2 z-10 rounded border border-stone-200 bg-white/95 px-1.5 py-0.5 font-mono text-[10px] font-medium text-stone-700">
+            <span className="pointer-events-none absolute top-2 right-2 z-10 rounded border border-slate-200 bg-white/95 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-700">
               Original
             </span>
           </>
@@ -171,7 +171,7 @@ export default function BeforeAfterSplitPreview({
         <button
           type="button"
           onClick={handleToggleFullOriginal}
-          className="cursor-pointer text-[11px] font-medium text-stone-600 underline decoration-stone-300 underline-offset-2 hover:text-rose-700"
+          className="cursor-pointer text-[11px] font-medium text-slate-600 underline decoration-slate-300 underline-offset-2 hover:text-indigo-700"
         >
           {showFullOriginal ? "Back to Split Compare" : "Toggle Full Original"}
         </button>

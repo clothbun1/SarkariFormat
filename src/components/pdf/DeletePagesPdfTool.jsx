@@ -105,28 +105,28 @@ export default function DeletePagesPdfTool() {
         }}
       />
 
-      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-rose-300 bg-white px-5 py-6 text-center">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
+      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-indigo-300 bg-white px-5 py-6 text-center">
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
           <FileUp className="h-5 w-5" />
         </div>
-        <p className="mt-2 text-sm font-bold text-stone-900">
+        <p className="mt-2 text-sm font-bold text-slate-900">
           {fileName ? `${fileName} (${pages.length} pages)` : "Upload PDF to delete unwanted pages"}
         </p>
-        <p className="mt-1 text-xs text-stone-500">
+        <p className="mt-1 text-xs text-slate-500">
           Click any page thumbnail below to mark it for removal, then export the clean PDF.
         </p>
         <button
           type="button"
           disabled={isBusy}
           onClick={() => inputRef.current?.click()}
-          className="mt-3 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700"
+          className="mt-3 rounded-lg bg-[#D97706] px-4 py-2 text-xs font-bold text-white hover:bg-[#B45309]"
         >
           {fileName ? "Choose Another PDF" : "Select PDF"}
         </button>
       </div>
 
       {error && (
-        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800">
+        <div role="alert" className="rounded-lg border border-[#DC2626]/35 bg-[#FEE2E2] px-4 py-3 text-xs font-medium text-red-800">
           {error}
         </div>
       )}
@@ -136,7 +136,7 @@ export default function DeletePagesPdfTool() {
       {pages.length > 0 && (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-bold text-stone-700">
+            <span className="text-xs font-bold text-slate-700">
               {deletedIndices.size} marked for deletion • {pages.length - deletedIndices.size} keeping
             </span>
             <div className="flex gap-2">
@@ -144,7 +144,7 @@ export default function DeletePagesPdfTool() {
                 <button
                   type="button"
                   onClick={() => setDeletedIndices(new Set())}
-                  className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:border-rose-300"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-indigo-300"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   <span>Reset</span>
@@ -154,7 +154,7 @@ export default function DeletePagesPdfTool() {
                 type="button"
                 disabled={isBusy || deletedIndices.size === 0}
                 onClick={handleExport}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#D97706] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#B45309] disabled:opacity-50"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>Delete Selected Pages &amp; Save</span>
@@ -172,19 +172,19 @@ export default function DeletePagesPdfTool() {
                   onClick={() => toggleDelete(p.index)}
                   className={`relative overflow-hidden rounded-lg border p-2 text-left transition-all ${
                     marked
-                      ? "border-red-400 bg-red-50 opacity-70"
-                      : "border-stone-200 bg-white hover:border-rose-300"
+                      ? "border-[#DC2626] bg-[#FEE2E2] opacity-70"
+                      : "border-slate-200 bg-white hover:border-indigo-300"
                   }`}
                 >
                   <img
                     src={p.dataUrl}
                     alt={`Page ${p.pageNumber}`}
-                    className="aspect-3/4 w-full rounded object-contain bg-stone-50"
+                    className="aspect-3/4 w-full rounded object-contain bg-slate-50"
                   />
                   <div className="mt-1.5 flex items-center justify-between text-[11px] font-bold">
-                    <span className="text-stone-700">Page {p.pageNumber}</span>
+                    <span className="text-slate-700">Page {p.pageNumber}</span>
                     {marked && (
-                      <span className="rounded bg-red-600 px-1.5 py-0.5 text-[10px] text-white">
+                      <span className="rounded bg-[#DC2626] px-1.5 py-0.5 text-[10px] text-white">
                         Delete
                       </span>
                     )}
@@ -197,14 +197,14 @@ export default function DeletePagesPdfTool() {
       )}
 
       {result && !isBusy && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#16A34A]/35 bg-[#DCFCE7] p-4">
           <p className="text-xs font-bold text-emerald-900">
             Updated PDF Ready ({result.sizeKB} KB • {result.pageCount} pages kept)
           </p>
           <a
             href={result.url}
             download={`${fileName.replace(/\.pdf$/i, "")}-trimmed.pdf`}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#D97706] px-4 py-2 text-xs font-bold text-white hover:bg-[#B45309]"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Download PDF</span>

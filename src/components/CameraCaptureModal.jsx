@@ -139,11 +139,11 @@ export default function CameraCaptureModal({ isOpen, onClose, onCapture }) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="camera-guide-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/80 p-3 backdrop-blur-xs sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-3 backdrop-blur-xs sm:p-6"
     >
-      <div className="w-full max-w-2xl overflow-hidden rounded-3xl border border-stone-700 bg-stone-900 text-white shadow-2xl">
+      <div className="w-full max-w-2xl overflow-hidden rounded-3xl border border-slate-700 bg-slate-900 text-white shadow-2xl">
         {/* Header Prompt */}
-        <div className="flex items-start justify-between gap-3 border-b border-stone-800 px-5 py-4">
+        <div className="flex items-start justify-between gap-3 border-b border-slate-800 px-5 py-4">
           <div className="space-y-1">
             <h2
               id="camera-guide-title"
@@ -160,7 +160,7 @@ export default function CameraCaptureModal({ isOpen, onClose, onCapture }) {
             type="button"
             onClick={handleClose}
             aria-label="Close camera modal"
-            className="rounded-xl p-1.5 text-stone-400 hover:bg-stone-800 hover:text-white"
+            className="rounded-xl p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>
@@ -242,18 +242,18 @@ export default function CameraCaptureModal({ isOpen, onClose, onCapture }) {
 
           {/* Readable Guide Pill Labels */}
           <div className="pointer-events-none absolute inset-x-0 top-[37%] flex justify-between px-3">
-            <span className="rounded-md bg-stone-950/75 px-2 py-0.5 text-[10px] font-bold tracking-wide text-sky-300 uppercase ring-1 ring-sky-400/40">
+            <span className="rounded-md bg-slate-950/75 px-2 py-0.5 text-[10px] font-bold tracking-wide text-sky-300 uppercase ring-1 ring-sky-400/40">
               Eye Level
             </span>
           </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-[13%] flex justify-between px-3">
-            <span className="rounded-md bg-stone-950/75 px-2 py-0.5 text-[10px] font-bold tracking-wide text-amber-300 uppercase ring-1 ring-amber-400/40">
+            <span className="rounded-md bg-slate-950/75 px-2 py-0.5 text-[10px] font-bold tracking-wide text-amber-300 uppercase ring-1 ring-amber-400/40">
               Shoulder Baseline
             </span>
           </div>
 
           {status === "starting" && (
-            <div className="absolute inset-0 flex items-center justify-center bg-stone-950/70 text-xs font-semibold text-stone-200">
+            <div className="absolute inset-0 flex items-center justify-center bg-slate-950/70 text-xs font-semibold text-slate-200">
               Starting camera feed locally...
             </div>
           )}
@@ -261,18 +261,18 @@ export default function CameraCaptureModal({ isOpen, onClose, onCapture }) {
           {status === "error" && (
             <div
               role="alert"
-              className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-stone-950/92 p-6 text-center"
+              className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-950/92 p-6 text-center"
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-300">
                 <AlertTriangle className="h-6 w-6" aria-hidden="true" />
               </div>
-              <p className="max-w-md text-xs leading-relaxed font-medium text-stone-200 sm:text-sm">
+              <p className="max-w-md text-xs leading-relaxed font-medium text-slate-200 sm:text-sm">
                 {errorMessage}
               </p>
               <button
                 type="button"
                 onClick={startCamera}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-stone-800 px-4 py-2 text-xs font-semibold text-white ring-1 ring-stone-600 hover:bg-stone-700"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 px-4 py-2 text-xs font-semibold text-white ring-1 ring-slate-600 hover:bg-slate-700"
               >
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Retry Camera</span>
@@ -282,8 +282,8 @@ export default function CameraCaptureModal({ isOpen, onClose, onCapture }) {
         </div>
 
         {/* Footer Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone-800 px-5 py-3.5">
-          <p className="text-[11px] text-stone-400">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 px-5 py-3.5">
+          <p className="text-[11px] text-slate-400">
             100% local webcam capture •{" "}
             {videoDims.width > 0
               ? `Native stream ${videoDims.width}×${videoDims.height} px`
@@ -294,7 +294,7 @@ export default function CameraCaptureModal({ isOpen, onClose, onCapture }) {
             <button
               type="button"
               onClick={handleClose}
-              className="rounded-xl border border-stone-700 bg-stone-800 px-4 py-2 text-xs font-semibold text-stone-200 hover:bg-stone-700"
+              className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-700"
             >
               Cancel
             </button>
@@ -302,7 +302,7 @@ export default function CameraCaptureModal({ isOpen, onClose, onCapture }) {
               type="button"
               disabled={status !== "ready"}
               onClick={handleCaptureFrame}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2 text-xs font-bold text-stone-950 shadow-lg shadow-emerald-500/25 hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#D97706] px-5 py-2 text-xs font-bold text-white shadow-lg shadow-amber-500/25 hover:bg-[#B45309] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Camera className="h-4 w-4" aria-hidden="true" />
               <span>Capture Frame</span>

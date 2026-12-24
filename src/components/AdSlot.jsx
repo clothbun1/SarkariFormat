@@ -39,18 +39,18 @@ export default function AdSlot({ slotId = "default-banner" }) {
       data-ad-slot={slotId}
       className="my-2 w-full"
     >
-      <div className="mb-1 text-center text-[10px] font-semibold tracking-wider text-stone-600 uppercase">
+      <div className="mb-1 text-center text-[10px] font-semibold tracking-wider text-slate-600 uppercase">
         Advertisement
       </div>
 
       {isPlaceholder ? (
-        <div className="flex min-h-[100px] w-full items-center justify-center rounded-lg border border-dashed border-stone-200 bg-white px-4 text-center sm:min-h-[90px]">
-          <span className="text-xs font-medium text-stone-600">
+        <div className="flex min-h-[100px] w-full items-center justify-center rounded-lg border border-dashed border-slate-200 bg-white px-4 text-center sm:min-h-[90px]">
+          <span className="text-xs font-medium text-slate-600">
             AdSense Slot — 728×90 Responsive
           </span>
         </div>
       ) : (
-        <div className="flex min-h-[100px] w-full items-center justify-center overflow-hidden rounded-lg border border-stone-200 bg-white sm:min-h-[90px]">
+        <div className="flex min-h-[100px] w-full items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white sm:min-h-[90px]">
           <ins
             className="adsbygoogle block w-full"
             style={{ display: "block" }}

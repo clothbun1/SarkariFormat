@@ -196,7 +196,7 @@ function rowsToHtmlTable(rows = [], title = "Converted Data") {
           .join("")}</tr>`
     )
     .join("\n");
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${title}</title><style>body{font-family:system-ui,sans-serif;padding:24px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #d6d3d1;padding:8px;text-align:left}th{background:#fff1f2}</style></head><body><h1>${title}</h1><table>${trs}</table></body></html>`;
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${title}</title><style>body{font-family:system-ui,sans-serif;padding:24px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #CBD5E1;padding:8px;text-align:left}th{background:#EEF2FF}</style></head><body><h1>${title}</h1><table>${trs}</table></body></html>`;
 }
 
 function rowsToJsonObjects(rows = []) {

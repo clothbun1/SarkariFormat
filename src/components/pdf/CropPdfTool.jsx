@@ -259,8 +259,8 @@ export default function CropPdfTool() {
         }}
       />
 
-      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-rose-300 bg-white px-5 py-6 text-center transition-colors hover:border-rose-500 hover:bg-rose-50/30">
-        <p className="text-sm font-bold text-stone-900">
+      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-indigo-300 bg-white px-5 py-6 text-center transition-colors hover:border-indigo-500 hover:bg-indigo-50/30">
+        <p className="text-sm font-bold text-slate-900">
           {fileName
             ? `${fileName} (${numPages} pages)`
             : "Upload PDF scan to trim dark edges, fingers, or extra margins"}
@@ -269,7 +269,7 @@ export default function CropPdfTool() {
           type="button"
           disabled={isBusy}
           onClick={() => inputRef.current?.click()}
-          className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
+          className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#D97706] px-4 py-2 text-xs font-semibold text-white hover:bg-[#B45309] disabled:opacity-50"
         >
           <FileUp className="h-4 w-4" aria-hidden="true" />
           <span>{pdfBytes ? "Choose Another PDF" : "Upload PDF File"}</span>
@@ -281,27 +281,27 @@ export default function CropPdfTool() {
       {error && (
         <div
           role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-800"
+          className="rounded-lg border border-[#DC2626]/35 bg-[#FEE2E2] px-3.5 py-2.5 text-xs font-medium text-red-800"
         >
           {error}
         </div>
       )}
 
       {pdfBytes && !isBusy && (
-        <div className="space-y-4 border-t border-stone-200 pt-4">
+        <div className="space-y-4 border-t border-slate-200 pt-4">
           {/* Controls Toolbar */}
-          <div className="flex flex-col gap-3 border-b border-stone-100 pb-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border-b border-slate-100 pb-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 aria-label="Previous page"
                 disabled={currentPageIdx === 0}
                 onClick={() => setCurrentPageIdx((i) => Math.max(0, i - 1))}
-                className="rounded-lg border border-stone-300 bg-stone-50 p-1.5 text-stone-700 hover:bg-stone-100 disabled:opacity-35"
+                className="rounded-lg border border-slate-300 bg-slate-50 p-1.5 text-slate-700 hover:bg-slate-100 disabled:opacity-35"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
-              <span className="text-xs font-bold text-stone-800">
+              <span className="text-xs font-bold text-slate-800">
                 Page {currentPageIdx + 1} of {numPages}
               </span>
               <button
@@ -311,7 +311,7 @@ export default function CropPdfTool() {
                 onClick={() =>
                   setCurrentPageIdx((i) => Math.min(numPages - 1, i + 1))
                 }
-                className="rounded-lg border border-stone-300 bg-stone-50 p-1.5 text-stone-700 hover:bg-stone-100 disabled:opacity-35"
+                className="rounded-lg border border-slate-300 bg-slate-50 p-1.5 text-slate-700 hover:bg-slate-100 disabled:opacity-35"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -319,7 +319,7 @@ export default function CropPdfTool() {
 
             <div className="flex flex-wrap items-center gap-2">
               <div
-                className="inline-flex rounded-lg border border-stone-200 bg-stone-50 p-0.5"
+                className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5"
                 role="group"
                 aria-label="Crop scope"
               >
@@ -328,8 +328,8 @@ export default function CropPdfTool() {
                   onClick={() => setApplyToAll(false)}
                   className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
                     !applyToAll
-                      ? "bg-rose-600 text-white"
-                      : "text-stone-600 hover:text-stone-900"
+                      ? "bg-[#D97706] text-white"
+                      : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   Current Page Only
@@ -339,8 +339,8 @@ export default function CropPdfTool() {
                   onClick={() => setApplyToAll(true)}
                   className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
                     applyToAll
-                      ? "bg-rose-600 text-white"
-                      : "text-stone-600 hover:text-stone-900"
+                      ? "bg-[#D97706] text-white"
+                      : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   Same Crop to All Pages
@@ -350,7 +350,7 @@ export default function CropPdfTool() {
               <button
                 type="button"
                 onClick={() => setActiveCrop(DEFAULT_CROP)}
-                className="inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-100"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Reset Box</span>
@@ -360,7 +360,7 @@ export default function CropPdfTool() {
 
           {/* Interactive Page Preview + Crop Overlay */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-            <div className="flex justify-center rounded-xl border border-stone-200 bg-stone-900 p-3 lg:col-span-8">
+            <div className="flex justify-center rounded-xl border border-slate-200 bg-slate-900 p-3 lg:col-span-8">
               {activePreview ? (
                 <div
                   ref={stageRef}
@@ -375,7 +375,7 @@ export default function CropPdfTool() {
 
                   {/* Dimmed Outside Overlay */}
                   <div
-                    className="pointer-events-none absolute inset-0 bg-stone-950/50"
+                    className="pointer-events-none absolute inset-0 bg-slate-950/50"
                     style={{
                       clipPath: `polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% ${activeCrop.top * 100}%, ${activeCrop.left * 100}% ${activeCrop.top * 100}%, ${activeCrop.left * 100}% ${activeCrop.bottom * 100}%, ${activeCrop.right * 100}% ${activeCrop.bottom * 100}%, ${activeCrop.right * 100}% ${activeCrop.top * 100}%, 0% ${activeCrop.top * 100}%)`,
                     }}
@@ -390,46 +390,46 @@ export default function CropPdfTool() {
                       width: `${(activeCrop.right - activeCrop.left) * 100}%`,
                       height: `${(activeCrop.bottom - activeCrop.top) * 100}%`,
                     }}
-                    className="absolute cursor-move border-2 border-rose-400 shadow-[0_0_0_1px_rgba(15,23,42,0.5)]"
+                    className="absolute cursor-move border-2 border-indigo-400 shadow-[0_0_0_1px_rgba(15,23,42,0.5)]"
                   >
                     {/* 4 Corner Handles */}
                     <button
                       type="button"
                       aria-label="Resize top-left crop corner"
                       onPointerDown={(e) => startDrag(e, "nw")}
-                      className="absolute -top-2 -left-2 h-4 w-4 cursor-nwse-resize rounded-full border-2 border-white bg-rose-600"
+                      className="absolute -top-2 -left-2 h-4 w-4 cursor-nwse-resize rounded-full border-2 border-white bg-indigo-600"
                     />
                     <button
                       type="button"
                       aria-label="Resize top-right crop corner"
                       onPointerDown={(e) => startDrag(e, "ne")}
-                      className="absolute -top-2 -right-2 h-4 w-4 cursor-nesw-resize rounded-full border-2 border-white bg-rose-600"
+                      className="absolute -top-2 -right-2 h-4 w-4 cursor-nesw-resize rounded-full border-2 border-white bg-indigo-600"
                     />
                     <button
                       type="button"
                       aria-label="Resize bottom-left crop corner"
                       onPointerDown={(e) => startDrag(e, "sw")}
-                      className="absolute -bottom-2 -left-2 h-4 w-4 cursor-nesw-resize rounded-full border-2 border-white bg-rose-600"
+                      className="absolute -bottom-2 -left-2 h-4 w-4 cursor-nesw-resize rounded-full border-2 border-white bg-indigo-600"
                     />
                     <button
                       type="button"
                       aria-label="Resize bottom-right crop corner"
                       onPointerDown={(e) => startDrag(e, "se")}
-                      className="absolute -bottom-2 -right-2 h-4 w-4 cursor-nwse-resize rounded-full border-2 border-white bg-rose-600"
+                      className="absolute -bottom-2 -right-2 h-4 w-4 cursor-nwse-resize rounded-full border-2 border-white bg-indigo-600"
                     />
                   </div>
                 </div>
               ) : (
-                <div className="flex h-64 items-center text-xs text-stone-300">
+                <div className="flex h-64 items-center text-xs text-slate-300">
                   Rendering page preview...
                 </div>
               )}
             </div>
 
             {/* Edge Trim Sliders + Apply Button */}
-            <div className="flex flex-col justify-between rounded-xl border border-stone-200 bg-stone-50 p-4 lg:col-span-4">
+            <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-4 lg:col-span-4">
               <div className="space-y-3">
-                <p className="text-xs font-bold tracking-wider text-stone-500 uppercase">
+                <p className="text-xs font-bold tracking-wider text-slate-500 uppercase">
                   Fine Edge Trim
                 </p>
 
@@ -472,7 +472,7 @@ export default function CropPdfTool() {
                   },
                 ].map((ctrl) => (
                   <div key={ctrl.label}>
-                    <div className="flex justify-between text-[11px] font-semibold text-stone-700">
+                    <div className="flex justify-between text-[11px] font-semibold text-slate-700">
                       <span>{ctrl.label}</span>
                       <span className="font-mono">{ctrl.val}%</span>
                     </div>
@@ -482,7 +482,7 @@ export default function CropPdfTool() {
                       max={45}
                       value={ctrl.val}
                       onChange={(e) => ctrl.onChange(Number(e.target.value))}
-                      className="mt-1 h-1.5 w-full cursor-pointer accent-rose-600"
+                      className="mt-1 h-1.5 w-full cursor-pointer accent-indigo-600"
                     />
                   </div>
                 ))}
@@ -491,7 +491,7 @@ export default function CropPdfTool() {
               <button
                 type="button"
                 onClick={handleApplyCrop}
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-rose-700"
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#D97706] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#B45309]"
               >
                 <Crop className="h-4 w-4" aria-hidden="true" />
                 <span>
@@ -505,7 +505,7 @@ export default function CropPdfTool() {
       )}
 
       {result && !isBusy && (
-        <div className="flex flex-col gap-3 border-t border-stone-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
             <PdfResultBadge
               hitTarget={result.hitTarget}
@@ -516,15 +516,15 @@ export default function CropPdfTool() {
                   : `Cropped • ${result.pageCount} pages`
               }
             />
-            <p className="font-mono tabular-nums text-xs text-stone-600">
+            <p className="font-mono tabular-nums text-xs text-slate-600">
               Pages: <strong>{result.pageCount}</strong> • Output Size:{" "}
-              <strong className="text-rose-700">{result.sizeKB} KB</strong>
+              <strong className="text-indigo-700">{result.sizeKB} KB</strong>
             </p>
           </div>
           <a
             href={result.url}
             download={`${fileName.replace(/\.pdf$/i, "")}-cropped.pdf`}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-rose-700"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#D97706] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#B45309]"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Download Cropped PDF</span>

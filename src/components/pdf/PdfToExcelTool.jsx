@@ -65,28 +65,28 @@ export default function PdfToExcelTool() {
         }}
       />
 
-      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-rose-300 bg-white px-5 py-7 text-center">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
+      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-indigo-300 bg-white px-5 py-7 text-center">
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
           <FileUp className="h-5 w-5" />
         </div>
-        <p className="mt-2.5 text-sm font-bold text-stone-900">
+        <p className="mt-2.5 text-sm font-bold text-slate-900">
           {fileName ? fileName : "Upload PDF to extract tables & spreadsheets (.xlsx / .csv)"}
         </p>
-        <p className="mt-1 text-xs text-stone-500">
+        <p className="mt-1 text-xs text-slate-500">
           Groups PDF text coordinates into spreadsheet columns and generates an Excel workbook locally.
         </p>
         <button
           type="button"
           disabled={isBusy}
           onClick={() => inputRef.current?.click()}
-          className="mt-3 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-50"
+          className="mt-3 rounded-lg bg-[#D97706] px-4 py-2 text-xs font-bold text-white hover:bg-[#B45309] disabled:opacity-50"
         >
           {fileName ? "Choose Another PDF" : "Select PDF"}
         </button>
       </div>
 
       {error && (
-        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800">
+        <div role="alert" className="rounded-lg border border-[#DC2626]/35 bg-[#FEE2E2] px-4 py-3 text-xs font-medium text-red-800">
           {error}
         </div>
       )}
@@ -94,11 +94,11 @@ export default function PdfToExcelTool() {
       {isBusy && <PdfProgressBar progress={progress} />}
 
       {result && !isBusy && (
-        <div className="space-y-4 rounded-xl border border-stone-200 bg-[#FAF8F5] p-4">
+        <div className="space-y-4 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <FileSpreadsheet className="h-4 w-4 text-emerald-700" />
-              <span className="text-xs font-bold text-stone-900">
+              <FileSpreadsheet className="h-4 w-4 text-[#15803D]" />
+              <span className="text-xs font-bold text-slate-900">
                 Extracted {result.rowCount} rows across {result.pageCount} sheet(s)
               </span>
             </div>
@@ -106,7 +106,7 @@ export default function PdfToExcelTool() {
               <a
                 href={result.xlsxUrl}
                 download={`${fileName.replace(/\.pdf$/i, "")}.xlsx`}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#D97706] px-4 py-2 text-xs font-bold text-white hover:bg-[#B45309]"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Download Excel (.xlsx • {result.xlsxKB} KB)</span>
@@ -114,7 +114,7 @@ export default function PdfToExcelTool() {
               <a
                 href={result.csvUrl}
                 download={`${fileName.replace(/\.pdf$/i, "")}.csv`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:border-rose-300"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-indigo-300"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Download .CSV ({result.csvKB} KB)</span>
@@ -123,16 +123,16 @@ export default function PdfToExcelTool() {
           </div>
 
           {result.previewRows.length > 0 && (
-            <div className="overflow-x-auto rounded-lg border border-stone-200 bg-white">
+            <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
               <table className="w-full text-left text-xs">
                 <tbody>
                   {result.previewRows.map((row, rIdx) => (
-                    <tr key={rIdx} className="border-b border-stone-100 last:border-0">
+                    <tr key={rIdx} className="border-b border-slate-100 last:border-0">
                       {row.map((cell, cIdx) => (
                         <td
                           key={cIdx}
                           className={`px-3 py-1.5 ${
-                            rIdx === 0 ? "bg-rose-50/60 font-bold text-stone-900" : "text-stone-700"
+                            rIdx === 0 ? "bg-indigo-50/60 font-bold text-slate-900" : "text-slate-700"
                           }`}
                         >
                           {cell}

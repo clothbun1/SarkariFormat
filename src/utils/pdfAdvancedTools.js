@@ -28,7 +28,7 @@ import {
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
-function hexToRgbTuple(hex = "#e11d48") {
+function hexToRgbTuple(hex = "#4F46E5") {
   const clean = String(hex || "").replace("#", "");
   if (clean.length !== 6) return [0.88, 0.11, 0.28];
   const n = parseInt(clean, 16);
@@ -48,7 +48,7 @@ function isWinAnsiSafe(text = "") {
   return true;
 }
 
-function renderUnicodeTextToPngBytes(text, { fontSize = 18, colorHex = "#1c1917", bold = false } = {}) {
+function renderUnicodeTextToPngBytes(text, { fontSize = 18, colorHex = "#0F172A", bold = false } = {}) {
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
   const scale = 2;
@@ -418,7 +418,7 @@ export async function editTextInPdfDocument(pdfBytes, textAnnotations = []) {
     if (!content) continue;
 
     if (isWinAnsiSafe(content)) {
-      const [r, g, b] = hexToRgbTuple(item.colorHex || "#1c1917");
+      const [r, g, b] = hexToRgbTuple(item.colorHex || "#0F172A");
       page.drawText(content, {
         x,
         y: yBottom,
@@ -430,7 +430,7 @@ export async function editTextInPdfDocument(pdfBytes, textAnnotations = []) {
     } else {
       const dataUrl = renderUnicodeTextToPngBytes(content, {
         fontSize,
-        colorHex: item.colorHex || "#1c1917",
+        colorHex: item.colorHex || "#0F172A",
         bold: Boolean(item.bold),
       });
       const png = await pdfDoc.embedPng(dataUrlToUint8Array(dataUrl));
@@ -463,7 +463,7 @@ export async function watermarkPdfDocument(
     fontSize = 44,
     opacity = 0.22,
     angle = -38,
-    colorHex = "#e11d48",
+    colorHex = "#4F46E5",
     layout = "diagonal", // "diagonal" | "tiled" | "footer"
   }
 ) {

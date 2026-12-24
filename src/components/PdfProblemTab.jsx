@@ -101,7 +101,7 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
   return (
     <section
       aria-labelledby="pdf-problem-heading"
-      className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white"
+      className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white"
     >
       {/* Header + Multi-Group Sub-Navigation */}
       <div className="p-5 sm:p-6">
@@ -109,20 +109,20 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
           <div>
             <h1
               id="pdf-problem-heading"
-              className="font-display text-xl font-extrabold text-stone-900 sm:text-2xl"
+              className="font-display text-xl font-extrabold text-slate-900 sm:text-2xl"
             >
               PDF Problem Solver
             </h1>
-            <p className="text-xs text-stone-600 sm:text-sm">
+            <p className="text-xs text-slate-600 sm:text-sm">
               Complete browser-based PDF suite — merge, compress, edit text, summarize, sign, convert &amp; protect locally
             </p>
           </div>
 
           <div
             role="status"
-            className="inline-flex w-fit items-center gap-1.5 rounded-full border border-stone-200 bg-[#FAF8F5] px-3.5 py-1.5 text-xs font-semibold text-stone-700"
+            className="inline-flex w-fit items-center gap-1.5 rounded-full border border-slate-200 bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-semibold text-slate-700"
           >
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-indigo-600" strokeWidth={1.5} aria-hidden="true" />
             <span>100% Private — Processed locally in your browser.</span>
           </div>
         </div>
@@ -130,14 +130,14 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
         {/* Sub-Navigation Groups */}
         <nav
           aria-label="PDF Problem utilities"
-          className="mt-4 space-y-2.5 border-t border-stone-200 pt-4"
+          className="mt-4 space-y-2.5 border-t border-slate-200 pt-4"
         >
           {PDF_TOOL_GROUPS.map((group) => (
             <div
               key={group.groupLabel}
               className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:gap-2.5"
             >
-              <span className="w-28 shrink-0 pt-1 text-[11px] font-bold tracking-wider text-stone-500 uppercase">
+              <span className="w-28 shrink-0 pt-1 text-[11px] font-bold tracking-wider text-slate-500 uppercase">
                 {group.groupLabel}
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -151,8 +151,8 @@ export default function PdfProblemTab({ initialSubTool = "compress" }) {
                       aria-current={active ? "page" : undefined}
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                         active
-                          ? "border-rose-200 bg-rose-100/80 text-rose-800"
-                          : "border-stone-200 bg-white text-stone-700 hover:border-rose-300 hover:text-stone-900"
+                          ? "border-indigo-200 bg-indigo-100/80 text-indigo-800"
+                          : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-slate-900"
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />

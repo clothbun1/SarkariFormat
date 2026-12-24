@@ -413,11 +413,11 @@ export async function buildPptxBlob(slides = []) {
   <a:themeElements>
     <a:clrScheme name="Default">
       <a:dk1><a:srgbClr val="1C1917"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1>
-      <a:dk2><a:srgbClr val="44403C"/></a:dk2><a:lt2><a:srgbClr val="FAF8F5"/></a:lt2>
-      <a:accent1><a:srgbClr val="E11D48"/></a:accent1><a:accent2><a:srgbClr val="2563EB"/></a:accent2>
-      <a:accent3><a:srgbClr val="059669"/></a:accent3><a:accent4><a:srgbClr val="D97706"/></a:accent4>
+      <a:dk2><a:srgbClr val="475569"/></a:dk2><a:lt2><a:srgbClr val="F8FAFC"/></a:lt2>
+      <a:accent1><a:srgbClr val="4F46E5"/></a:accent1><a:accent2><a:srgbClr val="D97706"/></a:accent2>
+      <a:accent3><a:srgbClr val="16A34A"/></a:accent3><a:accent4><a:srgbClr val="DC2626"/></a:accent4>
       <a:accent5><a:srgbClr val="7C3AED"/></a:accent5><a:accent6><a:srgbClr val="0891B2"/></a:accent6>
-      <a:hlink><a:srgbClr val="E11D48"/></a:hlink><a:folHlink><a:srgbClr val="9F1239"/></a:folHlink>
+      <a:hlink><a:srgbClr val="4F46E5"/></a:hlink><a:folHlink><a:srgbClr val="3730A3"/></a:folHlink>
     </a:clrScheme>
     <a:fontScheme name="Default">
       <a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont>
@@ -597,11 +597,11 @@ export async function renderStructuredContentToPdfBlob({
   let y = marginTop;
 
   // Header on page 1
-  ctx.fillStyle = "#1c1917";
+  ctx.fillStyle = "#0F172A";
   ctx.font = "bold 30px system-ui, -apple-system, Segoe UI, sans-serif";
   ctx.fillText(String(title).slice(0, 75), marginX, y);
   y += 22;
-  ctx.strokeStyle = "#e7e5e4";
+  ctx.strokeStyle = "#E2E8F0";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(marginX, y);
@@ -634,7 +634,7 @@ export async function renderStructuredContentToPdfBlob({
 
     if (section.heading) {
       await ensureRoom(44);
-      ctx.fillStyle = "#be123c";
+      ctx.fillStyle = "#4338CA";
       ctx.font = "bold 24px system-ui, -apple-system, Segoe UI, sans-serif";
       ctx.fillText(String(section.heading).slice(0, 85), marginX, y);
       y += 38;
@@ -650,13 +650,13 @@ export async function renderStructuredContentToPdfBlob({
         await ensureRoom(34);
         const row = section.rows[rIdx];
         const isHeader = rIdx === 0;
-        ctx.fillStyle = isHeader ? "#fff1f2" : rIdx % 2 === 0 ? "#ffffff" : "#faf8f5";
+        ctx.fillStyle = isHeader ? "#EEF2FF" : rIdx % 2 === 0 ? "#ffffff" : "#F8FAFC";
         ctx.fillRect(marginX, y - 22, maxTextWidth, 30);
-        ctx.strokeStyle = "#e7e5e4";
+        ctx.strokeStyle = "#E2E8F0";
         ctx.lineWidth = 1;
         ctx.strokeRect(marginX, y - 22, maxTextWidth, 30);
 
-        ctx.fillStyle = "#1c1917";
+        ctx.fillStyle = "#0F172A";
         ctx.font = isHeader
           ? "bold 17px system-ui, sans-serif"
           : "16px system-ui, sans-serif";
@@ -670,7 +670,7 @@ export async function renderStructuredContentToPdfBlob({
       continue;
     }
 
-    ctx.fillStyle = "#292524";
+    ctx.fillStyle = "#1E293B";
     ctx.font = "21px system-ui, -apple-system, Segoe UI, sans-serif";
     for (const rawLine of section.lines || []) {
       const wrapped = wrapLine(ctx, rawLine);

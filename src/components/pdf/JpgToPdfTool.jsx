@@ -177,44 +177,44 @@ export default function JpgToPdfTool() {
         }}
       />
 
-      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-rose-300 bg-white px-5 py-7 text-center transition-colors hover:border-rose-500 hover:bg-rose-50/30">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
+      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-indigo-300 bg-white px-5 py-7 text-center transition-colors hover:border-indigo-500 hover:bg-indigo-50/30">
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
           <ImagePlus className="h-5 w-5" aria-hidden="true" />
         </div>
-        <p className="mt-2.5 text-sm font-bold text-stone-900">
+        <p className="mt-2.5 text-sm font-bold text-slate-900">
           Add Aadhaar front/back, marksheets, or certificate photos
         </p>
-        <p className="mt-1 text-xs text-stone-500">
+        <p className="mt-1 text-xs text-slate-500">
           Auto-fits each image onto standard A4 (210 × 297 mm) • Target: {limitText}
         </p>
         <button
           type="button"
           disabled={isBusy}
           onClick={() => inputRef.current?.click()}
-          className="mt-4 rounded-lg bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
+          className="mt-4 rounded-lg bg-[#D97706] px-4 py-2 text-xs font-semibold text-white hover:bg-[#B45309] disabled:opacity-50"
         >
           Add Images ({images.length} added)
         </button>
       </div>
 
       {images.length > 0 && (
-        <div className="space-y-2.5 border-t border-stone-200 pt-4">
+        <div className="space-y-2.5 border-t border-slate-200 pt-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-xs font-bold tracking-wider text-stone-500 uppercase">
+            <h3 className="text-xs font-bold tracking-wider text-slate-500 uppercase">
               Page Order ({images.length} pages)
             </h3>
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-stone-700">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-700">
               <input
                 type="checkbox"
                 checked={grayscaleEnhance}
                 onChange={(e) => setGrayscaleEnhance(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-rose-300 text-rose-600"
+                className="h-3.5 w-3.5 rounded border-indigo-300 text-indigo-600"
               />
               <span>Grayscale Scan Enhance</span>
             </label>
           </div>
 
-          <ul className="divide-y divide-stone-100">
+          <ul className="divide-y divide-slate-100">
             {images.map((item, idx) => (
               <li
                 key={item.id}
@@ -224,13 +224,13 @@ export default function JpgToPdfTool() {
                   <img
                     src={item.url}
                     alt={`Page ${idx + 1}`}
-                    className="h-12 w-10 shrink-0 rounded border border-stone-200 object-cover"
+                    className="h-12 w-10 shrink-0 rounded border border-slate-200 object-cover"
                   />
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-stone-900">
+                    <p className="text-xs font-bold text-slate-900">
                       Page {idx + 1}
                     </p>
-                    <p className="truncate text-[11px] text-stone-500">
+                    <p className="truncate text-[11px] text-slate-500">
                       {item.name}
                     </p>
                   </div>
@@ -242,7 +242,7 @@ export default function JpgToPdfTool() {
                     aria-label={`Move page ${idx + 1} up`}
                     disabled={idx === 0 || isBusy}
                     onClick={() => moveImage(idx, -1)}
-                    className="rounded border border-stone-200 p-1.5 text-stone-600 hover:bg-stone-100 disabled:opacity-35"
+                    className="rounded border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-35"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
                   </button>
@@ -251,7 +251,7 @@ export default function JpgToPdfTool() {
                     aria-label={`Move page ${idx + 1} down`}
                     disabled={idx === images.length - 1 || isBusy}
                     onClick={() => moveImage(idx, 1)}
-                    className="rounded border border-stone-200 p-1.5 text-stone-600 hover:bg-stone-100 disabled:opacity-35"
+                    className="rounded border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 disabled:opacity-35"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
@@ -260,7 +260,7 @@ export default function JpgToPdfTool() {
                     aria-label={`Delete page ${idx + 1}`}
                     disabled={isBusy}
                     onClick={() => deleteImage(idx)}
-                    className="rounded border border-red-200 p-1.5 text-red-600 hover:bg-red-50 disabled:opacity-35"
+                    className="rounded border border-[#DC2626]/35 p-1.5 text-[#DC2626] hover:bg-[#FEE2E2] disabled:opacity-35"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -273,7 +273,7 @@ export default function JpgToPdfTool() {
             type="button"
             disabled={isBusy}
             onClick={handleBuildPdf}
-            className="mt-2 w-full rounded-lg bg-rose-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-50"
+            className="mt-2 w-full rounded-lg bg-[#D97706] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#B45309] disabled:opacity-50"
           >
             Convert {images.length} Image{images.length > 1 ? "s" : ""} to A4 PDF
           </button>
@@ -283,7 +283,7 @@ export default function JpgToPdfTool() {
       {error && (
         <div
           role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-800"
+          className="rounded-lg border border-[#DC2626]/35 bg-[#FEE2E2] px-3.5 py-2.5 text-xs font-medium text-red-800"
         >
           {error}
         </div>
@@ -292,21 +292,21 @@ export default function JpgToPdfTool() {
       {isBusy && <PdfProgressBar progress={progress} />}
 
       {result && !isBusy && (
-        <div className="flex flex-col gap-3 border-t border-stone-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
             <PdfResultBadge
               hitTarget={result.hitTarget}
               sizeKB={result.compressedKB}
               limitText={limitText}
             />
-            <p className="font-mono tabular-nums text-xs text-stone-600">
+            <p className="font-mono tabular-nums text-xs text-slate-600">
               A4 PDF • {result.pageCount} pages • {result.compressedKB} KB
             </p>
           </div>
           <a
             href={result.url}
             download={`sarkariformat-a4-${effectiveMaxKB}kb.pdf`}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-rose-700"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#D97706] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#B45309]"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Download A4 PDF</span>

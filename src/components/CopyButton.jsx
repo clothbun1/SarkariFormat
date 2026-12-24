@@ -59,8 +59,8 @@ export default function CopyButton({
       aria-label={ariaLabel || `${label} to clipboard`}
       className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors print:hidden ${
         copied
-          ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-          : "border-stone-200 bg-stone-50 text-stone-700 hover:border-rose-300 hover:text-rose-700"
+          ? "border-[#16A34A]/50 bg-[#DCFCE7] text-emerald-800"
+          : "border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-300 hover:text-indigo-700"
       } ${className}`}
     >
       {copied ? (

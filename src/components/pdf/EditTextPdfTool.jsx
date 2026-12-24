@@ -26,7 +26,7 @@ export default function EditTextPdfTool() {
 
   const [textValue, setTextValue] = useState("Approved / Verified");
   const [fontSize, setFontSize] = useState(16);
-  const [colorHex, setColorHex] = useState("#1c1917");
+  const [colorHex, setColorHex] = useState("#0F172A");
   const [bold, setBold] = useState(false);
   const [whiteout, setWhiteout] = useState(false);
   const [xRatio, setXRatio] = useState(0.12);
@@ -174,28 +174,28 @@ export default function EditTextPdfTool() {
         }}
       />
 
-      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-rose-300 bg-white px-5 py-6 text-center transition-colors hover:border-rose-500 hover:bg-rose-50/30">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
+      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-indigo-300 bg-white px-5 py-6 text-center transition-colors hover:border-indigo-500 hover:bg-indigo-50/30">
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
           <FileUp className="h-5 w-5" aria-hidden="true" />
         </div>
-        <p className="mt-2 text-sm font-bold text-stone-900">
+        <p className="mt-2 text-sm font-bold text-slate-900">
           {fileName ? `${fileName} (${numPages} pages)` : "Upload a PDF to add or replace text"}
         </p>
-        <p className="mt-1 text-xs text-stone-500">
+        <p className="mt-1 text-xs text-slate-500">
           Click anywhere on the page preview to position text or cover existing text with a whiteout box.
         </p>
         <button
           type="button"
           disabled={isBusy}
           onClick={() => inputRef.current?.click()}
-          className="mt-3 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-50"
+          className="mt-3 rounded-lg bg-[#D97706] px-4 py-2 text-xs font-bold text-white hover:bg-[#B45309] disabled:opacity-50"
         >
           {fileName ? "Choose Another PDF" : "Select PDF"}
         </button>
       </div>
 
       {error && (
-        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800">
+        <div role="alert" className="rounded-lg border border-[#DC2626]/35 bg-[#FEE2E2] px-4 py-3 text-xs font-medium text-red-800">
           {error}
         </div>
       )}
@@ -206,7 +206,7 @@ export default function EditTextPdfTool() {
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           <div className="space-y-3 lg:col-span-7">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-stone-700">
+              <span className="text-xs font-bold text-slate-700">
                 Click preview to set placement ({Math.round(xRatio * 100)}%, {Math.round(yRatio * 100)}%)
               </span>
               <div className="flex items-center gap-1.5">
@@ -214,19 +214,19 @@ export default function EditTextPdfTool() {
                   type="button"
                   disabled={activePage <= 1}
                   onClick={() => changePage(activePage - 1)}
-                  className="rounded border border-stone-200 bg-white p-1.5 text-stone-700 hover:border-rose-300 disabled:opacity-40"
+                  className="rounded border border-slate-200 bg-white p-1.5 text-slate-700 hover:border-indigo-300 disabled:opacity-40"
                   aria-label="Previous page"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
-                <span className="font-mono text-xs font-semibold text-stone-700">
+                <span className="font-mono text-xs font-semibold text-slate-700">
                   Page {activePage} / {numPages}
                 </span>
                 <button
                   type="button"
                   disabled={activePage >= numPages}
                   onClick={() => changePage(activePage + 1)}
-                  className="rounded border border-stone-200 bg-white p-1.5 text-stone-700 hover:border-rose-300 disabled:opacity-40"
+                  className="rounded border border-slate-200 bg-white p-1.5 text-slate-700 hover:border-indigo-300 disabled:opacity-40"
                   aria-label="Next page"
                 >
                   <ChevronRight className="h-4 w-4" />
@@ -237,7 +237,7 @@ export default function EditTextPdfTool() {
             <div
               ref={stageRef}
               onClick={handleStageClick}
-              className="relative cursor-crosshair overflow-hidden rounded-lg border border-stone-200 bg-white shadow-2xs"
+              className="relative cursor-crosshair overflow-hidden rounded-lg border border-slate-200 bg-white shadow-2xs"
             >
               <img src={previewUrl} alt={`PDF page ${activePage}`} className="block w-full select-none" />
               {activePageAnnotations.map((a) => (
@@ -251,7 +251,7 @@ export default function EditTextPdfTool() {
                     fontWeight: a.bold ? 700 : 400,
                   }}
                   className={`pointer-events-none absolute rounded px-1 ${
-                    a.whiteout ? "border border-stone-200 bg-white" : "bg-rose-50/70"
+                    a.whiteout ? "border border-slate-200 bg-white" : "bg-indigo-50/70"
                   }`}
                 >
                   {a.text}
@@ -259,60 +259,60 @@ export default function EditTextPdfTool() {
               ))}
               <div
                 style={{ left: `${xRatio * 100}%`, top: `${yRatio * 100}%` }}
-                className="pointer-events-none absolute -translate-x-1 -translate-y-1 rounded border border-rose-500 bg-rose-500/20 px-1.5 py-0.5 text-[10px] font-bold text-rose-800"
+                className="pointer-events-none absolute -translate-x-1 -translate-y-1 rounded border border-indigo-500 bg-indigo-500/20 px-1.5 py-0.5 text-[10px] font-bold text-indigo-800"
               >
                 + Cursor
               </div>
             </div>
           </div>
 
-          <div className="space-y-3.5 rounded-xl border border-stone-200 bg-[#FAF8F5] p-4 lg:col-span-5">
-            <h2 className="flex items-center gap-1.5 text-sm font-bold text-stone-900">
-              <Type className="h-4 w-4 text-rose-600" strokeWidth={1.5} />
+          <div className="space-y-3.5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 lg:col-span-5">
+            <h2 className="flex items-center gap-1.5 text-sm font-bold text-slate-900">
+              <Type className="h-4 w-4 text-indigo-600" strokeWidth={1.5} />
               <span>Text Overlay Controls</span>
             </h2>
 
             <div>
-              <label className="block text-xs font-semibold text-stone-700">Text to Insert</label>
+              <label className="block text-xs font-semibold text-slate-700">Text to Insert</label>
               <input
                 type="text"
                 value={textValue}
                 onChange={(e) => setTextValue(e.target.value)}
                 placeholder="Type text to add or replace..."
-                className="mt-1 w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-stone-900 focus:border-rose-500 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-stone-700">Font Size (pt)</label>
+                <label className="block text-xs font-semibold text-slate-700">Font Size (pt)</label>
                 <input
                   type="number"
                   min="8"
                   max="64"
                   value={fontSize}
                   onChange={(e) => setFontSize(Number(e.target.value) || 14)}
-                  className="mt-1 w-full rounded-lg border border-stone-200 bg-white px-3 py-2 font-mono text-sm text-stone-900"
+                  className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-sm text-slate-900"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-stone-700">Text Color</label>
+                <label className="block text-xs font-semibold text-slate-700">Text Color</label>
                 <input
                   type="color"
                   value={colorHex}
                   onChange={(e) => setColorHex(e.target.value)}
-                  className="mt-1 h-10 w-full cursor-pointer rounded-lg border border-stone-200 bg-white p-1"
+                  className="mt-1 h-10 w-full cursor-pointer rounded-lg border border-slate-200 bg-white p-1"
                 />
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-4 pt-1 text-xs font-medium text-stone-700">
+            <div className="flex flex-wrap gap-4 pt-1 text-xs font-medium text-slate-700">
               <label className="inline-flex cursor-pointer items-center gap-2">
                 <input
                   type="checkbox"
                   checked={bold}
                   onChange={(e) => setBold(e.target.checked)}
-                  className="h-4 w-4 rounded border-stone-300 text-rose-600"
+                  className="h-4 w-4 rounded border-slate-300 text-indigo-600"
                 />
                 <span>Bold Text</span>
               </label>
@@ -321,7 +321,7 @@ export default function EditTextPdfTool() {
                   type="checkbox"
                   checked={whiteout}
                   onChange={(e) => setWhiteout(e.target.checked)}
-                  className="h-4 w-4 rounded border-stone-300 text-rose-600"
+                  className="h-4 w-4 rounded border-slate-300 text-indigo-600"
                 />
                 <span>Whiteout Background Box</span>
               </label>
@@ -331,7 +331,7 @@ export default function EditTextPdfTool() {
               <button
                 type="button"
                 onClick={addAnnotation}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-white px-3.5 py-2 text-xs font-bold text-rose-700 hover:bg-rose-50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-white px-3.5 py-2 text-xs font-bold text-indigo-700 hover:bg-indigo-50"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add Text Item</span>
@@ -340,24 +340,24 @@ export default function EditTextPdfTool() {
                 type="button"
                 disabled={isBusy}
                 onClick={handleApply}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#D97706] px-4 py-2 text-xs font-bold text-white hover:bg-[#B45309] disabled:opacity-50"
               >
                 <span>Apply &amp; Save PDF</span>
               </button>
             </div>
 
             {annotations.length > 0 && (
-              <div className="space-y-1.5 border-t border-stone-200 pt-3">
-                <p className="text-[11px] font-bold text-stone-600 uppercase">
+              <div className="space-y-1.5 border-t border-slate-200 pt-3">
+                <p className="text-[11px] font-bold text-slate-600 uppercase">
                   Queued Edits ({annotations.length})
                 </p>
                 <ul className="max-h-40 space-y-1.5 overflow-y-auto">
                   {annotations.map((item) => (
                     <li
                       key={item.id}
-                      className="flex items-center justify-between gap-2 rounded-md border border-stone-200 bg-white px-2.5 py-1.5 text-xs"
+                      className="flex items-center justify-between gap-2 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs"
                     >
-                      <span className="truncate font-medium text-stone-800">
+                      <span className="truncate font-medium text-slate-800">
                         P{item.pageIndex + 1}: {item.text || "(Whiteout box)"}
                       </span>
                       <button
@@ -366,7 +366,7 @@ export default function EditTextPdfTool() {
                           setAnnotations((prev) => prev.filter((x) => x.id !== item.id))
                         }
                         aria-label="Remove edit"
-                        className="text-stone-400 hover:text-rose-600"
+                        className="text-slate-400 hover:text-indigo-600"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -380,8 +380,8 @@ export default function EditTextPdfTool() {
       )}
 
       {result && !isBusy && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
-          <div className="text-xs text-stone-800">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#16A34A]/35 bg-[#DCFCE7] p-4">
+          <div className="text-xs text-slate-800">
             <p className="font-bold text-emerald-900">
               Edited PDF Ready ({result.sizeKB} KB • {result.pageCount} pages)
             </p>
@@ -389,7 +389,7 @@ export default function EditTextPdfTool() {
           <a
             href={result.url}
             download={`${fileName.replace(/\.pdf$/i, "")}-edited.pdf`}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#D97706] px-4 py-2 text-xs font-bold text-white hover:bg-[#B45309]"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Download Edited PDF</span>

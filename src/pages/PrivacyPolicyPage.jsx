@@ -16,22 +16,22 @@ export default function PrivacyPolicyPage() {
   }, []);
 
   return (
-    <article className="mx-auto max-w-3xl space-y-6 rounded-xl border border-stone-200 bg-white p-6 sm:p-8">
-      <header className="space-y-2 border-b border-stone-200 pb-4">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-[#FAF8F5] px-3 py-1 text-xs font-semibold text-stone-700">
-          <ShieldCheck className="h-3.5 w-3.5 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
+    <article className="mx-auto max-w-3xl space-y-6 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+      <header className="space-y-2 border-b border-slate-200 pb-4">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-[#F8FAFC] px-3 py-1 text-xs font-semibold text-slate-700">
+          <ShieldCheck className="h-3.5 w-3.5 text-indigo-600" strokeWidth={1.5} aria-hidden="true" />
           <span>Client-Side Privacy First</span>
         </div>
-        <h1 className="font-display text-2xl font-extrabold tracking-tight text-stone-900">
+        <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-900">
           Privacy Policy
         </h1>
-        <p className="text-xs font-medium text-stone-600">
+        <p className="text-xs font-medium text-slate-600">
           Last Updated: December 2026
         </p>
       </header>
 
-      <section className="space-y-2 text-sm leading-relaxed text-stone-700">
-        <h2 className="text-base font-bold text-stone-900">
+      <section className="space-y-2 text-sm leading-relaxed text-slate-700">
+        <h2 className="text-base font-bold text-slate-900">
           1. Local Document Processing (Zero Server Uploads)
         </h2>
         <p>
@@ -44,8 +44,8 @@ export default function PrivacyPolicyPage() {
         </p>
       </section>
 
-      <section className="space-y-2 text-sm leading-relaxed text-stone-700">
-        <h2 className="text-base font-bold text-stone-900">
+      <section className="space-y-2 text-sm leading-relaxed text-slate-700">
+        <h2 className="text-base font-bold text-slate-900">
           2. Optional Exam Alert Subscriptions
         </h2>
         <p>
@@ -57,8 +57,8 @@ export default function PrivacyPolicyPage() {
         </p>
       </section>
 
-      <section className="space-y-2 text-sm leading-relaxed text-stone-700">
-        <h2 className="text-base font-bold text-stone-900">
+      <section className="space-y-2 text-sm leading-relaxed text-slate-700">
+        <h2 className="text-base font-bold text-slate-900">
           3. Browser Storage (localStorage &amp; sessionStorage)
         </h2>
         <p>
@@ -70,8 +70,8 @@ export default function PrivacyPolicyPage() {
         </p>
       </section>
 
-      <section className="space-y-2 text-sm leading-relaxed text-stone-700">
-        <h2 className="text-base font-bold text-stone-900">
+      <section className="space-y-2 text-sm leading-relaxed text-slate-700">
+        <h2 className="text-base font-bold text-slate-900">
           4. Camera Access
         </h2>
         <p>
@@ -82,8 +82,8 @@ export default function PrivacyPolicyPage() {
         </p>
       </section>
 
-      <footer className="border-t border-stone-200 pt-4 text-xs">
-        <Link to="/" className="font-semibold text-rose-700 hover:underline">
+      <footer className="border-t border-slate-200 pt-4 text-xs">
+        <Link to="/" className="font-semibold text-indigo-700 hover:underline">
           ← Back to SarkariFormat Tools
         </Link>
       </footer>

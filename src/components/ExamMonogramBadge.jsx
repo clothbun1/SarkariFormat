@@ -59,7 +59,7 @@ export default function ExamMonogramBadge({
 
   return (
     <div className="inline-flex items-center gap-2">
-      <div className="inline-flex h-9 min-w-[44px] items-center justify-center rounded-lg border border-rose-200 bg-rose-50 px-2.5 font-mono text-xs font-bold tracking-tight text-rose-700">
+      <div className="inline-flex h-9 min-w-[44px] items-center justify-center rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 font-mono text-xs font-bold tracking-tight text-indigo-700">
         {showLogo ? (
           <img
             src={customLogoUrl}
@@ -72,7 +72,7 @@ export default function ExamMonogramBadge({
         )}
       </div>
 
-      <span className="rounded border border-stone-200 bg-[#FAF8F5] px-2 py-0.5 text-[11px] font-medium text-stone-600">
+      <span className="rounded border border-slate-200 bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-slate-600">
         {docPill}
       </span>
     </div>

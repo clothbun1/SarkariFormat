@@ -341,7 +341,7 @@ export default function PdfConverterTool() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3.5">
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
@@ -353,8 +353,8 @@ export default function PdfConverterTool() {
             }}
             className={`rounded-lg border px-3.5 py-2 text-xs font-bold transition-colors ${
               mode === "to-pdf"
-                ? "border-rose-200 bg-rose-100/80 text-rose-800"
-                : "border-stone-200 bg-white text-stone-700 hover:border-rose-300"
+                ? "border-indigo-200 bg-indigo-100/80 text-indigo-800"
+                : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300"
             }`}
           >
             Files (PDF, Image, Word, Excel, PPT) → PDF
@@ -369,8 +369,8 @@ export default function PdfConverterTool() {
             }}
             className={`rounded-lg border px-3.5 py-2 text-xs font-bold transition-colors ${
               mode === "from-pdf"
-                ? "border-rose-200 bg-rose-100/80 text-rose-800"
-                : "border-stone-200 bg-white text-stone-700 hover:border-rose-300"
+                ? "border-indigo-200 bg-indigo-100/80 text-indigo-800"
+                : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300"
             }`}
           >
             PDF → Word / Excel / PowerPoint / Images
@@ -378,7 +378,7 @@ export default function PdfConverterTool() {
         </div>
 
         {mode === "from-pdf" && (
-          <label className="flex items-center gap-2 text-xs font-semibold text-stone-700">
+          <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
             <span>Convert PDF to:</span>
             <select
               value={fromPdfTarget}
@@ -386,7 +386,7 @@ export default function PdfConverterTool() {
                 setFromPdfTarget(e.target.value);
                 setOutputs([]);
               }}
-              className="rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-900"
+              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-900"
             >
               <option value="docx">Word (.docx)</option>
               <option value="xlsx">Excel (.xlsx)</option>
@@ -416,38 +416,38 @@ export default function PdfConverterTool() {
         }}
       />
 
-      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-rose-300 bg-white px-5 py-7 text-center">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
+      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-indigo-300 bg-white px-5 py-7 text-center">
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
           <FilePlus2 className="h-5 w-5" />
         </div>
-        <p className="mt-2.5 text-sm font-bold text-stone-900">
+        <p className="mt-2.5 text-sm font-bold text-slate-900">
           {mode === "to-pdf"
             ? "Add PDF, Image, Word (.docx), Excel (.xlsx/.csv), or PowerPoint (.pptx) files"
             : "Select a PDF file to convert into Word, Excel, PowerPoint, or Images"}
         </p>
-        <p className="mt-1 text-xs text-stone-500">
+        <p className="mt-1 text-xs text-slate-500">
           100% browser conversion — supports combining mixed documents &amp; images into one PDF.
         </p>
         <button
           type="button"
           disabled={isBusy}
           onClick={() => inputRef.current?.click()}
-          className="mt-3 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700"
+          className="mt-3 rounded-lg bg-[#D97706] px-4 py-2 text-xs font-bold text-white hover:bg-[#B45309]"
         >
           {files.length > 0 && mode === "to-pdf" ? "Add More Files" : "Select Files"}
         </button>
       </div>
 
       {files.length > 0 && (
-        <ul className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
+        <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
           {files.map((item, idx) => (
             <li key={item.id} className="flex items-center justify-between gap-2 px-4 py-2.5 text-xs">
               <div className="min-w-0">
-                <span className="mr-2 rounded border border-rose-200 bg-rose-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-rose-700 uppercase">
+                <span className="mr-2 rounded border border-indigo-200 bg-indigo-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-indigo-700 uppercase">
                   {item.ext}
                 </span>
-                <span className="truncate font-semibold text-stone-900">{item.name}</span>
-                <span className="ml-2 font-mono text-[11px] text-stone-500">({item.sizeKB} KB)</span>
+                <span className="truncate font-semibold text-slate-900">{item.name}</span>
+                <span className="ml-2 font-mono text-[11px] text-slate-500">({item.sizeKB} KB)</span>
               </div>
               <div className="flex shrink-0 items-center gap-1">
                 {mode === "to-pdf" && (
@@ -456,7 +456,7 @@ export default function PdfConverterTool() {
                       type="button"
                       disabled={idx === 0}
                       onClick={() => moveFile(idx, -1)}
-                      className="rounded border border-stone-200 p-1 text-stone-600 disabled:opacity-30"
+                      className="rounded border border-slate-200 p-1 text-slate-600 disabled:opacity-30"
                       aria-label="Move up"
                     >
                       <ArrowUp className="h-3.5 w-3.5" />
@@ -465,7 +465,7 @@ export default function PdfConverterTool() {
                       type="button"
                       disabled={idx === files.length - 1}
                       onClick={() => moveFile(idx, 1)}
-                      className="rounded border border-stone-200 p-1 text-stone-600 disabled:opacity-30"
+                      className="rounded border border-slate-200 p-1 text-slate-600 disabled:opacity-30"
                       aria-label="Move down"
                     >
                       <ArrowDown className="h-3.5 w-3.5" />
@@ -475,7 +475,7 @@ export default function PdfConverterTool() {
                 <button
                   type="button"
                   onClick={() => setFiles((prev) => prev.filter((x) => x.id !== item.id))}
-                  className="rounded border border-stone-200 p-1 text-stone-500 hover:text-rose-600"
+                  className="rounded border border-slate-200 p-1 text-slate-500 hover:text-indigo-600"
                   aria-label="Remove file"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -487,7 +487,7 @@ export default function PdfConverterTool() {
       )}
 
       {error && (
-        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800">
+        <div role="alert" className="rounded-lg border border-[#DC2626]/35 bg-[#FEE2E2] px-4 py-3 text-xs font-medium text-red-800">
           {error}
         </div>
       )}
@@ -500,7 +500,7 @@ export default function PdfConverterTool() {
             type="button"
             disabled={isBusy}
             onClick={mode === "to-pdf" ? convertToCombinedPdf : convertFromPdf}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-6 py-2.5 text-sm font-bold text-white hover:bg-rose-700 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#D97706] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#B45309] disabled:opacity-50"
           >
             <RefreshCw className="h-4 w-4" />
             <span>{mode === "to-pdf" ? "Convert & Merge to PDF" : `Convert PDF to ${fromPdfTarget.toUpperCase()}`}</span>
@@ -509,7 +509,7 @@ export default function PdfConverterTool() {
       )}
 
       {outputs.length > 0 && !isBusy && (
-        <div className="space-y-2 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
+        <div className="space-y-2 rounded-xl border border-[#16A34A]/35 bg-[#DCFCE7] p-4">
           {outputs.map((out) => (
             <div key={out.url} className="flex flex-wrap items-center justify-between gap-2">
               <div className="text-xs font-bold text-emerald-950">
@@ -521,7 +521,7 @@ export default function PdfConverterTool() {
               <a
                 href={out.url}
                 download={out.name}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-rose-700"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#D97706] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#B45309]"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Download</span>

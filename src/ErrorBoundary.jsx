@@ -56,27 +56,27 @@ export default class ErrorBoundary extends Component {
     if (this.state.hasError) {
       const errorMessage = this.state.error?.message;
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#FAF8F5] px-4 text-stone-900">
-          <div className="w-full max-w-md rounded-xl border border-stone-200 bg-white p-6 text-center">
-            <h1 className="font-display text-lg font-bold text-stone-900">
+        <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4 text-slate-900">
+          <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 text-center">
+            <h1 className="font-display text-lg font-bold text-slate-900">
               {this.state.isOfflineChunkError
                 ? "New Update Available or Offline"
                 : "Something went wrong"}
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-stone-600">
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
               {this.state.isOfflineChunkError
                 ? "A newer version of SarkariFormat was deployed or your connection dropped before this tool finished loading."
                 : "An unexpected error occurred while rendering this page."}
             </p>
             {errorMessage && (
-              <pre className="mt-3 max-h-32 overflow-auto rounded-lg border border-stone-200 bg-[#FAF8F5] px-3 py-2 text-left font-mono text-xs break-words whitespace-pre-wrap text-rose-700">
+              <pre className="mt-3 max-h-32 overflow-auto rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-left font-mono text-xs break-words whitespace-pre-wrap text-indigo-700">
                 {errorMessage}
               </pre>
             )}
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-5 inline-flex cursor-pointer items-center justify-center rounded-lg bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-rose-700"
+              className="mt-5 inline-flex cursor-pointer items-center justify-center rounded-lg bg-[#D97706] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#B45309]"
             >
               Reload Page
             </button>

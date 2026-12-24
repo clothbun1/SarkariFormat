@@ -45,23 +45,23 @@ export default function AllExamsDirectoryPage() {
 
   return (
     <div className="space-y-8">
-      <header className="border-b border-stone-200 pb-5">
+      <header className="border-b border-slate-200 pb-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1 text-xs font-semibold text-stone-700">
-              <ShieldCheck className="h-3.5 w-3.5 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700">
+              <ShieldCheck className="h-3.5 w-3.5 text-indigo-600" strokeWidth={1.5} aria-hidden="true" />
               <span>Complete A–Z Directory ({EXAM_PRESETS.length + SEO_TOOL_LANDINGS.length} Tools)</span>
             </div>
-            <h1 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">
+            <h1 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
               All Government Exam Formatting Tools
             </h1>
-            <p className="mt-1 text-sm text-stone-600">
+            <p className="mt-1 text-sm text-slate-600">
               Direct links to every photo resizer, signature background whitener, thumb impression formatter, and PDF compressor organized by exam body.
             </p>
           </div>
           <Link
             to="/"
-            className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:border-rose-300 hover:text-rose-700"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-indigo-300 hover:text-indigo-700"
           >
             ← Back to Home
           </Link>
@@ -73,7 +73,7 @@ export default function AllExamsDirectoryPage() {
             <Link
               key={cat.id}
               to={`/category/${cat.slug}/`}
-              className="rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:border-rose-300 hover:text-rose-700"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-indigo-300 hover:text-indigo-700"
             >
               {cat.label} ({cat.totalCount})
             </Link>
@@ -84,8 +84,8 @@ export default function AllExamsDirectoryPage() {
       {/* PDF & Specialized Suites */}
       <section aria-labelledby="pdf-kits-directory" className="space-y-3">
         <div className="flex items-center gap-2">
-          <Layers className="h-4 w-4 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
-          <h2 id="pdf-kits-directory" className="font-display text-lg font-bold text-stone-900">
+          <Layers className="h-4 w-4 text-indigo-600" strokeWidth={1.5} aria-hidden="true" />
+          <h2 id="pdf-kits-directory" className="font-display text-lg font-bold text-slate-900">
             Dedicated Exam &amp; PDF Utilities
           </h2>
         </div>
@@ -94,17 +94,17 @@ export default function AllExamsDirectoryPage() {
             <Link
               key={tool.slug}
               to={`/${tool.slug}/`}
-              className="group flex items-center justify-between gap-3 rounded-lg border border-stone-200 bg-white p-4 transition-colors hover:border-rose-300"
+              className="group flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4 transition-colors hover:border-indigo-300"
             >
               <div className="min-w-0">
-                <p className="truncate text-sm font-bold text-stone-900 group-hover:text-rose-700">
+                <p className="truncate text-sm font-bold text-slate-900 group-hover:text-indigo-700">
                   {tool.exam} — {tool.docType}
                 </p>
-                <p className="mt-0.5 font-mono text-xs text-stone-600 tabular-nums">
+                <p className="mt-0.5 font-mono text-xs text-slate-600 tabular-nums">
                   {tool.minKB}–{tool.maxKB} KB • {tool.format}
                 </p>
               </div>
-              <ArrowRight className="h-4 w-4 shrink-0 text-stone-500 group-hover:text-rose-600" strokeWidth={1.5} aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 group-hover:text-indigo-600" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           ))}
         </div>
@@ -116,15 +116,15 @@ export default function AllExamsDirectoryPage() {
           <section
             key={cat.id}
             aria-labelledby={`cat-${cat.slug}`}
-            className="space-y-4 border-t border-stone-200 pt-6"
+            className="space-y-4 border-t border-slate-200 pt-6"
           >
             <div className="flex items-center justify-between gap-2">
-              <h2 id={`cat-${cat.slug}`} className="font-display text-lg font-bold text-stone-900">
+              <h2 id={`cat-${cat.slug}`} className="font-display text-lg font-bold text-slate-900">
                 {cat.label}
               </h2>
               <Link
                 to={`/category/${cat.slug}/`}
-                className="text-xs font-semibold text-rose-700 hover:underline"
+                className="text-xs font-semibold text-indigo-700 hover:underline"
               >
                 Filter {cat.label} →
               </Link>
@@ -134,9 +134,9 @@ export default function AllExamsDirectoryPage() {
               {cat.examGroups.map((group) => (
                 <div
                   key={group.exam}
-                  className="rounded-lg border border-stone-200 bg-white p-4"
+                  className="rounded-lg border border-slate-200 bg-white p-4"
                 >
-                  <h3 className="border-b border-stone-100 pb-2 font-display text-sm font-bold text-stone-900">
+                  <h3 className="border-b border-slate-100 pb-2 font-display text-sm font-bold text-slate-900">
                     {group.exam}
                   </h3>
                   <ul className="mt-2.5 space-y-1.5">
@@ -144,12 +144,12 @@ export default function AllExamsDirectoryPage() {
                       <li key={preset.id}>
                         <Link
                           to={`/${preset.slug}/`}
-                          className="flex items-center justify-between gap-2 rounded px-1.5 py-1 text-xs text-stone-700 transition-colors hover:bg-rose-50/50 hover:text-rose-700"
+                          className="flex items-center justify-between gap-2 rounded px-1.5 py-1 text-xs text-slate-700 transition-colors hover:bg-indigo-50/50 hover:text-indigo-700"
                         >
                           <span className="truncate font-medium">
                             {group.exam} {preset.docType}
                           </span>
-                          <span className="shrink-0 font-mono text-[11px] text-stone-600 tabular-nums">
+                          <span className="shrink-0 font-mono text-[11px] text-slate-600 tabular-nums">
                             {preset.widthPx}×{preset.heightPx}
                           </span>
                         </Link>

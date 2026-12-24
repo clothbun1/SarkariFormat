@@ -55,12 +55,12 @@ export default function DocumentProportionThumb({
         width={rectW}
         height={rectH}
         rx="2.5"
-        className="fill-rose-50/70 stroke-rose-400"
+        className="fill-indigo-50/70 stroke-indigo-400"
         strokeWidth="1.5"
       />
 
       {shapeKind === "photo" && (
-        <g className="stroke-rose-300" strokeWidth="1.25" strokeLinecap="round">
+        <g className="stroke-indigo-300" strokeWidth="1.25" strokeLinecap="round">
           <circle
             cx={cx}
             cy={y + rectH * 0.36}
@@ -73,7 +73,7 @@ export default function DocumentProportionThumb({
       )}
 
       {shapeKind === "signature" && (
-        <g className="stroke-rose-300" strokeWidth="1.25" strokeLinecap="round">
+        <g className="stroke-indigo-300" strokeWidth="1.25" strokeLinecap="round">
           <line
             x1={x + rectW * 0.14}
             y1={y + rectH * 0.72}
@@ -88,7 +88,7 @@ export default function DocumentProportionThumb({
       )}
 
       {shapeKind === "thumb" && (
-        <g className="stroke-rose-300" strokeWidth="1.25" strokeLinecap="round">
+        <g className="stroke-indigo-300" strokeWidth="1.25" strokeLinecap="round">
           <ellipse
             cx={cx}
             cy={cy}
@@ -105,7 +105,7 @@ export default function DocumentProportionThumb({
       )}
 
       {shapeKind === "document" && (
-        <g className="stroke-rose-300" strokeWidth="1.25" strokeLinecap="round">
+        <g className="stroke-indigo-300" strokeWidth="1.25" strokeLinecap="round">
           <line
             x1={x + rectW * 0.2}
             y1={y + rectH * 0.32}

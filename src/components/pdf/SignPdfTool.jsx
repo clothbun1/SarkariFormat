@@ -207,28 +207,28 @@ export default function SignPdfTool() {
         }}
       />
 
-      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-rose-300 bg-white px-5 py-6 text-center">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
+      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-indigo-300 bg-white px-5 py-6 text-center">
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
           <FileUp className="h-5 w-5" />
         </div>
-        <p className="mt-2 text-sm font-bold text-stone-900">
+        <p className="mt-2 text-sm font-bold text-slate-900">
           {fileName ? `${fileName} (${numPages} pages)` : "Upload PDF to sign digitally"}
         </p>
-        <p className="mt-1 text-xs text-stone-500">
+        <p className="mt-1 text-xs text-slate-500">
           Draw your signature below or upload an existing signature image, then click on the PDF to place it.
         </p>
         <button
           type="button"
           disabled={isBusy}
           onClick={() => pdfInputRef.current?.click()}
-          className="mt-3 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700"
+          className="mt-3 rounded-lg bg-[#D97706] px-4 py-2 text-xs font-bold text-white hover:bg-[#B45309]"
         >
           {fileName ? "Choose Another PDF" : "Select PDF"}
         </button>
       </div>
 
       {error && (
-        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800">
+        <div role="alert" className="rounded-lg border border-[#DC2626]/35 bg-[#FEE2E2] px-4 py-3 text-xs font-medium text-red-800">
           {error}
         </div>
       )}
@@ -236,10 +236,10 @@ export default function SignPdfTool() {
       {isBusy && <PdfProgressBar progress={progress} />}
 
       {/* Signature Pad */}
-      <div className="rounded-xl border border-stone-200 bg-[#FAF8F5] p-4 space-y-3">
+      <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="flex items-center gap-1.5 text-xs font-bold text-stone-900">
-            <PenTool className="h-4 w-4 text-rose-600" />
+          <span className="flex items-center gap-1.5 text-xs font-bold text-slate-900">
+            <PenTool className="h-4 w-4 text-indigo-600" />
             <span>Draw Signature (or upload PNG/JPG)</span>
           </span>
           <div className="flex flex-wrap items-center gap-2">
@@ -253,8 +253,8 @@ export default function SignPdfTool() {
                 onClick={() => setInkColor(c.hex)}
                 className={`rounded border px-2 py-1 text-[11px] font-semibold ${
                   inkColor === c.hex
-                    ? "border-rose-300 bg-rose-50 text-rose-700"
-                    : "border-stone-200 bg-white text-stone-700"
+                    ? "border-indigo-300 bg-indigo-50 text-indigo-700"
+                    : "border-slate-200 bg-white text-slate-700"
                 }`}
               >
                 {c.label}
@@ -263,7 +263,7 @@ export default function SignPdfTool() {
             <button
               type="button"
               onClick={() => sigInputRef.current?.click()}
-              className="inline-flex items-center gap-1 rounded border border-stone-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-stone-700 hover:border-rose-300"
+              className="inline-flex items-center gap-1 rounded border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:border-indigo-300"
             >
               <ImagePlus className="h-3.5 w-3.5" />
               <span>Upload Signature</span>
@@ -271,7 +271,7 @@ export default function SignPdfTool() {
             <button
               type="button"
               onClick={clearCanvas}
-              className="inline-flex items-center gap-1 rounded border border-stone-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-stone-700 hover:border-rose-300"
+              className="inline-flex items-center gap-1 rounded border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:border-indigo-300"
             >
               <Eraser className="h-3.5 w-3.5" />
               <span>Clear</span>
@@ -290,18 +290,18 @@ export default function SignPdfTool() {
           onTouchStart={startDraw}
           onTouchMove={moveDraw}
           onTouchEnd={endDraw}
-          className="h-32 w-full cursor-crosshair touch-none rounded-lg border border-stone-200 bg-white"
+          className="h-32 w-full cursor-crosshair touch-none rounded-lg border border-slate-200 bg-white"
         />
       </div>
 
       {previewUrl && (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-bold text-stone-700">
+            <span className="text-xs font-bold text-slate-700">
               Click on the PDF page below to place your signature
             </span>
             <div className="flex flex-wrap items-center gap-3">
-              <label className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-700">
+              <label className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700">
                 <span>Size:</span>
                 <input
                   type="range"
@@ -310,15 +310,15 @@ export default function SignPdfTool() {
                   step="0.02"
                   value={widthRatio}
                   onChange={(e) => setWidthRatio(Number(e.target.value))}
-                  className="accent-rose-600"
+                  className="accent-indigo-600"
                 />
               </label>
-              <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-stone-700">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-slate-700">
                 <input
                   type="checkbox"
                   checked={stampAllPages}
                   onChange={(e) => setStampAllPages(e.target.checked)}
-                  className="h-4 w-4 rounded border-stone-300 text-rose-600"
+                  className="h-4 w-4 rounded border-slate-300 text-indigo-600"
                 />
                 <span>Apply to all pages</span>
               </label>
@@ -331,7 +331,7 @@ export default function SignPdfTool() {
                     setActivePage(p);
                     loadPreview(pdfBytes, p);
                   }}
-                  className="rounded border border-stone-200 bg-white p-1 text-stone-700 disabled:opacity-40"
+                  className="rounded border border-slate-200 bg-white p-1 text-slate-700 disabled:opacity-40"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -346,7 +346,7 @@ export default function SignPdfTool() {
                     setActivePage(p);
                     loadPreview(pdfBytes, p);
                   }}
-                  className="rounded border border-stone-200 bg-white p-1 text-stone-700 disabled:opacity-40"
+                  className="rounded border border-slate-200 bg-white p-1 text-slate-700 disabled:opacity-40"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -357,7 +357,7 @@ export default function SignPdfTool() {
           <div
             ref={stageRef}
             onClick={handleStageClick}
-            className="relative mx-auto max-w-2xl cursor-crosshair overflow-hidden rounded-lg border border-stone-200 bg-white"
+            className="relative mx-auto max-w-2xl cursor-crosshair overflow-hidden rounded-lg border border-slate-200 bg-white"
           >
             <img src={previewUrl} alt={`PDF page ${activePage}`} className="block w-full select-none" />
             {signatureDataUrl && (
@@ -369,7 +369,7 @@ export default function SignPdfTool() {
                   top: `${yRatio * 100}%`,
                   width: `${widthRatio * 100}%`,
                 }}
-                className="pointer-events-none absolute border border-dashed border-rose-500 bg-white/70"
+                className="pointer-events-none absolute border border-dashed border-indigo-500 bg-white/70"
               />
             )}
           </div>
@@ -379,7 +379,7 @@ export default function SignPdfTool() {
               type="button"
               disabled={isBusy || !signatureDataUrl}
               onClick={handleSignPdf}
-              className="rounded-lg bg-rose-600 px-6 py-2.5 text-sm font-bold text-white hover:bg-rose-700 disabled:opacity-50"
+              className="rounded-lg bg-[#D97706] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#B45309] disabled:opacity-50"
             >
               Sign &amp; Generate PDF
             </button>
@@ -388,14 +388,14 @@ export default function SignPdfTool() {
       )}
 
       {result && !isBusy && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#16A34A]/35 bg-[#DCFCE7] p-4">
           <p className="text-xs font-bold text-emerald-900">
             Signed PDF Ready ({result.sizeKB} KB • {result.pageCount} pages)
           </p>
           <a
             href={result.url}
             download={`${fileName.replace(/\.pdf$/i, "")}-signed.pdf`}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#D97706] px-4 py-2 text-xs font-bold text-white hover:bg-[#B45309]"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Download Signed PDF</span>

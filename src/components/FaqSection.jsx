@@ -34,33 +34,33 @@ export default function FaqSection() {
   return (
     <section
       aria-labelledby="faq-heading"
-      className="border-t border-stone-200 pt-8 print:hidden"
+      className="border-t border-slate-200 pt-8 print:hidden"
     >
       <div className="flex items-center gap-2 pb-4">
-        <HelpCircle className="h-4 w-4 text-rose-600" strokeWidth={1.5} aria-hidden="true" />
+        <HelpCircle className="h-4 w-4 text-indigo-600" strokeWidth={1.5} aria-hidden="true" />
         <h2
           id="faq-heading"
-          className="font-display text-base font-bold text-stone-900 sm:text-lg"
+          className="font-display text-base font-bold text-slate-900 sm:text-lg"
         >
           {t.faqsTitle}
         </h2>
       </div>
 
-      <div className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
+      <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
         {HOMEPAGE_FAQS.map((item) => (
           <details
             key={item.q}
             open
             className="group p-4 sm:p-5"
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold text-stone-900 sm:text-sm">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold text-slate-900 sm:text-sm">
               <span>{lang === "hi" ? item.qHi : item.q}</span>
               <ChevronDown
-                className="h-4 w-4 shrink-0 text-stone-400 transition-transform group-open:rotate-180"
+                className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180"
                 aria-hidden="true"
               />
             </summary>
-            <p className="mt-2 text-xs leading-relaxed text-stone-600">
+            <p className="mt-2 text-xs leading-relaxed text-slate-600">
               {lang === "hi" ? item.aHi : item.a}
             </p>
           </details>

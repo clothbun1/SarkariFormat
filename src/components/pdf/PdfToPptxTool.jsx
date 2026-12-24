@@ -62,28 +62,28 @@ export default function PdfToPptxTool() {
         }}
       />
 
-      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-rose-300 bg-white px-5 py-7 text-center">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
+      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-indigo-300 bg-white px-5 py-7 text-center">
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
           <FileUp className="h-5 w-5" />
         </div>
-        <p className="mt-2.5 text-sm font-bold text-stone-900">
+        <p className="mt-2.5 text-sm font-bold text-slate-900">
           {fileName ? fileName : "Upload PDF to convert into editable-size PowerPoint (.pptx)"}
         </p>
-        <p className="mt-1 text-xs text-stone-500">
+        <p className="mt-1 text-xs text-slate-500">
           Turns every PDF page into a crisp 16:9 PowerPoint slide locally in your browser.
         </p>
         <button
           type="button"
           disabled={isBusy}
           onClick={() => inputRef.current?.click()}
-          className="mt-3 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-50"
+          className="mt-3 rounded-lg bg-[#D97706] px-4 py-2 text-xs font-bold text-white hover:bg-[#B45309] disabled:opacity-50"
         >
           {fileName ? "Choose Another PDF" : "Select PDF"}
         </button>
       </div>
 
       {error && (
-        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800">
+        <div role="alert" className="rounded-lg border border-[#DC2626]/35 bg-[#FEE2E2] px-4 py-3 text-xs font-medium text-red-800">
           {error}
         </div>
       )}
@@ -91,9 +91,9 @@ export default function PdfToPptxTool() {
       {isBusy && <PdfProgressBar progress={progress} />}
 
       {result && !isBusy && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#16A34A]/35 bg-[#DCFCE7] p-4">
           <div className="flex items-center gap-2 text-xs font-bold text-emerald-900">
-            <Presentation className="h-4 w-4 text-emerald-700" />
+            <Presentation className="h-4 w-4 text-[#15803D]" />
             <span>
               PowerPoint Ready ({result.slideCount} slides • {result.sizeKB} KB)
             </span>
@@ -101,7 +101,7 @@ export default function PdfToPptxTool() {
           <a
             href={result.url}
             download={`${fileName.replace(/\.pdf$/i, "")}.pptx`}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#D97706] px-4 py-2 text-xs font-bold text-white hover:bg-[#B45309]"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Download PowerPoint (.pptx)</span>

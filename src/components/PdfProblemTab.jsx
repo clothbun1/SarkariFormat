@@ -61,7 +61,7 @@ export const PDF_TOOL_GROUPS = [
     tools: [
       {
         id: "pdf-converter",
-        label: "PDF Converter (PDF / Image / Word / Excel / PPT)",
+        label: "PDF Converter (Image / Word / Excel / PPT)",
         shortLabel: "PDF Converter",
         icon: RefreshCw,
       },

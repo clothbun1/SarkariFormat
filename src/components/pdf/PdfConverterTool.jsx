@@ -357,7 +357,7 @@ export default function PdfConverterTool() {
                 : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300"
             }`}
           >
-            Files (PDF, Image, Word, Excel, PPT) → PDF
+            Files (Image, Word, Excel, PPT) → PDF
           </button>
           <button
             type="button"
@@ -422,7 +422,7 @@ export default function PdfConverterTool() {
         </div>
         <p className="mt-2.5 text-sm font-bold text-slate-900">
           {mode === "to-pdf"
-            ? "Add PDF, Image, Word (.docx), Excel (.xlsx/.csv), or PowerPoint (.pptx) files"
+            ? "Add Image, Word (.docx), Excel (.xlsx/.csv), or PowerPoint (.pptx) files"
             : "Select a PDF file to convert into Word, Excel, PowerPoint, or Images"}
         </p>
         <p className="mt-1 text-xs text-slate-500">

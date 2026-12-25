@@ -63,7 +63,7 @@ const PDF_TOOL_LABELS = {
   summarize: "Summarize PDF Online",
   sign: "Sign PDF Digitally",
   watermark: "Watermark PDF Pages",
-  "pdf-converter": "PDF Converter (PDF, Image, Word, Excel & PowerPoint)",
+  "pdf-converter": "PDF Converter (Image, Word, Excel & PowerPoint)",
   "pdf-to-excel": "PDF to Excel (.xlsx / .csv) Converter",
   "pdf-to-pptx": "PDF to PowerPoint (.pptx) Converter",
   "jpg-to-pdf": "JPG to PDF Converter (A4)",
@@ -556,7 +556,7 @@ function PdfToolsRouteView() {
     applySectionSeo({
       title: `${toolName} | SarkariFormat`,
       description:
-        "Merge, compress, edit text, summarize, sign, watermark, convert PDF/Word/Excel/PowerPoint/images, split, delete/extract pages, unlock, and protect PDFs locally in your browser.",
+        "Merge, compress, edit text, summarize, sign, watermark, convert Image, Word, Excel, and PowerPoint to PDF, split, delete/extract pages, unlock, and protect PDFs locally in your browser.",
       pathname: pathname || "/pdf-tools",
       imagePath: "/og/bpsc-100kb-pdf-compressor.png",
       faqs: HOMEPAGE_FAQS,
